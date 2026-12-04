@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Lab — Розгалуження</title>
+<style>
+:root{--bg:#07111f;--panel:#101e30;--panel2:#15263b;--border:#263b54;--text:#e8f0fa;--muted:#9aadc3;--green:#55d68b;--blue:#55aaff;--orange:#ffbd69;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 10%,#12365b 0,transparent 30%),radial-gradient(circle at 90% 85%,#18284c 0,transparent 28%),var(--bg);color:var(--text);font-family:"Segoe UI",Arial,sans-serif;min-height:100vh}
+header{padding:22px 5%;border-bottom:1px solid var(--border);background:rgba(7,17,31,.85);display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:13px}.python-icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;font-size:23px;background:linear-gradient(135deg,#3776ab,#ffd343);color:#102033;font-weight:900}
+.logo h1{margin:0;font-size:23px}.logo p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.container{max-width:1450px;margin:auto;padding:28px 4%}.intro{margin-bottom:22px}.intro h2{font-size:clamp(25px,4vw,36px);margin:0 0 10px}.intro p{color:var(--muted);line-height:1.6;max-width:950px;margin:0}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.registration{max-width:680px;margin:8px auto 30px;padding:28px}.registration h2{margin:0 0 9px}.registration p{color:var(--muted);line-height:1.6}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field label{font-size:13px;font-weight:700;color:#c9d9eb}
+input,select{min-height:43px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#08121e;color:var(--text);font:inherit}
+.primary{width:100%;margin-top:18px;padding:13px;border:0;border-radius:9px;background:linear-gradient(135deg,#3889d6,#2675b9);color:white;font-weight:800;cursor:pointer}
+.progress{padding:17px 20px;margin-bottom:22px}.progress-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:11px}.progress-top strong{color:var(--green)}
+.track{height:9px;background:#26364a;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,#3889d6,#55d68b);transition:.3s}
+.workspace{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}.sidebar-title{padding:18px;border-bottom:1px solid var(--border);font-weight:700}
+.mission-list{padding:10px}.mission{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--text);padding:13px 11px;cursor:pointer;margin-bottom:5px}
+.mission:hover{background:var(--panel2)}.mission.active{background:#183452;border-color:#3679b7}.mission.done .num{background:#1d6949;color:#a9ffd0}
+.num{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:#263b54;color:#b9d9fa;font-weight:700;flex-shrink:0}
+.mission small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.sidebar-note{margin:10px;padding:13px;border-radius:10px;background:#122a3c;color:#b8d5ed;font-size:12px;line-height:1.5}
+.task-header{padding:21px 23px;border-bottom:1px solid var(--border)}.tag{color:var(--green);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.2px}
+.task-header h2{margin:7px 0;font-size:25px}.task-header p{color:var(--muted);line-height:1.6;margin:0}
+.content{padding:22px}.instruction{padding:15px 17px;background:#14283e;border-left:4px solid var(--blue);border-radius:8px;line-height:1.7;margin-bottom:18px}
+.instruction strong{color:#8ecaff}.var{color:#ffd58b;font-weight:800;font-family:Consolas,monospace;background:rgba(255,213,139,.09);padding:1px 5px;border-radius:4px}
+.concept{background:#102c25;border:1px solid #28694d;padding:14px 16px;border-radius:9px;margin:15px 0;line-height:1.65}.concept b{color:#9af0bd}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#08121e;border:1px solid #263b54;border-radius:8px;padding:13px;color:#d8eaff;font:14px/1.65 Consolas,monospace}
+.editor-title{display:flex;justify-content:space-between;background:#0b1725;padding:11px 15px;border:1px solid #263b54;border-bottom:0;border-radius:10px 10px 0 0;color:#b9cce0;font-size:13px}
+.dots{display:flex;gap:6px}.dots i{width:9px;height:9px;border-radius:50%;background:#ff7777}.dots i:nth-child(2){background:#ffbd69}.dots i:nth-child(3){background:#55d68b}
+textarea{display:block;width:100%;min-height:270px;resize:vertical;border:1px solid #263b54;border-radius:0 0 10px 10px;background:#08121e;color:#d8eaff;padding:17px;font:15px/1.7 Consolas,monospace;outline:none;tab-size:4}
+textarea:focus{border-color:var(--blue)}.help{color:var(--muted);font-size:12px;margin:8px 0 15px;line-height:1.5}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 19px}.btn{border:0;padding:12px 17px;border-radius:9px;font-size:14px;font-weight:700;cursor:pointer}.run{background:var(--green);color:#082218}.hint{background:#244667;color:#d8ecff}.clear{background:#29384b;color:#d6e0ec}.donebtn{background:#245d45;color:#d6ffe6}
+.console{border:1px solid #263b54;border-radius:10px;overflow:hidden;background:#07111b}.console-head{padding:11px 15px;background:#132235;color:#b8cce1;font-size:13px;font-weight:700}.console-body{padding:16px;min-height:100px;color:#a9f2c4;font:14px/1.7 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.feedback{display:none;margin-top:15px;padding:14px;border-radius:9px;line-height:1.6}.feedback.ok{display:block;background:#123b2c;border:1px solid #27784f;color:#b5f5d0}.feedback.err{display:block;background:#3c2228;border:1px solid #82404b;color:#ffc2c8}.feedback.info{display:block;background:#14283e;border:1px solid #3679b7;color:#c9e5ff}
+.hintbox{display:none;margin-top:14px;background:#332d1e;border:1px solid #75603a;color:#ffe0a7;padding:14px;border-radius:9px;line-height:1.6}
+.bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.info{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:15px}.info h3{margin:0 0 8px;font-size:15px}.info p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.hidden{display:none!important}footer{text-align:center;padding:25px;color:#71869d;font-size:12px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}}@media(max-width:520px){header{padding:15px 4%}.container{padding:20px 3%}.fields,.bottom{grid-template-columns:1fr}.content{padding:15px}.registration{padding:20px 16px}textarea{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="logo"><div class="python-icon">Py</div><div><h1>Python Lab — Розгалуження</h1><p>Практичний інтерактив · if / elif / else</p></div></div></header>
+<div class="container">
+<section class="registration card" id="registration">
+<h2>Початок роботи</h2><p>Вкажи ім’я та клас. Далі на тебе чекають п’ять практичних місій. Тестів немає — лише програмування, запуск коду та власні рішення.</p>
+<form id="studentForm"><div class="fields">
+<div class="field"><label for="studentName">Ім’я та прізвище</label><input id="studentName" required maxlength="80" placeholder="Наприклад, Олена Петренко"></div>
+<div class="field"><label for="studentClass">Клас</label><input id="studentClass" required maxlength="15" placeholder="Наприклад, 9-Б"></div>
+</div><button class="primary">Розпочати практику →</button></form>
+</section>
+<section class="intro hidden" id="intro"><h2>Місія: навчити програму приймати рішення</h2><p>Виконуй завдання послідовно. Напиши програму в редакторі, введи тестові дані самостійно та натисни «Запустити». Коли переконаєшся, що завдання виконано, познач його завершеним.</p></section>
+<section class="progress card hidden" id="progress"><div class="progress-top"><span id="studentLabel">Практична робота</span><strong id="progressText">0 із 5 місій</strong></div><div class="track"><div class="fill" id="progressFill"></div></div></section>
+<div class="workspace hidden" id="workspace">
+<aside class="card"><div class="sidebar-title">Практичні місії</div><div class="mission-list" id="missionList"></div><div class="sidebar-note"><b>Пам’ятай!</b><br>Не потрібно проходити тести. Головне — зрозуміти умову, написати код, запустити його та проаналізувати результат.</div></aside>
+<main class="card">
+<div class="task-header"><div class="tag" id="taskLabel">Місія 1 із 5</div><h2 id="taskTitle"></h2><p id="taskDescription"></p></div>
+<div class="content"><div class="instruction" id="taskInstruction"></div><div class="concept" id="taskConcept"></div>
+<div class="editor-title"><span class="dots"><i></i><i></i><i></i></span><span>main.py</span><span>Python</span></div>
+<textarea id="editor" spellcheck="false" autocomplete="off" placeholder="# Напиши свою програму тут..."></textarea>
+<div class="help">Введи значення для input() у полі нижче. Якщо програма очікує кілька значень, розмісти їх у різних рядках.</div>
+<div class="field"><label for="stdin">Вхідні дані для програми</label><textarea id="stdin" style="min-height:75px" placeholder="Наприклад:&#10;18"></textarea></div>
+<div class="actions"><button class="btn run" id="runBtn">▶ Запустити програму</button><button class="btn hint" id="hintBtn">💡 Підказка</button><button class="btn clear" id="clearBtn">⌫ Очистити</button><button class="btn donebtn" id="doneBtn">✓ Позначити виконаним</button></div>
+<div class="console"><div class="console-head">▸ Консоль Python</div><div class="console-body" id="output">Тут з’явиться результат виконання програми.</div></div>
+<div class="feedback" id="feedback"></div><div class="hintbox" id="hintBox"></div>
+<div class="bottom"><div class="info"><h3>⌨ Корисні команди</h3><p><code>input()</code> — введення даних<br><code>int()</code> — ціле число<br><code>float()</code> — дійсне число<br><code>print()</code> — виведення<br><code>if / elif / else</code> — розгалуження</p></div><div class="info"><h3>🐍 Як працює розгалуження?</h3><p>Програма перевіряє умову. Якщо вона істинна — виконує один блок команд, інакше може перейти до наступної умови або до блоку else.</p></div></div>
+</div></main></div></div>
+<footer>Python Lab · Практика з програмування</footer>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+<script>
+const missions=[
+{title:"Світлофор",desc:"Допоможи пішоходу зрозуміти, чи можна переходити дорогу.",instruction:"Створи програму, яка отримує колір сигналу світлофора. Якщо введено «зелений» — виведи «Можна переходити». Якщо «червоний» — «Стій!». Для будь-якого іншого кольору виведи «Будь уважним і дочекайся сигналу».<br><br>Використай <span class='var'>if</span> та <span class='var'>else</span>. Введене значення збережи у змінній <span class='var'>color</span>.",concept:"<b>Одне розгалуження:</b> if перевіряє умову. else виконується тоді, коли умова if хибна.",example:"if умова:\n    команда_1\nelse:\n    команда_2",hint:"Порівняй змінну color з текстом «зелений». Для іншого випадку використай else.",starter:"color = input('Введи колір світлофора: ')\n\n# Допиши розгалуження"},
+{title:"Оцінка за результатом",desc:"Програма має визначити, чи достатньо балів набрав учень.",instruction:"Користувач вводить кількість балів від 0 до 100. Якщо балів 50 або більше — виведи «Зараховано». Інакше — «Потрібно попрацювати».<br><br>Використай змінну <span class='var'>score</span> та конструкцію <span class='var'>if / else</span>. Не забудь перетворити введене значення на число.",concept:"<b>Умова з порівнянням:</b> оператори &gt; , &lt; , &gt;= , &lt;= , == та != допомагають перевіряти значення.",example:"if score >= 50:\n    print('Зараховано')\nelse:\n    print('Потрібно попрацювати')",hint:"Значення score має бути числом. Перевір, чи воно більше або дорівнює 50.",starter:"score = int(input('Введи кількість балів: '))\n\n# Допиши розгалуження"},
+{title:"Калькулятор знижок",desc:"Визнач розмір знижки залежно від суми покупки.",instruction:"Магазин надає знижку залежно від суми покупки: якщо сума від 2000 грн — знижка 15%; якщо від 1000 до 1999 грн — 10%; якщо менше 1000 грн — 5%.<br><br>Виведи відсоток знижки. Використай <span class='var'>if / elif / else</span> та змінну <span class='var'>total</span>.",concept:"<b>Кілька варіантів:</b> elif перевіряє наступну умову, якщо попередня умова не виконалася. Порядок перевірок має значення.",example:"if умова_1:\n    команда_1\nelif умова_2:\n    команда_2\nelse:\n    команда_3",hint:"Спочатку перевір найбільшу суму (від 2000), потім межу 1000. Інакше перша умова може перехопити зайві значення.",starter:"total = float(input('Сума покупки, грн: '))\n\n# Визнач розмір знижки"},
+{title:"Визначення типу числа",desc:"З’ясуй, чи є число додатним, від’ємним або дорівнює нулю.",instruction:"Користувач вводить довільне ціле число. Програма повинна визначити: число додатне, від’ємне чи дорівнює нулю.<br><br>Використай змінну <span class='var'>n</span> та конструкцію <span class='var'>if / elif / else</span>. Передбач усі три можливі випадки.",concept:"<b>Три гілки:</b> перша умова перевіряє додатність, друга — від’ємність, а else залишається для нуля.",example:"if n > 0:\n    print('Додатне')\nelif n < 0:\n    print('Від’ємне')\nelse:\n    print('Нуль')",hint:"Для додатного числа перевір n > 0, для від’ємного — n < 0. Якщо обидві умови хибні, залишається нуль.",starter:"n = int(input('Введи ціле число: '))\n\n# Визнач тип числа"},
+{title:"Розумний пропуск",desc:"Створи програму, яка перевіряє вік і наявність учнівського квитка.",instruction:"Для входу на шкільний захід потрібно мати не менше 14 років і учнівський квиток. Користувач вводить вік та відповідь про наявність квитка (так/ні).<br><br>Якщо вік не менше 14 і квиток є — виведи «Вхід дозволено». Якщо вік менший за 14 — «Ще зарано». В усіх інших випадках — «Покажи учнівський квиток». Використай <span class='var'>if / elif / else</span> та логічний оператор <span class='var'>and</span>.",concept:"<b>Складена умова:</b> оператор and дає True лише тоді, коли істинні обидві умови. Можна поєднувати порівняння в одному if.",example:"if age >= 14 and ticket == 'так':\n    ...\nelif age < 14:\n    ...\nelse:\n    ...",hint:"Спочатку перевір обидві вимоги разом через and. Далі окремо перевір вік. Останній випадок опрацюй через else.",starter:"age = int(input('Скільки тобі років? '))\nticket = input('Є учнівський квиток? так/ні: ').lower()\n\n# Допиши умови"}
+];
+let current=0,completed=new Set(),codes={},py=null,student={};
+const $=id=>document.getElementById(id);
+function start(e){e.preventDefault();student={name:$('studentName').value.trim(),cls:$('studentClass').value.trim()};$('registration').classList.add('hidden');$('intro').classList.remove('hidden');$('progress').classList.remove('hidden');$('workspace').classList.remove('hidden');$('studentLabel').textContent=student.name+' · '+student.cls;renderList();loadMission(0);updateProgress();}
+$('studentForm').addEventListener('submit',start);
+function renderList(){$('missionList').innerHTML='';missions.forEach((m,i)=>{let b=document.createElement('button');b.className='mission'+(i===current?' active':'')+(completed.has(i)?' done':'');b.innerHTML='<span class="num">'+(completed.has(i)?'✓':i+1)+'</span><span><b>'+m.title+'</b><small>'+(completed.has(i)?'Виконано':'Практична місія')+'</small></span>';b.onclick=()=>loadMission(i);$('missionList').appendChild(b);});}
+function loadMission(i){if($('editor'))codes[current]=$('editor').value;current=i;let m=missions[i];$('taskLabel').textContent='Місія '+(i+1)+' із '+missions.length;$('taskTitle').textContent=m.title;$('taskDescription').textContent=m.desc;$('taskInstruction').innerHTML=m.instruction;$('taskConcept').innerHTML='<b>Коротко про головне</b><br>'+m.concept+'<pre>'+m.example+'</pre>';$('editor').value=codes[i]??m.starter;$('stdin').value='';$('output').textContent='Тут з’явиться результат виконання програми.';$('feedback').className='feedback';$('feedback').textContent='';$('hintBox').style.display='none';renderList();}
+function updateProgress(){let n=completed.size;$('progressText').textContent=n+' із 5 місій завершено';$('progressFill').style.width=(n/5*100)+'%';}
+$('editor').addEventListener('input',()=>{codes[current]=$('editor').value;});
+$('editor').addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();let s=e.target.selectionStart;let end=e.target.selectionEnd;e.target.setRangeText('    ',s,end,'end');}});
+$('runBtn').onclick=async()=>{let code=$('editor').value;codes[current]=code;let vals=$('stdin').value.split(/\r?\n/);let payload=JSON.stringify(vals);$('output').textContent='Запуск Python...';$('runBtn').disabled=true;try{if(!py)py=await loadPyodide();py.setStdout({batched:s=>{$('output').textContent+=s+'\n';}});py.setStderr({batched:s=>{$('output').textContent+='Помилка: '+s+'\n';}});let prefix="import builtins\\n_inputs = iter("+payload+")\\nbuiltins.input = lambda prompt='': next(_inputs)\\n";$('output').textContent='';await py.runPythonAsync(prefix+code);if(!$('output').textContent.trim())$('output').textContent='Програму виконано. Команда print() нічого не вивела.';$('feedback').className='feedback info';$('feedback').textContent='Код завершив роботу без критичної помилки. Перевір результат і спробуй інші вхідні дані.';}catch(err){$('output').textContent=String(err);$('feedback').className='feedback err';$('feedback').textContent='Не вдалося виконати програму. Перевір відступи, двокрапки, назви змінних та введені дані.';}finally{$('runBtn').disabled=false;}};
+$('hintBtn').onclick=()=>{$('hintBox').textContent='💡 '+missions[current].hint;$('hintBox').style.display='block';};
+$('clearBtn').onclick=()=>{$('editor').value='';codes[current]='';$('output').textContent='Редактор очищено. Напиши програму заново.';$('feedback').className='feedback';};
+$('doneBtn').onclick=()=>{codes[current]=$('editor').value;completed.add(current);$('feedback').className='feedback ok';$('feedback').textContent='Місію позначено як виконану. Можеш перейти до наступної або ще раз запустити програму з іншими даними.';renderList();updateProgress();if(completed.size===missions.length){$('progressText').textContent='Усі 5 місій завершено!';}};
+async function loadPyodide(){if(!window.loadPyodide)throw new Error('Не вдалося завантажити Python. Перевір підключення до Інтернету та онови сторінку.');return await window.loadPyodide();}
+</script>
+</body></html>
