@@ -1,1 +1,838 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Python — Лінійні алгоритми</title>
+
+<style>
+:root{
+--bg:#07111f;--panel:#101e30;--panel2:#15263b;
+--border:#263b54;--text:#e8f0fa;--muted:#9aadc3;
+--green:#55d68b;--blue:#55aaff;--orange:#ffbd69;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:radial-gradient(circle at 15% 10%,#12365b,transparent 30%),var(--bg);
+color:var(--text);font-family:"Segoe UI",Arial,sans-serif;min-height:100vh
+}
+header{
+padding:22px 5%;border-bottom:1px solid var(--border);
+background:#091626;display:flex;align-items:center;gap:15px;flex-wrap:wrap
+}
+.logo{display:flex;align-items:center;gap:13px}
+.python-icon{
+width:48px;height:48px;border-radius:13px;display:grid;
+place-items:center;font-size:23px;font-weight:900;
+background:linear-gradient(135deg,#3776ab,#ffd343);color:#102033
+}
+.logo h1{margin:0;font-size:22px}
+.logo p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.home-link{
+margin-left:auto;padding:11px 16px;border:1px solid #397bb5;
+border-radius:9px;background:#183b5b;color:white;
+text-decoration:none;font-size:13px;font-weight:bold
+}
+.container{max-width:1250px;margin:auto;padding:28px 4%}
+.registration,.progress,.sidebar,.main-panel{
+background:var(--panel);border:1px solid var(--border);border-radius:14px
+}
+.registration{max-width:650px;margin:10px auto 30px;padding:25px}
+.registration h2{margin-top:0}
+.registration p{color:var(--muted);line-height:1.6}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;font-weight:bold}
+input,select{
+width:100%;padding:12px;border:1px solid var(--border);
+border-radius:8px;background:#08121e;color:white;font:inherit
+}
+.start-btn{
+width:100%;margin-top:20px;padding:14px;border:0;
+border-radius:9px;background:#3889d6;color:white;
+font-weight:bold;font-size:15px;cursor:pointer
+}
+.intro{margin-bottom:22px}
+.intro h2{font-size:32px;margin-bottom:8px}
+.intro p{color:var(--muted);line-height:1.6}
+.progress{padding:17px 20px;margin-bottom:20px}
+.progress-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+.progress-top strong{color:var(--green)}
+.track{height:9px;background:#26364a;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#3889d6,#55d68b);transition:.3s}
+.workspace{display:grid;grid-template-columns:260px 1fr;gap:20px}
+.sidebar{overflow:hidden}
+.sidebar-title{padding:18px;border-bottom:1px solid var(--border);font-weight:bold}
+.mission-list{padding:10px}
+.mission{
+width:100%;display:flex;align-items:center;gap:12px;
+text-align:left;padding:13px 10px;margin-bottom:5px;
+border:1px solid transparent;border-radius:9px;
+background:transparent;color:var(--text);cursor:pointer
+}
+.mission:hover{background:var(--panel2)}
+.mission.active{background:#183452;border-color:#3679b7}
+.mission.done .num{background:#1d6949;color:#a9ffd0}
+.num{
+width:32px;height:32px;display:grid;place-items:center;
+border-radius:8px;background:#263b54;flex-shrink:0
+}
+.mission small{display:block;color:var(--muted);margin-top:4px}
+.main-panel{overflow:hidden;min-width:0}
+.task-header{padding:21px 23px;border-bottom:1px solid var(--border)}
+.task-label{color:var(--green);font-size:11px;font-weight:bold;letter-spacing:1px}
+.task-header h2{margin:8px 0;font-size:25px}
+.task-header p{color:var(--muted);line-height:1.6;margin:0}
+.task-content{padding:22px}
+.instruction{
+padding:16px;background:#14283e;border-left:4px solid var(--blue);
+border-radius:8px;line-height:1.7;margin-bottom:20px
+}
+.instruction strong{color:#8ecaff}
+.instruction code{color:var(--orange)}
+.editor-title{
+padding:12px 15px;background:#0b1725;
+border:1px solid var(--border);border-bottom:0;
+border-radius:9px 9px 0 0;color:#b9cce0;font-size:13px
+}
+textarea{
+width:100%;min-height:260px;resize:vertical;
+border:1px solid var(--border);border-radius:0 0 9px 9px;
+background:#08121e;color:#d8eaff;padding:18px;
+font:15px/1.7 Consolas,monospace;outline:none
+}
+textarea:focus{border-color:var(--blue)}
+.help{font-size:12px;color:var(--muted);margin:9px 0 15px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:17px 0}
+.action{
+border:0;padding:12px 17px;border-radius:8px;
+font-weight:bold;cursor:pointer
+}
+.run{background:var(--green);color:#082218}
+.hint{background:#244667;color:white}
+.clear{background:#29384b;color:white}
+.action:disabled{opacity:.5;cursor:not-allowed}
+.console{
+background:#07111b;border:1px solid var(--border);
+border-radius:9px;overflow:hidden
+}
+.console-head{padding:11px 15px;background:#132235;font-size:13px}
+.console-body{
+padding:17px;min-height:75px;color:#a9f2c4;
+font:14px/1.7 Consolas,monospace;white-space:pre-wrap
+}
+.feedback,.hint-box{
+display:none;margin-top:15px;padding:15px;border-radius:9px;line-height:1.6
+}
+.success{display:block;background:#123b2c;border:1px solid #27784f;color:#b5f5d0}
+.error{display:block;background:#3c2228;border:1px solid #82404b;color:#ffc2c8}
+.info{display:block;background:#14283e;border:1px solid #3679b7;color:#c9e5ff}
+.hint-box{background:#332d1e;border:1px solid #75603a;color:#ffe0a7}
+.bottom-info{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.info-card{background:var(--panel2);padding:15px;border:1px solid var(--border);border-radius:9px}
+.info-card h3{font-size:14px;margin-top:0}
+.info-card p{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:0}
+footer{text-align:center;padding:25px;color:#71869d;font-size:12px}
+body:not(.started) .intro,
+body:not(.started) .progress,
+body:not(.started) .workspace{display:none}
+body.started .registration{display:none}
+@media(max-width:800px){
+.workspace{grid-template-columns:1fr}
+.mission-list{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+.fields,.bottom-info{grid-template-columns:1fr}
+.container{padding:18px 3%}
+.task-content{padding:14px}
+.mission-list{grid-template-columns:1fr}
+.logo h1{font-size:18px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<div class="python-icon">Py</div>
+<div>
+<h1>Python — Лінійні алгоритми</h1>
+<p>5 практичних задач · Початковий рівень</p>
+</div>
+</div>
+<a class="home-link" href="https://sergiyko1984.github.io/interactives/">← На головну</a>
+</header>
+
+<div class="container">
+
+<section class="registration">
+<h2>Початок роботи</h2>
+<p>Вкажи свої дані та переходь до виконання п'яти практичних задач з Python.</p>
+
+<form id="studentForm">
+<div class="fields">
+<div class="field">
+<label>Прізвище</label>
+<input id="surname" required maxlength="60">
+</div>
+<div class="field">
+<label>Ім'я</label>
+<input id="firstName" required maxlength="60">
+</div>
+<div class="field">
+<label>Клас</label>
+<select id="studentClass" required>
+<option value="">Оберіть клас</option>
+<option>9-Б</option>
+<option>10-У</option>
+<option>10-К</option>
+<option>10-А/П</option>
+<option>10-П/П</option>
+<option>10-Т/П</option>
+<option>11-А</option>
+<option>11-І</option>
+<option>11-К</option>
+<option>11-У</option>
+<option>11-П</option>
+<option>11-М</option>
+<option>11-Х</option>
+<option>10-Технології</option>
+</select>
+</div>
+</div>
+<button class="start-btn" type="submit">Почати роботу →</button>
+<p style="font-size:12px">Написані програми автоматично зберігаються в браузері на цьому пристрої.</p>
+</form>
+</section>
+
+<section class="intro">
+<h2>Практична робота: Лінійні алгоритми</h2>
+<p>Виконай п'ять задач. Для кожної створи програму мовою Python, використовуючи введення даних, математичні обчислення та виведення результатів. За кожну правильно виконану задачу отримуєш 2 бали.</p>
+</section>
+
+<section class="progress">
+<div class="progress-top">
+<span>Твій прогрес</span>
+<strong id="progressText">0 із 5 задач · 0 балів</strong>
+</div>
+<div class="track"><div class="fill" id="progressFill"></div></div>
+</section>
+
+<div class="workspace">
+
+<aside class="sidebar">
+<div class="sidebar-title">Практичні задачі</div>
+<div class="mission-list" id="missionList"></div>
+</aside>
+
+<main class="main-panel">
+<div class="task-header">
+<div class="task-label" id="taskLabel">Задача 1 із 5</div>
+<h2 id="taskTitle"></h2>
+<p id="taskDescription"></p>
+</div>
+
+<div class="task-content">
+
+<div class="instruction" id="taskInstruction"></div>
+
+<div class="editor-title">● ● ● <span style="float:right">main.py · Python</span></div>
+
+<textarea id="codeEditor" spellcheck="false"
+placeholder="# Напиши свою програму тут..."></textarea>
+
+<div class="help">
+Використовуй input(), int(), float() та print().
+Можеш додавати власні пояснення й повідомлення.
+</div>
+
+<div class="actions">
+<button class="action run" id="runButton" onclick="checkCode()">▶ Запустити й перевірити</button>
+<button class="action hint" onclick="showHint()">💡 Підказка</button>
+<button class="action clear" onclick="clearCode()">⌫ Очистити</button>
+</div>
+
+<div class="console">
+<div class="console-head">▸ Результат перевірки</div>
+<div class="console-body" id="consoleOutput">Напиши програму та натисни «Запустити й перевірити».</div>
+</div>
+
+<div class="feedback" id="feedback"></div>
+<div class="hint-box" id="hintBox"></div>
+
+<div class="bottom-info">
+<div class="info-card">
+<h3>⌨ Корисні команди</h3>
+<p>
+<code>input()</code> — введення даних.<br>
+<code>int()</code> — ціле число.<br>
+<code>float()</code> — дійсне число.<br>
+<code>print()</code> — виведення результату.
+</p>
+</div>
+<div class="info-card">
+<h3>🐍 Лінійний алгоритм</h3>
+<p>Команди виконуються послідовно, одна за одною. У задачах немає розгалужень і циклів.</p>
+</div>
+</div>
+
+</div>
+</main>
+</div>
+</div>
+
+<footer>Кабінет інформатики · Python · Лінійні алгоритми</footer>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
+
+<script>
+
+// НАЛАШТУВАННЯ
+
+const STORAGE_KEY="zavdanya1_linear_python";
+
+let student=null;
+let currentMission=0;
+let completed=new Set();
+let codeByMission={};
+let pyodide=null;
+let pyodideLoading=null;
+
+// П'ЯТЬ ПРАКТИЧНИХ ЗАДАЧ
+
+const missions=[
+
+{
+title:"Покупка зошитів",
+description:"Допоможи покупцеві порахувати загальну вартість зошитів.",
+variables:["price","quantity","total"],
+inputCount:2,
+tests:[
+{input:["25","4"],expected:[100]},
+{input:["18","5"],expected:[90]},
+{input:["32","3"],expected:[96]}
+],
+instruction:`У магазині продаються зошити за однаковою ціною.
+
+Створи програму, яка обчислить загальну вартість покупки.
+
+Використай змінні:
+<ul>
+<li><code>price</code> — ціна одного зошита;</li>
+<li><code>quantity</code> — кількість зошитів;</li>
+<li><code>total</code> — загальна вартість.</li>
+</ul>
+Отримай від користувача ціну та кількість зошитів. Обчисли й виведи значення <strong>total</strong>.`,
+hint:"Щоб знайти загальну вартість, помнож ціну одного зошита на їх кількість."
+},
+
+{
+title:"Прямокутник",
+description:"Обчисли периметр і площу прямокутника.",
+variables:["a","b","p","s"],
+inputCount:2,
+tests:[
+{input:["5","3"],expected:[16,15]},
+{input:["8","4"],expected:[24,32]},
+{input:["10","6"],expected:[32,60]}
+],
+instruction:`Створи програму для обчислення периметра та площі прямокутника.
+
+Використай змінні:
+<ul>
+<li><code>a</code> — довжина прямокутника;</li>
+<li><code>b</code> — ширина прямокутника;</li>
+<li><code>p</code> — периметр;</li>
+<li><code>s</code> — площа.</li>
+</ul>
+Отримай довжину та ширину. Обчисли периметр і площу. Виведи спочатку <strong>p</strong>, потім <strong>s</strong>.`,
+hint:"Периметр — це подвоєна сума довжини та ширини. Площа — добуток довжини на ширину."
+},
+
+{
+title:"Поїздка автомобілем",
+description:"Допоможи водієві визначити відстань, яку проїде автомобіль.",
+variables:["speed","time","distance"],
+inputCount:2,
+tests:[
+{input:["60","2"],expected:[120]},
+{input:["80","3"],expected:[240]},
+{input:["75","1.5"],expected:[112.5]}
+],
+instruction:`Автомобіль рухається з постійною швидкістю.
+
+Створи програму, яка обчислить пройдену відстань.
+
+Використай змінні:
+<ul>
+<li><code>speed</code> — швидкість автомобіля (км/год);</li>
+<li><code>time</code> — час руху (год);</li>
+<li><code>distance</code> — пройдена відстань (км).</li>
+</ul>
+Отримай швидкість і час. Обчисли та виведи <strong>distance</strong>.`,
+hint:"Відстань дорівнює добутку швидкості на час. Використовуй float() для введення дійсних чисел."
+},
+
+{
+title:"Заробіток за роботу",
+description:"Порахуй, скільки грошей заробить працівник за виконану роботу.",
+variables:["payment","days","salary"],
+inputCount:2,
+tests:[
+{input:["500","5"],expected:[2500]},
+{input:["800","4"],expected:[3200]},
+{input:["650","6"],expected:[3900]}
+],
+instruction:`Працівник отримує однакову оплату за кожен робочий день.
+
+Створи програму для обчислення загального заробітку.
+
+Використай змінні:
+<ul>
+<li><code>payment</code> — оплата за один день;</li>
+<li><code>days</code> — кількість робочих днів;</li>
+<li><code>salary</code> — загальний заробіток.</li>
+</ul>
+Отримай два значення від користувача. Обчисли та виведи <strong>salary</strong>.`,
+hint:"Щоб знайти заробіток, помнож оплату за один день на кількість робочих днів."
+},
+
+{
+title:"Температурний конвертер",
+description:"Створи програму для переведення температури з градусів Цельсія у Фаренгейти.",
+variables:["c","f"],
+inputCount:1,
+tests:[
+{input:["0"],expected:[32]},
+{input:["100"],expected:[212]},
+{input:["25"],expected:[77]}
+],
+instruction:`Створи програму, яка переводить температуру з градусів Цельсія у градуси Фаренгейта.
+
+Використай змінні:
+<ul>
+<li><code>c</code> — температура в градусах Цельсія;</li>
+<li><code>f</code> — температура у градусах Фаренгейта.</li>
+</ul>
+Отримай значення температури. Виконай обчислення за формулою:
+
+<strong>F = C × 1.8 + 32</strong>
+
+Виведи результат у змінній <strong>f</strong>.`,
+hint:"Помнож температуру в градусах Цельсія на 1.8, а потім додай 32."
+}
+
+];
+
+// ЕЛЕМЕНТИ СТОРІНКИ
+
+const editor=document.getElementById("codeEditor");
+const consoleOutput=document.getElementById("consoleOutput");
+const feedback=document.getElementById("feedback");
+const hintBox=document.getElementById("hintBox");
+
+// ЗБЕРЕЖЕННЯ
+
+function saveDraft(){
+if(!student)return;
+
+codeByMission[currentMission]=editor.value;
+
+localStorage.setItem(STORAGE_KEY,JSON.stringify({
+student,
+currentMission,
+completed:[...completed],
+codes:codeByMission
+}));
+}
+
+function restoreDraft(){
+try{
+const data=JSON.parse(localStorage.getItem(STORAGE_KEY));
+if(!data || !data.student)return;
+
+if(confirm("Знайдено попередню роботу учня "+data.student.surname+" "+data.student.firstName+". Продовжити її?")){
+student=data.student;
+currentMission=Math.min(Math.max(data.currentMission||0,0),4);
+completed=new Set(data.completed||[]);
+codeByMission=data.codes||{};
+
+document.body.classList.add("started");
+renderMissionList();
+loadMission(currentMission);
+updateProgress();
+}
+}catch(e){
+console.log("Немає збереженої роботи.");
+}
+}
+
+// РЕЄСТРАЦІЯ
+
+document.getElementById("studentForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+student={
+surname:document.getElementById("surname").value.trim(),
+firstName:document.getElementById("firstName").value.trim(),
+studentClass:document.getElementById("studentClass").value
+};
+
+if(!student.surname || !student.firstName || !student.studentClass)return;
+
+document.body.classList.add("started");
+
+renderMissionList();
+loadMission(0);
+saveDraft();
+});
+
+// СПИСОК ЗАДАЧ
+
+function renderMissionList(){
+const list=document.getElementById("missionList");
+list.innerHTML="";
+
+missions.forEach((mission,index)=>{
+const button=document.createElement("button");
+
+button.className="mission";
+if(index===currentMission)button.classList.add("active");
+if(completed.has(index))button.classList.add("done");
+
+button.innerHTML=`
+<span class="num">${completed.has(index)?"✓":index+1}</span>
+<span>${mission.title}
+<small>${completed.has(index)?"Виконано · 2 бали":"Ще не виконано"}</small>
+</span>`;
+
+button.onclick=()=>loadMission(index);
+list.appendChild(button);
+});
+}
+
+// ВІДКРИТТЯ ЗАДАЧІ
+
+function loadMission(index){
+
+if(student)codeByMission[currentMission]=editor.value;
+
+currentMission=index;
+const mission=missions[index];
+
+document.getElementById("taskLabel").textContent="Задача "+(index+1)+" із 5";
+document.getElementById("taskTitle").textContent=mission.title;
+document.getElementById("taskDescription").textContent=mission.description;
+document.getElementById("taskInstruction").innerHTML=mission.instruction;
+
+editor.value=codeByMission[index]||"";
+
+consoleOutput.textContent="Напиши програму та натисни «Запустити й перевірити».";
+feedback.className="feedback";
+feedback.textContent="";
+hintBox.style.display="none";
+
+renderMissionList();
+updateProgress();
+saveDraft();
+}
+
+// ПРОГРЕС
+
+function updateProgress(){
+const count=completed.size;
+const points=count*2;
+
+document.getElementById("progressText").textContent=
+count+" із 5 задач · "+points+" із 10 балів";
+
+document.getElementById("progressFill").style.width=
+(count/5*100)+"%";
+}
+
+// ЗАВАНТАЖЕННЯ PYTHON
+
+async function loadPython(){
+
+if(pyodide)return pyodide;
+if(pyodideLoading)return pyodideLoading;
+
+pyodideLoading=loadPyodide({
+indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.2/full/"
+});
+
+try{
+pyodide=await pyodideLoading;
+return pyodide;
+}catch(e){
+pyodideLoading=null;
+throw e;
+}
+}
+
+// ВИКОНАННЯ ПРОГРАМИ
+
+async function executePython(code,inputs){
+
+const engine=await loadPython();
+const proxy=engine.toPy(inputs);
+
+engine.globals.set("__code",code);
+engine.globals.set("__inputs",proxy);
+
+try{
+
+const result=engine.runPython(`
+import ast, builtins, contextlib, io, json
+
+result={"output":"","error":"","assigned":[],"used":[],"inputs":0,"prints":0}
+
+try:
+    tree=ast.parse(__code)
+    assigned=set()
+    used=set()
+    input_count=0
+    print_count=0
+
+    for node in ast.walk(tree):
+        if isinstance(node,ast.Name):
+            if isinstance(node.ctx,ast.Store):
+                assigned.add(node.id)
+            elif isinstance(node.ctx,ast.Load):
+                used.add(node.id)
+
+        if isinstance(node,ast.Call) and isinstance(node.func,ast.Name):
+            if node.func.id=="input":
+                input_count+=1
+            if node.func.id=="print":
+                print_count+=1
+
+    result["assigned"]=list(assigned)
+    result["used"]=list(used)
+    result["inputs"]=input_count
+    result["prints"]=print_count
+
+    old_input=builtins.input
+    values=iter(__inputs)
+
+    def test_input(prompt=""):
+        try:
+            return str(next(values))
+        except StopIteration:
+            raise EOFError("Недостатньо введених даних")
+
+    output=io.StringIO()
+
+    try:
+        builtins.input=test_input
+        with contextlib.redirect_stdout(output):
+            exec(compile(__code,"<student>","exec"),{})
+    finally:
+        builtins.input=old_input
+
+    result["output"]=output.getvalue()
+
+except Exception as error:
+    result["error"]=type(error).__name__+": "+str(error)
+
+json.dumps(result,ensure_ascii=False)
+`);
+
+return JSON.parse(result);
+
+}finally{
+engine.globals.delete("__code");
+engine.globals.delete("__inputs");
+proxy.destroy();
+}
+}
+
+// ПЕРЕВІРКА ЧИСЕЛ
+
+function valuesMatch(output,expected){
+
+const numbers=output.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g)||[];
+
+if(numbers.length!==expected.length)return false;
+
+for(let i=0;i<expected.length;i++){
+
+const actual=Number(numbers[i]);
+
+if(!Number.isFinite(actual))return false;
+
+const tolerance=0.00001*Math.max(1,Math.abs(expected[i]));
+
+if(Math.abs(actual-expected[i])>tolerance)return false;
+}
+
+return true;
+}
+
+// ПЕРЕВІРКА ЗАДАЧІ
+
+async function validateSolution(code,mission){
+
+const first=await executePython(code,mission.tests[0].input);
+
+if(first.error){
+return {ok:false,message:"Помилка у програмі: "+first.error};
+}
+
+const assigned=new Set(first.assigned);
+const used=new Set(first.used);
+
+const missing=mission.variables.filter(v=>!assigned.has(v)||!used.has(v));
+
+if(missing.length){
+return {
+ok:false,
+message:"Перевір назви змінних. Потрібно створити та використати: "+missing.join(", ")
+};
+}
+
+if(first.inputs<mission.inputCount){
+return {ok:false,message:"Програма повинна отримати всі потрібні дані через input()."};
+}
+
+if(first.prints<1){
+return {ok:false,message:"Використай print() для виведення результату."};
+}
+
+for(let i=0;i<mission.tests.length;i++){
+
+const result=i===0?first:
+await executePython(code,mission.tests[i].input);
+
+if(result.error){
+return {ok:false,message:"Помилка під час контрольної перевірки: "+result.error};
+}
+
+if(!valuesMatch(result.output,mission.tests[i].expected)){
+return {
+ok:false,
+message:"Результат обчислення неправильний. Перевір формулу та порядок виведення."
+};
+}
+}
+
+return {
+ok:true,
+message:"Усі контрольні перевірки пройдено! Правильно виконано введення, обчислення та виведення результатів."
+};
+}
+
+// ЗАПУСК І ПЕРЕВІРКА
+
+async function checkCode(){
+
+const code=editor.value.trim();
+
+if(!code){
+feedback.className="feedback error";
+feedback.textContent="Спочатку напиши програму!";
+return;
+}
+
+saveDraft();
+
+const button=document.getElementById("runButton");
+button.disabled=true;
+button.textContent="⏳ Перевірка...";
+
+consoleOutput.textContent="Завантаження Python та перевірка програми...";
+feedback.className="feedback info";
+feedback.textContent="Зачекай, перевіряємо твою програму.";
+
+try{
+
+const result=await validateSolution(code,missions[currentMission]);
+
+if(result.ok){
+
+consoleOutput.textContent="✓ "+result.message;
+feedback.className="feedback success";
+feedback.textContent="Задачу зараховано!";
+
+if(!completed.has(currentMission)){
+completed.add(currentMission);
+saveDraft();
+updateProgress();
+renderMissionList();
+
+if(completed.size===5){
+feedback.textContent="Вітаємо! Усі 5 задач виконано! Твій результат — 10 із 10 балів.";
+alert("Вітаємо! Ти виконав усі п'ять практичних задач!");
+}else{
+feedback.textContent+=" Отримано 2 бали. Можеш переходити до наступної задачі.";
+}
+}else{
+feedback.textContent+=" Цю задачу вже було зараховано.";
+}
+
+}else{
+
+consoleOutput.textContent="✗ "+result.message;
+feedback.className="feedback error";
+feedback.textContent="Задачу поки не зараховано. Виправ помилку та спробуй ще раз.";
+}
+
+}catch(error){
+
+consoleOutput.textContent=error.message||String(error);
+feedback.className="feedback error";
+feedback.textContent="Не вдалося запустити Python. Перевір підключення до Інтернету.";
+
+}finally{
+button.disabled=false;
+button.textContent="▶ Запустити й перевірити";
+}
+}
+
+// ПІДКАЗКА
+
+function showHint(){
+hintBox.textContent="💡 "+missions[currentMission].hint;
+hintBox.style.display="block";
+}
+
+// ОЧИЩЕННЯ
+
+function clearCode(){
+editor.value="";
+codeByMission[currentMission]="";
+saveDraft();
+
+consoleOutput.textContent="Редактор очищено.";
+feedback.className="feedback";
+feedback.textContent="";
+hintBox.style.display="none";
+}
+
+// АВТОЗБЕРЕЖЕННЯ
+
+editor.addEventListener("input",()=>{
+if(student)saveDraft();
+});
+
+editor.addEventListener("keydown",function(e){
+if(e.key==="Tab"){
+e.preventDefault();
+const start=this.selectionStart;
+this.value=this.value.substring(0,start)+"    "+this.value.substring(this.selectionEnd);
+this.selectionStart=this.selectionEnd=start+4;
+saveDraft();
+}
+});
+
+// ПОЧАТКОВИЙ СТАН
+
+restoreDraft();
+
+</script>
+</body>
+</html>
+
