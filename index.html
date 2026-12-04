@@ -6,285 +6,106 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="description" content="Інтерактивні навчальні матеріали.">
 <title>Інтерактивні матеріали</title>
-
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Arial, sans-serif;
-    color: #eaf2ff;
-    background:
-        radial-gradient(circle at 15% 10%, #15345a 0, transparent 35%),
-        radial-gradient(circle at 85% 85%, #281b52 0, transparent 35%),
-        #071426;
-}
-
-.container {
-    max-width: 1150px;
-    margin: 0 auto;
-    padding: 30px 20px;
-}
-
-header {
-    text-align: center;
-    padding: 55px 15px 45px;
-}
-
-.logo {
-    width: 76px;
-    height: 76px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 22px;
-    border-radius: 22px;
-    font-size: 38px;
-    background: linear-gradient(135deg, #2563eb, #7045c5);
-    box-shadow: 0 10px 35px rgba(37, 99, 235, 0.3);
-}
-
-h1 {
-    margin: 0 0 15px;
-    font-size: clamp(28px, 5vw, 42px);
-    letter-spacing: -1px;
-}
-
-.subtitle {
-    max-width: 650px;
-    margin: 0 auto;
-    color: #aabbd3;
-    font-size: 16px;
-    line-height: 1.7;
-}
-
-.section {
-    margin-top: 42px;
-}
-
-.section-title {
-    margin: 0 0 22px;
-    padding-left: 13px;
-    border-left: 4px solid #5285c7;
-    font-size: 21px;
-    line-height: 1.4;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    min-height: 260px;
-    padding: 25px;
-    border: 1px solid #29466c;
-    border-radius: 16px;
-    background: rgba(17, 35, 61, 0.88);
-    transition:
-        transform 0.3s ease,
-        border-color 0.3s ease,
-        box-shadow 0.3s ease,
-        background 0.3s ease;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    border-color: #60a5fa;
-    background: rgba(20, 42, 73, 0.96);
-    box-shadow:
-        0 0 12px rgba(59, 130, 246, 0.35),
-        0 0 28px rgba(59, 130, 246, 0.22),
-        0 0 45px rgba(124, 58, 237, 0.13),
-        0 15px 35px rgba(0, 0, 0, 0.3);
-}
-
-.card-icon {
-    width: 58px;
-    height: 58px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-    border-radius: 14px;
-    font-size: 29px;
-    background: linear-gradient(135deg, #174a82, #392d75);
-    transition:
-        box-shadow 0.3s ease,
-        transform 0.3s ease;
-}
-
-.card:hover .card-icon {
-    transform: scale(1.05);
-    box-shadow:
-        0 0 12px rgba(59, 130, 246, 0.35),
-        0 0 22px rgba(124, 58, 237, 0.2);
-}
-
-.card h3 {
-    margin: 0 0 12px;
-    font-size: 21px;
-    line-height: 1.35;
-}
-
-.card p {
-    margin: 0 0 22px;
-    color: #aabbd3;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.card a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    margin-top: auto;
-    padding: 12px 17px;
-    border-radius: 8px;
-    color: white;
-    background: linear-gradient(135deg, #2563eb, #5140a9);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-    transition:
-        filter 0.2s ease,
-        box-shadow 0.2s ease,
-        transform 0.2s ease;
-}
-
-.card a:hover {
-    filter: brightness(1.15);
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.35);
-}
-
-.card a span {
-    transition: transform 0.2s ease;
-}
-
-.card a:hover span {
-    transform: translateX(4px);
-}
-
-footer {
-    margin-top: 55px;
-    padding: 20px 10px;
-    border-top: 1px solid #203955;
-    color: #8297b2;
-    text-align: center;
-    font-size: 13px;
-}
-
-@media (max-width: 600px) {
-    .container {
-        padding: 15px;
-    }
-
-    header {
-        padding: 40px 5px 35px;
-    }
-
-    .section {
-        margin-top: 35px;
-    }
-
-    .card {
-        min-height: 240px;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .card,
-    .card-icon,
-    .card a,
-    .card a span {
-        transition: none;
-    }
-
-    .card:hover,
-    .card:hover .card-icon {
-        transform: none;
-    }
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Arial,sans-serif;color:#eaf2ff;background:radial-gradient(circle at 15% 10%,#15345a 0,transparent 35%),radial-gradient(circle at 85% 85%,#281b52 0,transparent 35%),#071426}
+.container{max-width:1150px;margin:0 auto;padding:30px 20px}
+header{text-align:center;padding:55px 15px 30px}
+.logo{width:76px;height:76px;display:flex;align-items:center;justify-content:center;margin:0 auto 22px;border-radius:22px;font-size:38px;background:linear-gradient(135deg,#2563eb,#7045c5);box-shadow:0 10px 35px rgba(37,99,235,.3)}
+h1{margin:0 0 15px;font-size:clamp(28px,5vw,42px);letter-spacing:-1px}
+.subtitle{max-width:650px;margin:0 auto;color:#aabbd3;font-size:16px;line-height:1.7}
+.category-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px auto 35px}
+.category-nav a{padding:10px 14px;border:1px solid #29466c;border-radius:9px;color:#cfe1fa;background:rgba(17,35,61,.8);text-decoration:none;font-size:13px;transition:all .2s}
+.category-nav a:hover{transform:translateY(-2px);border-color:#60a5fa;background:#19385f}
+.section{margin-top:42px;scroll-margin-top:20px}
+.section-title{margin:0 0 22px;padding-left:13px;border-left:4px solid #5285c7;font-size:21px;line-height:1.4}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.card{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:260px;padding:25px;border:1px solid #29466c;border-radius:16px;background:rgba(17,35,61,.88);transition:transform .3s,border-color .3s,box-shadow .3s,background .3s}
+.card:hover{transform:translateY(-7px);border-color:#60a5fa;background:rgba(20,42,73,.96);box-shadow:0 0 12px rgba(59,130,246,.35),0 0 28px rgba(59,130,246,.22),0 0 45px rgba(124,58,237,.13),0 15px 35px rgba(0,0,0,.3)}
+.card-icon{width:58px;height:58px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;border-radius:14px;font-size:29px;background:linear-gradient(135deg,#174a82,#392d75);transition:all .3s}
+.card:hover .card-icon{transform:scale(1.05);box-shadow:0 0 12px rgba(59,130,246,.35),0 0 22px rgba(124,58,237,.2)}
+.card h3{margin:0 0 12px;font-size:21px;line-height:1.35}
+.card p{margin:0 0 22px;color:#aabbd3;font-size:14px;line-height:1.6}
+.card a.action{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:auto;padding:12px 17px;border-radius:8px;color:white;background:linear-gradient(135deg,#2563eb,#5140a9);text-decoration:none;font-size:14px;font-weight:bold;transition:all .2s}
+.card a.action:hover{filter:brightness(1.15);box-shadow:0 0 15px rgba(59,130,246,.35)}
+.card a.action span{transition:transform .2s}
+.card a.action:hover span{transform:translateX(4px)}
+.empty-note{padding:22px 25px;border:1px dashed #345477;border-radius:14px;color:#91a8c5;background:rgba(17,35,61,.42);font-size:14px;line-height:1.6}
+footer{margin-top:55px;padding:20px 10px;border-top:1px solid #203955;color:#8297b2;text-align:center;font-size:13px}
+@media(max-width:600px){.container{padding:15px}header{padding:40px 5px 25px}.section{margin-top:35px}.card{min-height:240px}.category-nav{gap:8px}.category-nav a{font-size:12px;padding:9px 11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}.card:hover,.card:hover .card-icon,.category-nav a:hover{transform:none}}
 </style>
 </head>
-
 <body>
-
 <div class="container">
+<header>
+<div class="logo">✦</div>
+<h1>Інтерактивні матеріали</h1>
+<div class="subtitle">Навчальні інструменти для практичної роботи, експериментів та інтерактивного навчання.</div>
+</header>
 
-    <header>
-        <div class="logo">✦</div>
-        <h1>Інтерактивні матеріали</h1>
-        <div class="subtitle">
-            Навчальні інструменти для практичної роботи,
-            експериментів та інтерактивного навчання.
-        </div>
-    </header>
+<nav class="category-nav" aria-label="Розділи навчальних матеріалів">
+<a href="#text-editor">Текстовий редактор</a>
+<a href="#presentations">Презентації</a>
+<a href="#spreadsheets">Табличний редактор</a>
+<a href="#databases">Бази даних</a>
+<a href="#graphics">Графічний редактор</a>
+<a href="#programming">Програмування</a>
+<a href="#technology">Технології</a>
+</nav>
 
-    <main>
+<main>
+<section class="section" id="text-editor">
+<h2 class="section-title">📝 Текстовий редактор</h2>
+<div class="empty-note">Матеріали та інтерактивні завдання з теми текстових редакторів.</div>
+</section>
 
-        <section class="section">
-            <h2 class="section-title">8–9 класи НУШ</h2>
+<section class="section" id="presentations">
+<h2 class="section-title">📊 Редактор презентацій</h2>
+<div class="empty-note">Матеріали та інтерактивні завдання зі створення й оформлення презентацій.</div>
+</section>
 
-            <div class="cards">
+<section class="section" id="spreadsheets">
+<h2 class="section-title">📈 Табличний редактор</h2>
+<div class="empty-note">Матеріали та інтерактивні завдання з електронних таблиць, формул і функцій.</div>
+</section>
 
-                <article class="card">
-                    <div class="card-icon">🐍</div>
+<section class="section" id="databases">
+<h2 class="section-title">🗄️ Бази даних</h2>
+<div class="empty-note">Матеріали та інтерактивні завдання з баз даних, таблиць, запитів і звітів.</div>
+</section>
 
-                    <h3>Python Lab 3 — Тести та лінійні алгоритми</h3>
+<section class="section" id="graphics">
+<h2 class="section-title">🎨 Графічний редактор</h2>
+<div class="empty-note">Матеріали та інтерактивні завдання зі створення й редагування графічних зображень.</div>
+</section>
 
-                    <p>
-                        Практичний тренажер для складання програм
-                        із лінійними алгоритмами: змінні, введення
-                        та виведення даних, арифметичні обчислення.
-                        Тестові завдання та практичні місії
-                        з автоматичною перевіркою.
-                    </p>
-
-                    <a href="https://sergiyko1984.github.io/interactives/python-lab-3.html">
-                        Відкрити тренажер
-                        <span>→</span>
-                    </a>
-                </article>
-
-                <article class="card">
-                    <div class="card-icon">🔀</div>
-
-                    <h3>Python Lab — Розгалуження</h3>
-
-                    <p>
-                        Практичний тренажер для вивчення умовних
-                        операторів if, elif та else. Виконуйте
-                        практичні місії, пишіть і запускайте власний
-                        код та перевіряйте результат виконання.
-                        Без тестів.
-                    </p>
-
-                    <a href="https://sergiyko1984.github.io/interactives/python_lab_rozgaluzhennia.html">
-                        Відкрити інтерактив
-                        <span>→</span>
-                    </a>
-                </article>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer>
-        © 2026 Кабінет інформатики
-    </footer>
-
+<section class="section" id="programming">
+<h2 class="section-title">🐍 Програмування</h2>
+<div class="cards">
+<article class="card">
+<div class="card-icon">🐍</div>
+<h3>Python Lab 3 — Тести та лінійні алгоритми</h3>
+<p>Практичний тренажер для складання програм із лінійними алгоритмами: змінні, введення та виведення даних, арифметичні обчислення. Тестові завдання та практичні місії з автоматичною перевіркою.</p>
+<a class="action" href="https://sergiyko1984.github.io/interactives/python-lab-3.html">Відкрити тренажер <span>→</span></a>
+</article>
+<article class="card">
+<div class="card-icon">🔀</div>
+<h3>Python Lab — Розгалуження</h3>
+<p>Практичний тренажер для вивчення умовних операторів if, elif та else. Виконуйте практичні місії, пишіть і запускайте власний код та перевіряйте результат виконання. Без тестів.</p>
+<a class="action" href="https://sergiyko1984.github.io/interactives/python_lab_rozgaluzhennia.html">Відкрити інтерактив <span>→</span></a>
+</article>
 </div>
+</section>
 
+<section class="section" id="technology">
+<h2 class="section-title">🛠️ Технології</h2>
+<div class="empty-note">Навчальні проєкти, практичні роботи та інтерактивні матеріали з технологій.</div>
+</section>
+</main>
+
+<footer>© 2026 Кабінет інформатики</footer>
+</div>
 </body>
 </html>
