@@ -429,7 +429,6 @@ footer {
         <!-- РОБОЧА ОБЛАСТЬ -->
         <main>
 
-            <!-- КНОПКИ НАВІГАЦІЇ НАД ЗАВДАННЯМ -->
             <div class="navigation">
                 <button id="prevBtn" class="secondary" onclick="changeTask(-1)">← Попереднє</button>
                 <button id="nextBtn" class="primary" onclick="changeTask(1)">Наступне →</button>
@@ -438,17 +437,14 @@ footer {
             <section class="card">
                 <h2 id="taskTitle">Завдання 1</h2>
 
-                <!-- УМОВА ЗАВДАННЯ -->
                 <div id="taskCondition" class="task-condition"></div>
 
-                <!-- РЕДАКТОР КОДУ -->
                 <div class="editor-section">
                     <h3>Редактор Python</h3>
                     <textarea id="codeEditor" spellcheck="false" placeholder="Напиши тут свою програму..."></textarea>
                     <div class="small">Напиши програму та натисни кнопку «Запустити програму».</div>
                 </div>
 
-                <!-- ВХІДНІ ДАНІ ТА РЕЗУЛЬТАТ ОДНЕ ПІД ОДНИМ -->
                 <div class="io-section">
                     <div>
                         <h3>Вхідні дані</h3>
@@ -648,6 +644,9 @@ let currentTask = 0;
 let pyodide = null;
 let pythonLoading = false;
 
+// Чи показується історія input() замість початкових даних
+let inputTranscriptShown = false;
+
 function makeStudentKey(surname, firstname, className) {
     return (
         surname.trim().toLowerCase() + "|" +
@@ -724,6 +723,8 @@ function login() {
 
     currentTask = Number(profile.currentTask) || 0;
 
+    inputTranscriptShown = false;
+
     document.getElementById("loginScreen").classList.add("hidden");
     document.getElementById("mainScreen").classList.remove("hidden");
 
@@ -750,6 +751,7 @@ function logout() {
     saveDatabase();
 
     currentProfileKey = null;
+    inputTranscriptShown = false;
 
     document.getElementById("mainScreen").classList.add("hidden");
     document.getElementById("loginScreen").classList.remove("hidden");
@@ -801,7 +803,7 @@ function saveCurrentCode() {
 }
 
 function saveCurrentInput() {
-    if (!currentProfileKey) return;
+    if (!currentProfileKey || inputTranscriptShown) return;
 
     const profile = database.profiles[currentProfileKey];
 
@@ -818,6 +820,8 @@ function showTask(index) {
         saveCurrentCode();
         saveCurrentInput();
     }
+
+    inputTranscriptShown = false;
 
     currentTask = index;
 
@@ -911,6 +915,7 @@ async function loadPython() {
     }
 }
 
+// ВИКОНАННЯ PYTHON
 async function executePython(code, inputs) {
     const py = await loadPython();
 
@@ -947,7 +952,7 @@ def __custom_input(prompt=""):
     value = str(__values[__position])
     __position += 1
 
-    __display.write(str(prompt) + value + "\\\\n")
+    __display.write(str(prompt) + value + "\\n")
     return value
 
 sys.stdout = __program_output
@@ -962,10 +967,10 @@ finally:
     builtins.input = __old_input
 
 __actual = __program_output.getvalue()
-__shown = __display.getvalue() + __actual
 
 json.dumps({
-    "output": __shown,
+    "input": __display.getvalue(),
+    "output": __actual,
     "actual": __actual,
     "error": __error
 }, ensure_ascii=False)
@@ -975,10 +980,11 @@ json.dumps({
     return JSON.parse(result);
 }
 
+// ЗАПУСК ПРОГРАМИ
 async function runCurrentCode() {
     const code = document.getElementById("codeEditor").value;
-    const inputs = document.getElementById("inputData").value;
     const output = document.getElementById("outputData");
+    const inputArea = document.getElementById("inputData");
     const status = document.getElementById("taskStatus");
 
     if (!code.trim()) {
@@ -987,8 +993,18 @@ async function runCurrentCode() {
         return;
     }
 
+    const profile = database.profiles[currentProfileKey];
+
+    // Беремо початкові дані, а не текст підказок input()
+    const inputs = inputTranscriptShown
+        ? (profile.inputs[currentTask] || "")
+        : inputArea.value;
+
     saveCurrentCode();
-    saveCurrentInput();
+
+    if (!inputTranscriptShown) {
+        saveCurrentInput();
+    }
 
     document.getElementById("runBtn").disabled = true;
     document.getElementById("checkBtn").disabled = true;
@@ -999,6 +1015,11 @@ async function runCurrentCode() {
     try {
         const result = await executePython(code, inputs);
 
+        // Показуємо підказки input() та введені значення
+        inputArea.value = result.input;
+        inputTranscriptShown = true;
+
+        // Показуємо тільки результат print()
         output.value = result.output;
 
         if (result.error) {
@@ -1008,6 +1029,7 @@ async function runCurrentCode() {
             status.textContent = "Програму виконано. Переглянь результат.";
             status.className = "status good";
         }
+
     } catch (error) {
         output.value = "";
         status.textContent = "Не вдалося виконати програму: " + error.message;
@@ -1040,6 +1062,7 @@ function compareResults(actual, expected) {
     return true;
 }
 
+// АВТОМАТИЧНА ПЕРЕВІРКА
 async function checkTask() {
     const code = document.getElementById("codeEditor").value;
 
@@ -1114,14 +1137,21 @@ async function checkTask() {
     document.getElementById("checkBtn").disabled = false;
 }
 
+// АВТОЗБЕРЕЖЕННЯ КОДУ
 document.getElementById("codeEditor").addEventListener("input", () => {
     saveCurrentCode();
 });
 
+// АВТОЗБЕРЕЖЕННЯ ВХІДНИХ ДАНИХ
 document.getElementById("inputData").addEventListener("input", () => {
+    if (inputTranscriptShown) {
+        inputTranscriptShown = false;
+    }
+
     saveCurrentInput();
 });
 
+// ЗБЕРЕЖЕННЯ ПЕРЕД ЗАКРИТТЯМ СТОРІНКИ
 window.addEventListener("beforeunload", () => {
     if (currentProfileKey) {
         saveCurrentCode();
