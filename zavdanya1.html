@@ -43,7 +43,7 @@ h1 {
     margin-bottom: 18px;
 }
 
-input, textarea {
+input, textarea, select {
     width: 100%;
     padding: 11px;
     border: 1px solid #385574;
@@ -53,6 +53,11 @@ input, textarea {
     font-size: 15px;
     margin-top: 7px;
     font-family: Arial, sans-serif;
+}
+
+select option {
+    background: #10243d;
+    color: white;
 }
 
 label {
@@ -263,9 +268,10 @@ textarea.small {
 <h1>Python Lab</h1>
 <div class="subtitle">Практична робота. Лінійні алгоритми</div>
 
-<!-- ВХІД / РЕЄСТРАЦІЯ -->
+<!-- ВХІД -->
 <div id="loginScreen" class="card">
     <h2>Вхід до практичної роботи</h2>
+
     <p class="description">
         Введіть свої дані. Якщо ви вже працювали над завданнями,
         система відновить ваш попередній результат.
@@ -278,12 +284,29 @@ textarea.small {
     <input id="firstname" type="text" placeholder="Введіть ім’я">
 
     <label for="className">Клас</label>
-    <input id="className" type="text" placeholder="Наприклад: 10-А">
+    <select id="className">
+        <option value="">Оберіть клас</option>
+        <option value="9-Б">9-Б</option>
+        <option value="10-У">10-У</option>
+        <option value="10-К">10-К</option>
+        <option value="10-А/П">10-А/П</option>
+        <option value="10-П/П">10-П/П</option>
+        <option value="10-Т/П">10-Т/П</option>
+        <option value="11-А">11-А</option>
+        <option value="11-І">11-І</option>
+        <option value="11-К">11-К</option>
+        <option value="11-У">11-У</option>
+        <option value="11-П">11-П</option>
+        <option value="11-М">11-М</option>
+        <option value="11-Х">11-Х</option>
+        <option value="10-Технології">10-Технології</option>
+    </select>
 
     <button class="primary" onclick="login()">Увійти / Продовжити</button>
 
     <div id="loginMessage"></div>
 </div>
+
 
 <!-- ОСНОВНА РОБОЧА ОБЛАСТЬ -->
 <div id="mainScreen" class="hidden">
@@ -309,13 +332,11 @@ textarea.small {
 
     <div class="workspace">
 
-        <!-- СПИСОК ЗАВДАНЬ -->
         <aside class="sidebar">
             <h3>Завдання</h3>
             <div id="taskList"></div>
         </aside>
 
-        <!-- РОБОЧА ОБЛАСТЬ -->
         <main class="task-area">
             <div class="card">
 
@@ -326,6 +347,7 @@ textarea.small {
                 <div class="requirements" id="taskRequirements"></div>
 
                 <div class="io-title">Код програми Python</div>
+
                 <textarea id="code" class="code"
                     spellcheck="false"
                     placeholder="Напишіть тут програму Python..."
@@ -374,7 +396,9 @@ textarea.small {
 
 </div>
 
+
 <script>
+
 /* ==========================================
    НАЛАШТУВАННЯ ТА ЗБЕРЕЖЕННЯ
 ========================================== */
@@ -390,7 +414,9 @@ let currentTask = 0;
 let pyodide = null;
 let pyodideLoading = false;
 
+
 const tasks = [
+
 {
     title: "Завдання 1. Купівля зошитів",
     description: "Учень купує кілька однакових зошитів. Відомо ціну одного зошита та їх кількість.",
@@ -401,6 +427,7 @@ const tasks = [
         { input: ["12", "8"], expected: [96] }
     ]
 },
+
 {
     title: "Завдання 2. Прямокутник",
     description: "Дано довжину та ширину прямокутника.",
@@ -411,6 +438,7 @@ const tasks = [
         { input: ["10", "6"], expected: [32, 60] }
     ]
 },
+
 {
     title: "Завдання 3. Подорож автомобілем",
     description: "Автомобіль рухається з постійною швидкістю.",
@@ -421,6 +449,7 @@ const tasks = [
         { input: ["75", "1.5"], expected: [112.5] }
     ]
 },
+
 {
     title: "Завдання 4. Заробіток",
     description: "Працівник отримує оплату за кожен відпрацьований день.",
@@ -431,6 +460,7 @@ const tasks = [
         { input: ["650", "6"], expected: [3900] }
     ]
 },
+
 {
     title: "Завдання 5. Переведення температури",
     description: "Температуру задано у градусах Цельсія.",
@@ -441,6 +471,7 @@ const tasks = [
         { input: ["25"], expected: [77] }
     ]
 },
+
 {
     title: "Завдання 6. Знижка на покупку",
     description: "У магазині діє знижка на товар.",
@@ -451,6 +482,7 @@ const tasks = [
         { input: ["50", "2", "15"], expected: [85] }
     ]
 },
+
 {
     title: "Завдання 7. Середній бал",
     description: "Учень отримав три оцінки з навчальних предметів.",
@@ -461,6 +493,7 @@ const tasks = [
         { input: ["12", "10", "11"], expected: [11] }
     ]
 },
+
 {
     title: "Завдання 8. Переведення секунд",
     description: "Дано загальну кількість секунд.",
@@ -488,10 +521,6 @@ function loadDatabase() {
             if (data && data.profiles) {
                 database = data;
             } else {
-                /*
-                  Спроба перенести старий профіль,
-                  якщо він зберігався без списку profiles.
-                */
                 database = { profiles: {} };
 
                 if (data && data.surname && data.firstname && data.className) {
@@ -559,12 +588,12 @@ function getProfile() {
 function login() {
     const surname = document.getElementById("surname").value.trim();
     const firstname = document.getElementById("firstname").value.trim();
-    const className = document.getElementById("className").value.trim();
+    const className = document.getElementById("className").value;
     const message = document.getElementById("loginMessage");
 
     if (!surname || !firstname || !className) {
         message.innerHTML =
-            '<div class="message bad">Заповніть усі три поля.</div>';
+            '<div class="message bad">Заповніть усі три поля та оберіть клас.</div>';
         return;
     }
 
@@ -585,11 +614,13 @@ function login() {
             '<div class="message good">Ваш попередній прогрес знайдено. Продовжуємо роботу!</div>';
     } else {
         currentStudentKey = key;
+
         database.profiles[key] = createProfile(
             surname,
             firstname,
             className
         );
+
         saveDatabase();
 
         message.innerHTML =
@@ -647,7 +678,6 @@ function logout() {
     document.getElementById("firstname").value = "";
     document.getElementById("className").value = "";
     document.getElementById("loginMessage").innerHTML = "";
-
     document.getElementById("taskMessage").innerHTML = "";
 }
 
@@ -1066,7 +1096,7 @@ window.addEventListener("beforeunload", function() {
 ========================================== */
 
 loadDatabase();
-</script>
 
+</script>
 </body>
 </html>
