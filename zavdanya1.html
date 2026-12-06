@@ -4,11 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
 <title>Python Lab — Лінійні алгоритми</title>
+
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -81,28 +85,36 @@ button {
     color: white;
 }
 
-.primary:hover { background: #1d4ed8; }
+.primary:hover {
+    background: #1d4ed8;
+}
 
 .secondary {
     background: #29445f;
     color: white;
 }
 
-.secondary:hover { background: #365979; }
+.secondary:hover {
+    background: #365979;
+}
 
 .danger {
     background: #b91c1c;
     color: white;
 }
 
-.danger:hover { background: #991b1b; }
+.danger:hover {
+    background: #991b1b;
+}
 
 .success {
     background: #15803d;
     color: white;
 }
 
-.hidden { display: none !important; }
+.hidden {
+    display: none !important;
+}
 
 .topbar {
     display: flex;
@@ -207,15 +219,19 @@ textarea.code {
 }
 
 textarea.small {
-    min-height: 75px;
+    min-height: 85px;
     resize: vertical;
     font-family: Consolas, monospace;
 }
 
 .io-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.io-grid > div {
+    width: 100%;
 }
 
 .io-title {
@@ -255,9 +271,13 @@ textarea.small {
 }
 
 @media(max-width: 750px) {
-    body { padding: 10px; }
-    .workspace { grid-template-columns: 1fr; }
-    .io-grid { grid-template-columns: 1fr; }
+    body {
+        padding: 10px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 </head>
@@ -270,6 +290,7 @@ textarea.small {
 
 <!-- ВХІД -->
 <div id="loginScreen" class="card">
+
     <h2>Вхід до практичної роботи</h2>
 
     <p class="description">
@@ -302,7 +323,9 @@ textarea.small {
         <option value="10-Технології">10-Технології</option>
     </select>
 
-    <button class="primary" onclick="login()">Увійти / Продовжити</button>
+    <button class="primary" onclick="login()">
+        Увійти / Продовжити
+    </button>
 
     <div id="loginMessage"></div>
 </div>
@@ -312,13 +335,18 @@ textarea.small {
 <div id="mainScreen" class="hidden">
 
     <div class="card">
+
         <div class="topbar">
             <div>
                 <div class="student-info" id="studentInfo"></div>
-                <div class="score" id="scoreInfo">Результат: 0 / 12 балів</div>
+                <div class="score" id="scoreInfo">
+                    Результат: 0 / 12 балів
+                </div>
             </div>
 
-            <button class="danger" onclick="logout()">Вийти</button>
+            <button class="danger" onclick="logout()">
+                Вийти
+            </button>
         </div>
 
         <div class="progress-wrap">
@@ -328,16 +356,20 @@ textarea.small {
         <div class="progress-text" id="progressText">
             Виконано 0 із 8 завдань
         </div>
+
     </div>
 
     <div class="workspace">
 
+        <!-- СПИСОК ЗАВДАНЬ -->
         <aside class="sidebar">
             <h3>Завдання</h3>
             <div id="taskList"></div>
         </aside>
 
+        <!-- РОБОЧА ОБЛАСТЬ -->
         <main class="task-area">
+
             <div class="card">
 
                 <h2 class="task-title" id="taskTitle"></h2>
@@ -348,25 +380,38 @@ textarea.small {
 
                 <div class="io-title">Код програми Python</div>
 
-                <textarea id="code" class="code"
+                <textarea
+                    id="code"
+                    class="code"
                     spellcheck="false"
                     placeholder="Напишіть тут програму Python..."
-                    oninput="saveCurrentCode()"></textarea>
+                    oninput="saveCurrentCode()"
+                ></textarea>
 
                 <div class="io-grid">
+
                     <div>
                         <div class="io-title">Вхідні дані</div>
-                        <textarea id="inputData" class="small"
+
+                        <textarea
+                            id="inputData"
+                            class="small"
                             placeholder="Введіть дані для input(), кожне з нового рядка"
-                            oninput="saveCurrentInput()"></textarea>
+                            oninput="saveCurrentInput()"
+                        ></textarea>
                     </div>
 
                     <div>
                         <div class="io-title">Результат виконання</div>
-                        <textarea id="outputData" class="small"
+
+                        <textarea
+                            id="outputData"
+                            class="small"
                             readonly
-                            placeholder="Тут з'явиться результат"></textarea>
+                            placeholder="Тут з'явиться результат виконання програми"
+                        ></textarea>
                     </div>
+
                 </div>
 
                 <button class="primary" onclick="runCurrentCode()">
@@ -380,8 +425,13 @@ textarea.small {
                 <div id="taskMessage"></div>
 
                 <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:15px;">
-                    <button class="secondary" onclick="previousTask()">← Попереднє</button>
-                    <button class="secondary" onclick="nextTask()">Наступне →</button>
+                    <button class="secondary" onclick="previousTask()">
+                        ← Попереднє
+                    </button>
+
+                    <button class="secondary" onclick="nextTask()">
+                        Наступне →
+                    </button>
                 </div>
 
             </div>
@@ -414,6 +464,10 @@ let currentTask = 0;
 let pyodide = null;
 let pyodideLoading = false;
 
+
+/* ==========================================
+   ЗАВДАННЯ
+========================================== */
 
 const tasks = [
 
@@ -861,6 +915,7 @@ async function loadPython() {
 
 /* ==========================================
    ВИКОНАННЯ PYTHON-КОДУ
+   ВІДОБРАЖЕННЯ ПІДКАЗОК INPUT()
 ========================================== */
 
 async function executePython(code, inputs) {
@@ -884,10 +939,15 @@ __position = 0
 
 def __custom_input(prompt=""):
     global __position
+
     if __position >= len(__values):
         raise Exception("Недостатньо вхідних даних")
+
     value = str(__values[__position])
     __position += 1
+
+    print(str(prompt) + value, file=__output)
+
     return value
 
 sys.stdout = __output
