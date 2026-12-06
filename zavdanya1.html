@@ -12,15 +12,23 @@
     box-sizing: border-box;
 }
 
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
 body {
     margin: 0;
     padding: 20px;
+    min-width: 320px;
+    overflow-x: hidden;
     font-family: Arial, sans-serif;
     background: #071426;
     color: #e8f0fa;
 }
 
 .container {
+    width: 100%;
     max-width: 1200px;
     margin: auto;
 }
@@ -69,6 +77,8 @@ label {
 
 input, select, textarea {
     width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 12px;
     border: 1px solid #365575;
     border-radius: 8px;
@@ -153,6 +163,10 @@ button:disabled {
     grid-template-columns: 230px minmax(0, 1fr);
     gap: 18px;
     align-items: start;
+}
+
+main {
+    min-width: 0;
 }
 
 .sidebar {
@@ -257,11 +271,27 @@ button:disabled {
 
 .io-section > div {
     width: 100%;
+    min-width: 0;
 }
 
 .output-area {
     background: #061321;
     min-height: 120px;
+}
+
+.input-display {
+    background: #081a2e;
+    border-left: 4px solid #1685e5;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+    min-height: 45px;
+    color: #dcecff;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
 
 .action-row {
@@ -321,7 +351,7 @@ footer {
     }
 
     .main-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .sidebar {
@@ -346,6 +376,10 @@ footer {
 
     .card {
         padding: 14px;
+    }
+
+    header h1 {
+        font-size: 22px;
     }
 }
 </style>
@@ -429,7 +463,6 @@ footer {
         <!-- РОБОЧА ОБЛАСТЬ -->
         <main>
 
-            <!-- КНОПКИ НАВІГАЦІЇ НАД ЗАВДАННЯМ -->
             <div class="navigation">
                 <button id="prevBtn" class="secondary" onclick="changeTask(-1)">← Попереднє</button>
                 <button id="nextBtn" class="primary" onclick="changeTask(1)">Наступне →</button>
@@ -438,22 +471,21 @@ footer {
             <section class="card">
                 <h2 id="taskTitle">Завдання 1</h2>
 
-                <!-- УМОВА ЗАВДАННЯ -->
                 <div id="taskCondition" class="task-condition"></div>
 
-                <!-- РЕДАКТОР КОДУ -->
                 <div class="editor-section">
                     <h3>Редактор Python</h3>
                     <textarea id="codeEditor" spellcheck="false" placeholder="Напиши тут свою програму..."></textarea>
                     <div class="small">Напиши програму та натисни кнопку «Запустити програму».</div>
                 </div>
 
-                <!-- ВХІДНІ ДАНІ ТА РЕЗУЛЬТАТ ОДНЕ ПІД ОДНИМ -->
                 <div class="io-section">
                     <div>
                         <h3>Вхідні дані</h3>
                         <textarea id="inputData" placeholder="Вводь кожне значення з нового рядка"></textarea>
-                        <div class="small">Якщо програма використовує input(), введи значення тут — кожне з нового рядка.</div>
+                        <div class="small">Введи значення для input() — кожне з нового рядка.</div>
+
+                        <div id="inputEcho" class="input-display">Тут відображатимуться підказки input() та введені значення.</div>
                     </div>
 
                     <div>
@@ -839,6 +871,9 @@ function showTask(index) {
 
     document.getElementById("outputData").value = "";
 
+    document.getElementById("inputEcho").textContent =
+        "Тут відображатимуться підказки input() та введені значення.";
+
     document.getElementById("taskStatus").textContent =
         profile.completed.includes(index)
             ? "Це завдання вже зараховано. Можеш переглянути або змінити свій код."
@@ -883,6 +918,8 @@ function updateProgress() {
 
 function clearOutput() {
     document.getElementById("outputData").value = "";
+    document.getElementById("inputEcho").textContent =
+        "Тут відображатимуться підказки input() та введені значення.";
 }
 
 async function loadPython() {
@@ -911,6 +948,7 @@ async function loadPython() {
     }
 }
 
+// ВИКОНАННЯ PYTHON
 async function executePython(code, inputs) {
     const py = await loadPython();
 
@@ -928,7 +966,6 @@ import io
 import builtins
 import json
 
-__display = io.StringIO()
 __program_output = io.StringIO()
 
 __old_stdout = sys.stdout
@@ -936,6 +973,7 @@ __old_input = builtins.input
 
 __values = json.loads(__input_values)
 __position = 0
+__input_log = []
 __error = ""
 
 def __custom_input(prompt=""):
@@ -947,7 +985,8 @@ def __custom_input(prompt=""):
     value = str(__values[__position])
     __position += 1
 
-    __display.write(str(prompt) + value + "\\\\n")
+    __input_log.append(str(prompt) + value)
+
     return value
 
 sys.stdout = __program_output
@@ -962,10 +1001,9 @@ finally:
     builtins.input = __old_input
 
 __actual = __program_output.getvalue()
-__shown = __display.getvalue() + __actual
 
 json.dumps({
-    "output": __shown,
+    "input_display": "\\n".join(__input_log),
     "actual": __actual,
     "error": __error
 }, ensure_ascii=False)
@@ -975,10 +1013,12 @@ json.dumps({
     return JSON.parse(result);
 }
 
+// ЗАПУСК ПРОГРАМИ
 async function runCurrentCode() {
     const code = document.getElementById("codeEditor").value;
     const inputs = document.getElementById("inputData").value;
     const output = document.getElementById("outputData");
+    const inputEcho = document.getElementById("inputEcho");
     const status = document.getElementById("taskStatus");
 
     if (!code.trim()) {
@@ -999,7 +1039,10 @@ async function runCurrentCode() {
     try {
         const result = await executePython(code, inputs);
 
-        output.value = result.output;
+        inputEcho.textContent =
+            result.input_display || "Програма не використовувала input().";
+
+        output.value = result.actual;
 
         if (result.error) {
             status.textContent = "Помилка виконання: " + result.error;
@@ -1008,8 +1051,10 @@ async function runCurrentCode() {
             status.textContent = "Програму виконано. Переглянь результат.";
             status.className = "status good";
         }
+
     } catch (error) {
         output.value = "";
+        inputEcho.textContent = "Не вдалося отримати вхідні дані.";
         status.textContent = "Не вдалося виконати програму: " + error.message;
         status.className = "status bad";
     }
@@ -1018,6 +1063,7 @@ async function runCurrentCode() {
     document.getElementById("checkBtn").disabled = false;
 }
 
+// ОТРИМАННЯ ЧИСЕЛ З РЕЗУЛЬТАТУ
 function getNumbers(text) {
     const matches = text.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi);
 
@@ -1026,6 +1072,7 @@ function getNumbers(text) {
     return matches.map(Number).filter(Number.isFinite);
 }
 
+// ПОРІВНЯННЯ РЕЗУЛЬТАТІВ
 function compareResults(actual, expected) {
     if (actual.length !== expected.length) {
         return false;
@@ -1040,6 +1087,7 @@ function compareResults(actual, expected) {
     return true;
 }
 
+// АВТОМАТИЧНА ПЕРЕВІРКА
 async function checkTask() {
     const code = document.getElementById("codeEditor").value;
 
@@ -1095,6 +1143,7 @@ async function checkTask() {
 
             updateProgress();
             saveDatabase();
+
         } else {
             status.textContent =
                 "Пройдено тестів: " + passed + " із 3.\n" +
@@ -1114,10 +1163,12 @@ async function checkTask() {
     document.getElementById("checkBtn").disabled = false;
 }
 
+// АВТОЗБЕРЕЖЕННЯ КОДУ
 document.getElementById("codeEditor").addEventListener("input", () => {
     saveCurrentCode();
 });
 
+// АВТОЗБЕРЕЖЕННЯ ВХІДНИХ ДАНИХ
 document.getElementById("inputData").addEventListener("input", () => {
     saveCurrentInput();
 });
