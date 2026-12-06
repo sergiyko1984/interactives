@@ -108,7 +108,7 @@ input:focus, select:focus, textarea:focus {
     outline: 2px solid #1685e5;
 }
 
-/* Компактна реєстрація */
+/* Реєстрація — вертикальна */
 
 .registration-card {
     padding: 14px 18px;
@@ -121,10 +121,16 @@ input:focus, select:focus, textarea:focus {
 }
 
 .registration-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 150px auto auto;
-    gap: 9px;
-    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 400px;
+}
+
+.registration-row input,
+.registration-row select,
+.registration-row button {
+    width: 100%;
 }
 
 .registration-row button {
@@ -134,6 +140,7 @@ input:focus, select:focus, textarea:focus {
 .registration-message {
     margin-top: 8px;
     font-size: 13px;
+    color: #ffbd70;
 }
 
 /* Інформація про учня */
@@ -233,7 +240,7 @@ input:focus, select:focus, textarea:focus {
     min-width: 120px;
 }
 
-/* Умова */
+/* Умова завдання */
 
 .task-description {
     background: #0a1b30;
@@ -246,6 +253,25 @@ input:focus, select:focus, textarea:focus {
 
 .task-description h2 {
     margin-top: 0;
+}
+
+.task-description p {
+    margin: 8px 0;
+}
+
+.task-description .variables {
+    background: #102b48;
+    border-radius: 7px;
+    padding: 10px 13px;
+    margin: 12px 0;
+}
+
+.task-description .variables p {
+    margin: 3px 0;
+}
+
+.task-description .requirements {
+    margin-top: 12px;
 }
 
 /* Редактор */
@@ -265,13 +291,7 @@ input:focus, select:focus, textarea:focus {
     tab-size: 4;
 }
 
-#inputData {
-    min-height: 75px;
-    resize: vertical;
-    font-family: Consolas, monospace;
-}
-
-/* Відображення input */
+/* Вхідні дані */
 
 .input-display {
     background: #081a2e;
@@ -283,9 +303,17 @@ input:focus, select:focus, textarea:focus {
     color: #dcecff;
     font-family: Consolas, monospace;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.7;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
+}
+
+.input-comment {
+    color: #8fcaff;
+}
+
+.input-value {
+    color: #35d69a;
 }
 
 /* Результат print */
@@ -344,10 +372,6 @@ input:focus, select:focus, textarea:focus {
     .main-layout {
         grid-template-columns: 1fr;
     }
-
-    .registration-row {
-        grid-template-columns: 1fr 1fr;
-    }
 }
 
 @media (max-width: 500px) {
@@ -355,13 +379,13 @@ input:focus, select:focus, textarea:focus {
         padding: 9px;
     }
 
-    .registration-row {
-        grid-template-columns: 1fr;
-    }
-
     .task-navigation button {
         min-width: 0;
         flex: 1;
+    }
+
+    .button-row button {
+        width: 100%;
     }
 }
 </style>
@@ -457,7 +481,7 @@ input:focus, select:focus, textarea:focus {
 
     <main class="card">
 
-        <!-- КНОПКИ НАВІГАЦІЇ -->
+        <!-- НАВІГАЦІЯ -->
 
         <div class="task-navigation">
 
@@ -487,14 +511,14 @@ input:focus, select:focus, textarea:focus {
         <!-- ВХІДНІ ДАНІ -->
 
         <label class="editor-label" for="inputData">
-            ⌨️ Вхідні дані
+            ⌨️ Вхідні дані для запуску
         </label>
 
         <textarea id="inputData"
         placeholder="Введіть дані для програми. Кожне значення — з нового рядка."></textarea>
 
         <div id="inputEcho" class="input-display">
-            Тут відображатимуться підказки input() та введені значення.
+            Після запуску тут відображатимуться підказки input() та введені значення.
         </div>
 
         <!-- КНОПКИ -->
@@ -551,11 +575,21 @@ const tasks = [
 
     description: `
         <h2>Завдання 1. Покупка зошитів</h2>
+
         <p>У магазині учень купує зошити за однаковою ціною.</p>
-        <p>Створіть програму, яка запитує кількість зошитів та ціну одного зошита.</p>
-        <p>Програма повинна обчислити та вивести загальну вартість покупки.</p>
-        <p><b>Вхідні дані:</b> кількість зошитів, ціна одного зошита.</p>
-        <p><b>Результат:</b> загальна вартість покупки.</p>
+
+        <div class="variables">
+            <b>Дано:</b>
+            <p><b>n</b> — кількість зошитів;</p>
+            <p><b>p</b> — ціна одного зошита.</p>
+        </div>
+
+        <div class="requirements">
+            <b>Потрібно:</b>
+            <p>1. Ввести значення змінних <b>n</b> та <b>p</b>.</p>
+            <p>2. Обчислити загальну вартість покупки.</p>
+            <p>3. Вивести результат із пояснювальним текстом.</p>
+        </div>
     `,
 
     tests: [
@@ -570,10 +604,22 @@ const tasks = [
 
     description: `
         <h2>Завдання 2. Площа прямокутника</h2>
+
         <p>Створіть програму для обчислення площі та периметра прямокутника.</p>
-        <p>Програма повинна запитати довжину та ширину прямокутника.</p>
-        <p>Обчисліть площу та периметр і виведіть обидва результати.</p>
-        <p><b>Результат:</b> площа та периметр прямокутника.</p>
+
+        <div class="variables">
+            <b>Дано:</b>
+            <p><b>a</b> — довжина прямокутника;</p>
+            <p><b>b</b> — ширина прямокутника.</p>
+        </div>
+
+        <div class="requirements">
+            <b>Потрібно:</b>
+            <p>1. Ввести значення змінних <b>a</b> та <b>b</b>.</p>
+            <p>2. Обчислити площу прямокутника.</p>
+            <p>3. Обчислити периметр прямокутника.</p>
+            <p>4. Вивести обидва результати з пояснювальним текстом.</p>
+        </div>
     `,
 
     tests: [
@@ -588,10 +634,23 @@ const tasks = [
 
     description: `
         <h2>Завдання 3. Вартість поїздки</h2>
+
         <p>Автомобіль витрачає певну кількість літрів пального на 100 км.</p>
-        <p>Створіть програму, яка запитує відстань поїздки, витрату пального на 100 км та ціну одного літра пального.</p>
-        <p>Обчисліть загальну вартість пального для поїздки.</p>
-        <p><b>Результат:</b> загальна вартість пального.</p>
+
+        <div class="variables">
+            <b>Дано:</b>
+            <p><b>s</b> — відстань поїздки в кілометрах;</p>
+            <p><b>v</b> — витрата пального на 100 км;</p>
+            <p><b>p</b> — ціна одного літра пального.</p>
+        </div>
+
+        <div class="requirements">
+            <b>Потрібно:</b>
+            <p>1. Ввести значення змінних <b>s</b>, <b>v</b> та <b>p</b>.</p>
+            <p>2. Обчислити кількість пального, необхідного для поїздки.</p>
+            <p>3. Обчислити загальну вартість пального.</p>
+            <p>4. Вивести результат із пояснювальним текстом.</p>
+        </div>
     `,
 
     tests: [
@@ -606,10 +665,21 @@ const tasks = [
 
     description: `
         <h2>Завдання 4. Заробіток працівника</h2>
+
         <p>Працівник отримує оплату за кожну відпрацьовану годину.</p>
-        <p>Створіть програму, яка запитує кількість відпрацьованих годин та оплату за одну годину.</p>
-        <p>Обчисліть загальний заробіток працівника.</p>
-        <p><b>Результат:</b> сума заробітку.</p>
+
+        <div class="variables">
+            <b>Дано:</b>
+            <p><b>h</b> — кількість відпрацьованих годин;</p>
+            <p><b>p</b> — оплата за одну годину роботи.</p>
+        </div>
+
+        <div class="requirements">
+            <b>Потрібно:</b>
+            <p>1. Ввести значення змінних <b>h</b> та <b>p</b>.</p>
+            <p>2. Обчислити загальний заробіток працівника.</p>
+            <p>3. Вивести суму заробітку з пояснювальним текстом.</p>
+        </div>
     `,
 
     tests: [
@@ -624,9 +694,20 @@ const tasks = [
 
     description: `
         <h2>Завдання 5. Перетворення температури</h2>
-        <p>Створіть програму, яка запитує температуру в градусах Цельсія та переводить її у градуси Фаренгейта.</p>
-        <p>Виведіть отриманий результат.</p>
-        <p><b>Результат:</b> температура за Фаренгейтом.</p>
+
+        <p>Створіть програму, яка переводить температуру з градусів Цельсія у градуси Фаренгейта.</p>
+
+        <div class="variables">
+            <b>Дано:</b>
+            <p><b>c</b> — температура в градусах Цельсія.</p>
+        </div>
+
+        <div class="requirements">
+            <b>Потрібно:</b>
+            <p>1. Ввести значення змінної <b>c</b>.</p>
+            <p>2. Обчислити температуру за Фаренгейтом.</p>
+            <p>3. Вивести отриманий результат із пояснювальним текстом.</p>
+        </div>
     `,
 
     tests: [
@@ -641,10 +722,22 @@ const tasks = [
 
     description: `
         <h2>Завдання 6. Покупка зі знижкою</h2>
-        <p>У магазині діє знижка на товар.</p>
-        <p>Створіть програму, яка запитує початкову ціну товару та розмір знижки у відсотках.</p>
-        <p>Обчисліть суму знижки та остаточну вартість товару.</p>
-        <p><b>Результат:</b> сума знижки та сума до сплати.</p>
+
+        <p>У магазині діє знижка на товар. Потрібно визначити суму знижки та остаточну вартість покупки.</p>
+
+        <div class="variables">
+            <b>Дано:</b>
+            <p><b>p</b> — початкова ціна товару;</p>
+            <p><b>d</b> — розмір знижки у відсотках.</p>
+        </div>
+
+        <div class="requirements">
+            <b>Потрібно:</b>
+            <p>1. Ввести значення змінних <b>p</b> та <b>d</b>.</p>
+            <p>2. Обчислити суму знижки.</p>
+            <p>3. Обчислити остаточну вартість товару.</p>
+            <p>4. Вивести обидва результати з пояснювальним текстом.</p>
+        </div>
     `,
 
     tests: [
@@ -659,9 +752,22 @@ const tasks = [
 
     description: `
         <h2>Завдання 7. Середній бал</h2>
-        <p>Учень отримав три оцінки з навчального предмета.</p>
-        <p>Створіть програму, яка запитує три оцінки та обчислює їх середнє арифметичне.</p>
-        <p><b>Результат:</b> середній бал учня.</p>
+
+        <p>Учень отримав три оцінки з навчального предмета. Необхідно обчислити середнє арифметичне цих оцінок.</p>
+
+        <div class="variables">
+            <b>Дано:</b>
+            <p><b>a</b> — перша оцінка;</p>
+            <p><b>b</b> — друга оцінка;</p>
+            <p><b>c</b> — третя оцінка.</p>
+        </div>
+
+        <div class="requirements">
+            <b>Потрібно:</b>
+            <p>1. Ввести значення змінних <b>a</b>, <b>b</b> та <b>c</b>.</p>
+            <p>2. Обчислити середнє арифметичне трьох оцінок.</p>
+            <p>3. Вивести середній бал із пояснювальним текстом.</p>
+        </div>
     `,
 
     tests: [
@@ -676,9 +782,23 @@ const tasks = [
 
     description: `
         <h2>Завдання 8. Перетворення секунд</h2>
-        <p>Створіть програму, яка запитує кількість секунд та перетворює їх на години, хвилини та секунди.</p>
-        <p>Виведіть кількість годин, хвилин та секунд окремо.</p>
-        <p>Для обчислень використайте цілочисельне ділення та остачу від ділення.</p>
+
+        <p>Створіть програму, яка перетворює задану кількість секунд на години, хвилини та секунди.</p>
+
+        <div class="variables">
+            <b>Дано:</b>
+            <p><b>s</b> — загальна кількість секунд.</p>
+        </div>
+
+        <div class="requirements">
+            <b>Потрібно:</b>
+            <p>1. Ввести значення змінної <b>s</b>.</p>
+            <p>2. Обчислити кількість повних годин.</p>
+            <p>3. Обчислити кількість хвилин, що залишилися.</p>
+            <p>4. Визначити залишок секунд.</p>
+            <p>5. Вивести години, хвилини та секунди окремо.</p>
+            <p>Для обчислень використайте цілочисельне ділення та остачу від ділення.</p>
+        </div>
     `,
 
     tests: [
@@ -732,8 +852,10 @@ function startWork() {
     const name = document.getElementById("name").value.trim();
     const className = document.getElementById("className").value;
 
+    const message = document.getElementById("registrationMessage");
+
     if (!surname || !name || !className) {
-        document.getElementById("registrationMessage").textContent =
+        message.textContent =
             "Заповніть прізвище, ім’я та оберіть клас.";
         return;
     }
@@ -767,7 +889,11 @@ function continueWork() {
 
         student = data.student;
         progress = data.progress || {};
-        currentTask = data.currentTask || 0;
+        currentTask = Number(data.currentTask) || 0;
+
+        if (currentTask < 0 || currentTask >= tasks.length) {
+            currentTask = 0;
+        }
 
         openWork();
 
@@ -826,8 +952,12 @@ function renderTaskList() {
 
         status.textContent =
             progress[index] && progress[index].completed
-                ? "✓ Виконано · " + progress[index].score.toString().replace(".", ",") + " б."
-                : "Не виконано";
+                ? "✓ Виконано · " +
+                  progress[index].score.toString().replace(".", ",") + " б."
+                : progress[index] && progress[index].score > 0
+                    ? "Пройдено частково · " +
+                      progress[index].score.toString().replace(".", ",") + " б."
+                    : "Не виконано";
 
         item.appendChild(title);
         item.appendChild(status);
@@ -858,13 +988,13 @@ function renderTask() {
     document.getElementById("taskDescription").innerHTML =
         task.description;
 
-    // РЕДАКТОР ЗАВЖДИ ПОРОЖНІЙ
+    // Редактор для нового завдання порожній
     document.getElementById("codeEditor").value = "";
 
     document.getElementById("inputData").value = "";
 
     document.getElementById("inputEcho").textContent =
-        "Тут відображатимуться підказки input() та введені значення.";
+        "Після запуску тут відображатимуться підказки input() та введені значення.";
 
     document.getElementById("outputData").value = "";
 
@@ -921,6 +1051,8 @@ async function loadPython() {
 
         pyodide = await loadPyodide();
 
+        pythonLoading = false;
+
         return pyodide;
 
     } catch (e) {
@@ -974,7 +1106,7 @@ def __custom_input(prompt=""):
     value = str(__values[__position])
     __position += 1
 
-    # Записуємо підказку та введене учнем значення
+    # Зберігаємо текст підказки input() та введене значення
     __input_log.write(str(prompt) + value + chr(10))
 
     return value
@@ -1005,6 +1137,35 @@ json.dumps({
     const result = await py.runPythonAsync(wrapper);
 
     return JSON.parse(result);
+
+}
+
+// -------------------------------------
+// ВІДОБРАЖЕННЯ ВХІДНИХ ДАНИХ
+// -------------------------------------
+
+function displayInputData(text) {
+
+    const echo = document.getElementById("inputEcho");
+
+    echo.textContent = "";
+
+    if (!text) {
+        echo.textContent = "Програма не використовувала input().";
+        return;
+    }
+
+    const lines = text.split("\n");
+
+    lines.forEach((line, index) => {
+
+        const row = document.createElement("div");
+
+        row.textContent = line;
+
+        echo.appendChild(row);
+
+    });
 
 }
 
@@ -1040,7 +1201,7 @@ async function runCurrentCode() {
 
     output.value = "Виконання програми...";
 
-    echo.textContent = "Обробка вхідних даних...";
+    echo.textContent = "Виконання програми та отримання вхідних даних...";
 
     runBtn.disabled = true;
     runBtn.textContent = "Зачекайте...";
@@ -1049,11 +1210,10 @@ async function runCurrentCode() {
 
         const result = await executePython(code, inputs);
 
-        // Показуємо підказки input() та введені значення
-        echo.textContent =
-            result.input_display || "Програма не використовувала input().";
+        // Відображаємо підказки input() разом із введеними значеннями
+        displayInputData(result.input_display);
 
-        // Показуємо ПОВНИЙ текст print()
+        // Відображаємо весь текст print()
         output.value = result.actual;
 
         if (result.error) {
@@ -1078,6 +1238,9 @@ async function runCurrentCode() {
 
         output.value = "";
 
+        echo.textContent =
+            "Не вдалося отримати вхідні дані.";
+
         showMessage(
             "taskMessage",
             "Не вдалося виконати програму: " + e.message,
@@ -1100,7 +1263,7 @@ function clearOutput() {
     document.getElementById("outputData").value = "";
 
     document.getElementById("inputEcho").textContent =
-        "Тут відображатимуться підказки input() та введені значення.";
+        "Після запуску тут відображатимуться підказки input() та введені значення.";
 
     hideMessage("taskMessage");
 
@@ -1152,6 +1315,10 @@ async function checkTask() {
 
     const runBtn = document.getElementById("runBtn");
 
+    const checkBtn = document.querySelector(
+        '.button-row button:not(#runBtn):not(.secondary)'
+    );
+
     hideMessage("taskMessage");
 
     if (!code.trim()) {
@@ -1167,6 +1334,8 @@ async function checkTask() {
     }
 
     runBtn.disabled = true;
+
+    if (checkBtn) checkBtn.disabled = true;
 
     showMessage(
         "taskMessage",
@@ -1250,6 +1419,8 @@ async function checkTask() {
 
     runBtn.disabled = false;
 
+    if (checkBtn) checkBtn.disabled = false;
+
 }
 
 // -------------------------------------
@@ -1288,12 +1459,8 @@ function updateProgress() {
 }
 
 // -------------------------------------
-// АВТОЗБЕРЕЖЕННЯ
+// АВТОЗБЕРЕЖЕННЯ ПРОГРЕСУ
 // -------------------------------------
-
-document.getElementById("codeEditor").addEventListener("input", saveData);
-
-document.getElementById("inputData").addEventListener("input", saveData);
 
 window.addEventListener("beforeunload", saveData);
 
