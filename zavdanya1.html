@@ -933,8 +933,8 @@ import io
 import builtins
 import json
 
-__display = io.StringIO()
-__program_output = io.StringIO()
+__input_display = io.StringIO()
+__output_display = io.StringIO()
 
 __old_stdout = sys.stdout
 __old_input = builtins.input
@@ -946,16 +946,19 @@ __error = ""
 def __custom_input(prompt=""):
     global __position
 
+    __input_display.write(str(prompt))
+
     if __position >= len(__values):
         raise Exception("Недостатньо вхідних даних. Перевір поле «Вхідні дані».")
 
     value = str(__values[__position])
     __position += 1
 
-    __display.write(str(prompt) + value + "\\n")
+    __input_display.write(value + "\\n")
+
     return value
 
-sys.stdout = __program_output
+sys.stdout = __output_display
 builtins.input = __custom_input
 
 try:
@@ -966,12 +969,10 @@ finally:
     sys.stdout = __old_stdout
     builtins.input = __old_input
 
-__actual = __program_output.getvalue()
-
 json.dumps({
-    "input": __display.getvalue(),
-    "output": __actual,
-    "actual": __actual,
+    "input": __input_display.getvalue(),
+    "output": __output_display.getvalue(),
+    "actual": __output_display.getvalue(),
     "error": __error
 }, ensure_ascii=False)
 `;
@@ -995,7 +996,6 @@ async function runCurrentCode() {
 
     const profile = database.profiles[currentProfileKey];
 
-    // Беремо початкові дані, а не текст підказок input()
     const inputs = inputTranscriptShown
         ? (profile.inputs[currentTask] || "")
         : inputArea.value;
@@ -1015,11 +1015,9 @@ async function runCurrentCode() {
     try {
         const result = await executePython(code, inputs);
 
-        // Показуємо підказки input() та введені значення
         inputArea.value = result.input;
         inputTranscriptShown = true;
 
-        // Показуємо тільки результат print()
         output.value = result.output;
 
         if (result.error) {
