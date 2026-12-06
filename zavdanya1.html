@@ -21,59 +21,39 @@ body {
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1150px;
     margin: auto;
 }
 
 header {
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
 }
 
 header h1 {
     color: #58b5ff;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
 }
 
 header p {
     color: #9bb2cc;
+    margin: 0;
 }
 
 .card {
     background: #10243d;
     border: 1px solid #203d5e;
     border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 20px;
+    padding: 18px;
+    margin-bottom: 18px;
 }
 
 h2, h3 {
     color: #65baff;
 }
 
-.registration {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #315477;
-    border-radius: 7px;
-    background: #081a2e;
-    color: white;
-    font-size: 15px;
-    font-family: inherit;
-}
-
-input:focus, select:focus, textarea:focus {
-    outline: 2px solid #1685e5;
-}
-
 button {
-    padding: 11px 17px;
+    padding: 10px 15px;
     border: none;
     border-radius: 7px;
     background: #147bd1;
@@ -89,7 +69,7 @@ button:hover {
 }
 
 button:disabled {
-    opacity: 0.5;
+    opacity: 0.45;
     cursor: not-allowed;
 }
 
@@ -113,6 +93,51 @@ button.danger {
     background: #a33c48;
 }
 
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #315477;
+    border-radius: 7px;
+    background: #081a2e;
+    color: white;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid #1685e5;
+}
+
+/* Компактна реєстрація */
+
+.registration-card {
+    padding: 14px 18px;
+}
+
+.registration-title {
+    color: #65baff;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.registration-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 150px auto auto;
+    gap: 9px;
+    align-items: center;
+}
+
+.registration-row button {
+    white-space: nowrap;
+}
+
+.registration-message {
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+/* Інформація про учня */
+
 .top-info {
     display: flex;
     justify-content: space-between;
@@ -121,16 +146,27 @@ button.danger {
     gap: 12px;
 }
 
+.small {
+    font-size: 13px;
+    color: #9bb2cc;
+}
+
+.score {
+    font-size: 21px;
+    font-weight: bold;
+    color: #35d69a;
+}
+
 .progress-box {
-    margin-top: 15px;
+    margin-top: 13px;
 }
 
 .progress-line {
-    height: 12px;
+    height: 10px;
     background: #071426;
     border-radius: 10px;
     overflow: hidden;
-    margin-top: 8px;
+    margin-top: 7px;
 }
 
 .progress-fill {
@@ -140,10 +176,12 @@ button.danger {
     transition: width 0.3s;
 }
 
+/* Основна область */
+
 .main-layout {
     display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 20px;
+    grid-template-columns: 250px 1fr;
+    gap: 18px;
     align-items: start;
 }
 
@@ -154,7 +192,7 @@ button.danger {
 }
 
 .task-item {
-    padding: 13px;
+    padding: 12px;
     border-radius: 8px;
     background: #0a1b30;
     border: 1px solid #284565;
@@ -182,39 +220,45 @@ button.danger {
     margin-top: 5px;
 }
 
+/* Навігація */
+
 .task-navigation {
     display: flex;
     justify-content: space-between;
     gap: 10px;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 .task-navigation button {
     min-width: 120px;
 }
 
+/* Умова */
+
 .task-description {
     background: #0a1b30;
     border-left: 4px solid #1685e5;
     border-radius: 8px;
-    padding: 18px;
+    padding: 17px;
     line-height: 1.7;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
 }
 
 .task-description h2 {
     margin-top: 0;
 }
 
+/* Редактор */
+
 .editor-label {
     display: block;
-    margin: 15px 0 8px;
+    margin: 14px 0 8px;
     font-weight: bold;
     color: #8fcaff;
 }
 
 #codeEditor {
-    min-height: 260px;
+    min-height: 250px;
     resize: vertical;
     font-family: Consolas, monospace;
     line-height: 1.6;
@@ -222,18 +266,20 @@ button.danger {
 }
 
 #inputData {
-    min-height: 90px;
+    min-height: 75px;
     resize: vertical;
     font-family: Consolas, monospace;
 }
+
+/* Відображення input */
 
 .input-display {
     background: #081a2e;
     border-left: 4px solid #1685e5;
     border-radius: 8px;
     padding: 12px;
-    margin-top: 10px;
-    min-height: 45px;
+    margin-top: 9px;
+    min-height: 42px;
     color: #dcecff;
     font-family: Consolas, monospace;
     font-size: 14px;
@@ -242,24 +288,32 @@ button.danger {
     overflow-wrap: anywhere;
 }
 
+/* Результат print */
+
 #outputData {
-    min-height: 100px;
+    min-height: 110px;
     resize: vertical;
     font-family: Consolas, monospace;
+    line-height: 1.6;
     background: #061526;
+    white-space: pre-wrap;
 }
+
+/* Кнопки */
 
 .button-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 15px;
+    gap: 9px;
+    margin-top: 14px;
 }
 
+/* Повідомлення */
+
 .message {
-    padding: 13px;
+    padding: 12px;
     border-radius: 8px;
-    margin-top: 15px;
+    margin-top: 13px;
     line-height: 1.5;
     display: none;
 }
@@ -282,32 +336,32 @@ button.danger {
     border: 1px solid #a33c48;
 }
 
-.score {
-    font-size: 22px;
-    font-weight: bold;
-    color: #35d69a;
-}
-
-.small {
-    font-size: 13px;
-    color: #9bb2cc;
-}
-
 .hidden {
     display: none !important;
 }
 
-@media (max-width: 800px) {
+@media (max-width: 850px) {
     .main-layout {
         grid-template-columns: 1fr;
     }
 
-    .registration {
+    .registration-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 9px;
+    }
+
+    .registration-row {
         grid-template-columns: 1fr;
     }
 
-    body {
-        padding: 10px;
+    .task-navigation button {
+        min-width: 0;
+        flex: 1;
     }
 }
 </style>
@@ -321,15 +375,20 @@ button.danger {
     <p>Практична робота. Лінійні алгоритми</p>
 </header>
 
-<section class="card" id="registrationCard">
-    <h2>Реєстрація учня</h2>
+<!-- РЕЄСТРАЦІЯ -->
 
-    <div class="registration">
+<section class="card registration-card" id="registrationCard">
+
+    <div class="registration-title">Реєстрація учня</div>
+
+    <div class="registration-row">
+
         <input type="text" id="surname" placeholder="Прізвище">
+
         <input type="text" id="name" placeholder="Ім’я">
 
         <select id="className">
-            <option value="">Оберіть клас</option>
+            <option value="">Клас</option>
             <option>9-Б</option>
             <option>10-У</option>
             <option>10-К</option>
@@ -345,19 +404,23 @@ button.danger {
             <option>11-Х</option>
             <option>10-Технології</option>
         </select>
+
+        <button onclick="startWork()">Розпочати</button>
+
+        <button class="secondary" onclick="continueWork()">Продовжити</button>
+
     </div>
 
-    <div class="button-row">
-        <button onclick="startWork()">Розпочати роботу</button>
-        <button class="secondary" onclick="continueWork()">Продовжити попередню роботу</button>
-    </div>
+    <div id="registrationMessage" class="registration-message"></div>
 
-    <div id="registrationMessage" class="message"></div>
 </section>
+
+<!-- ІНФОРМАЦІЯ ПРО УЧНЯ -->
 
 <section class="card hidden" id="workArea">
 
     <div class="top-info">
+
         <div>
             <div id="studentInfo"></div>
             <div class="small">Python Lab 3 — Лінійні алгоритми</div>
@@ -367,10 +430,12 @@ button.danger {
             <div class="score" id="totalScore">0 / 12 балів</div>
             <div class="small" id="completedInfo">Виконано: 0 із 8</div>
         </div>
+
     </div>
 
     <div class="progress-box">
         <div class="small">Загальний прогрес</div>
+
         <div class="progress-line">
             <div class="progress-fill" id="progressFill"></div>
         </div>
@@ -378,44 +443,91 @@ button.danger {
 
 </section>
 
+<!-- РОБОЧА ОБЛАСТЬ -->
+
 <div class="main-layout hidden" id="mainLayout">
 
     <aside class="card">
+
         <h3>📋 Завдання</h3>
+
         <div class="task-list" id="taskList"></div>
+
     </aside>
 
     <main class="card">
 
+        <!-- КНОПКИ НАВІГАЦІЇ -->
+
         <div class="task-navigation">
-            <button class="secondary" id="prevBtn" onclick="changeTask(-1)">← Попереднє</button>
-            <button id="nextBtn" onclick="changeTask(1)">Наступне →</button>
+
+            <button class="secondary" id="prevBtn" onclick="changeTask(-1)">
+                ← Попереднє
+            </button>
+
+            <button id="nextBtn" onclick="changeTask(1)">
+                Наступне →
+            </button>
+
         </div>
+
+        <!-- УМОВА -->
 
         <div class="task-description" id="taskDescription"></div>
 
-        <label class="editor-label" for="codeEditor">💻 Редактор Python</label>
-        <textarea id="codeEditor" spellcheck="false"></textarea>
+        <!-- РЕДАКТОР -->
 
-        <label class="editor-label" for="inputData">⌨️ Вхідні дані</label>
-        <textarea id="inputData" placeholder="Введіть вхідні дані. Кожне значення — з нового рядка."></textarea>
+        <label class="editor-label" for="codeEditor">
+            💻 Редактор Python
+        </label>
+
+        <textarea id="codeEditor" spellcheck="false"
+        placeholder="Напишіть програму Python самостійно..."></textarea>
+
+        <!-- ВХІДНІ ДАНІ -->
+
+        <label class="editor-label" for="inputData">
+            ⌨️ Вхідні дані
+        </label>
+
+        <textarea id="inputData"
+        placeholder="Введіть дані для програми. Кожне значення — з нового рядка."></textarea>
 
         <div id="inputEcho" class="input-display">
             Тут відображатимуться підказки input() та введені значення.
         </div>
 
+        <!-- КНОПКИ -->
+
         <div class="button-row">
-            <button class="success" id="runBtn" onclick="runCurrentCode()">▶ Запустити програму</button>
-            <button onclick="checkTask()">✓ Перевірити завдання</button>
-            <button class="secondary" onclick="clearOutput()">Очистити результат</button>
+
+            <button class="success" id="runBtn" onclick="runCurrentCode()">
+                ▶ Запустити програму
+            </button>
+
+            <button onclick="checkTask()">
+                ✓ Перевірити завдання
+            </button>
+
+            <button class="secondary" onclick="clearOutput()">
+                Очистити результат
+            </button>
+
         </div>
 
-        <label class="editor-label" for="outputData">📤 Результат виконання</label>
-        <textarea id="outputData" readonly placeholder="Тут з’явиться результат роботи програми..."></textarea>
+        <!-- РЕЗУЛЬТАТ -->
+
+        <label class="editor-label" for="outputData">
+            📤 Результат виконання (print)
+        </label>
+
+        <textarea id="outputData" readonly
+        placeholder="Тут відобразиться весь текст, який вивела програма за допомогою print()..."></textarea>
 
         <div id="taskMessage" class="message"></div>
 
     </main>
+
 </div>
 
 </div>
@@ -423,6 +535,7 @@ button.danger {
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
 
 <script>
+
 const STORAGE_KEY = "zavdanya1_linear_python_v3";
 
 let currentTask = 0;
@@ -435,6 +548,7 @@ const tasks = [
 
 {
     title: "Покупка зошитів",
+
     description: `
         <h2>Завдання 1. Покупка зошитів</h2>
         <p>У магазині учень купує зошити за однаковою ціною.</p>
@@ -443,12 +557,7 @@ const tasks = [
         <p><b>Вхідні дані:</b> кількість зошитів, ціна одного зошита.</p>
         <p><b>Результат:</b> загальна вартість покупки.</p>
     `,
-    code: `n = int(input("Кількість зошитів: "))
-p = float(input("Ціна одного зошита: "))
 
-s = n * p
-
-print("Вартість покупки:", s)`,
     tests: [
         {input: "5\n20", expected: [100]},
         {input: "3\n15", expected: [45]},
@@ -458,23 +567,15 @@ print("Вартість покупки:", s)`,
 
 {
     title: "Площа прямокутника",
+
     description: `
         <h2>Завдання 2. Площа прямокутника</h2>
         <p>Створіть програму для обчислення площі та периметра прямокутника.</p>
         <p>Програма повинна запитати довжину та ширину прямокутника.</p>
         <p>Обчисліть площу та периметр і виведіть обидва результати.</p>
-        <p><b>Формули:</b></p>
-        <p>Площа: S = a · b</p>
-        <p>Периметр: P = 2 · (a + b)</p>
+        <p><b>Результат:</b> площа та периметр прямокутника.</p>
     `,
-    code: `a = float(input("Довжина: "))
-b = float(input("Ширина: "))
 
-s = a * b
-p = 2 * (a + b)
-
-print("Площа:", s)
-print("Периметр:", p)`,
     tests: [
         {input: "5\n3", expected: [15, 16]},
         {input: "10\n4", expected: [40, 28]},
@@ -484,21 +585,15 @@ print("Периметр:", p)`,
 
 {
     title: "Вартість поїздки",
+
     description: `
         <h2>Завдання 3. Вартість поїздки</h2>
         <p>Автомобіль витрачає певну кількість літрів пального на 100 км.</p>
         <p>Створіть програму, яка запитує відстань поїздки, витрату пального на 100 км та ціну одного літра пального.</p>
         <p>Обчисліть загальну вартість пального для поїздки.</p>
-        <p><b>Формула:</b></p>
-        <p>Вартість = відстань / 100 · витрата · ціна</p>
+        <p><b>Результат:</b> загальна вартість пального.</p>
     `,
-    code: `d = float(input("Відстань (км): "))
-v = float(input("Витрата пального на 100 км: "))
-p = float(input("Ціна 1 літра: "))
 
-s = d / 100 * v * p
-
-print("Вартість поїздки:", s)`,
     tests: [
         {input: "200\n8\n60", expected: [960]},
         {input: "100\n6\n55", expected: [330]},
@@ -508,6 +603,7 @@ print("Вартість поїздки:", s)`,
 
 {
     title: "Заробіток працівника",
+
     description: `
         <h2>Завдання 4. Заробіток працівника</h2>
         <p>Працівник отримує оплату за кожну відпрацьовану годину.</p>
@@ -515,12 +611,7 @@ print("Вартість поїздки:", s)`,
         <p>Обчисліть загальний заробіток працівника.</p>
         <p><b>Результат:</b> сума заробітку.</p>
     `,
-    code: `h = float(input("Кількість годин: "))
-p = float(input("Оплата за годину: "))
 
-s = h * p
-
-print("Заробіток:", s)`,
     tests: [
         {input: "8\n150", expected: [1200]},
         {input: "20\n100", expected: [2000]},
@@ -530,19 +621,14 @@ print("Заробіток:", s)`,
 
 {
     title: "Перетворення температури",
+
     description: `
         <h2>Завдання 5. Перетворення температури</h2>
-        <p>Температуру можна вимірювати у градусах Цельсія та Фаренгейта.</p>
         <p>Створіть програму, яка запитує температуру в градусах Цельсія та переводить її у градуси Фаренгейта.</p>
-        <p><b>Формула:</b></p>
-        <p>F = C · 9 / 5 + 32</p>
         <p>Виведіть отриманий результат.</p>
+        <p><b>Результат:</b> температура за Фаренгейтом.</p>
     `,
-    code: `c = float(input("Температура за Цельсієм: "))
 
-f = c * 9 / 5 + 32
-
-print("Температура за Фаренгейтом:", f)`,
     tests: [
         {input: "0", expected: [32]},
         {input: "100", expected: [212]},
@@ -552,23 +638,15 @@ print("Температура за Фаренгейтом:", f)`,
 
 {
     title: "Покупка зі знижкою",
+
     description: `
         <h2>Завдання 6. Покупка зі знижкою</h2>
         <p>У магазині діє знижка на товар.</p>
         <p>Створіть програму, яка запитує початкову ціну товару та розмір знижки у відсотках.</p>
         <p>Обчисліть суму знижки та остаточну вартість товару.</p>
-        <p><b>Формули:</b></p>
-        <p>Знижка = ціна · відсоток / 100</p>
-        <p>Нова ціна = ціна − знижка</p>
+        <p><b>Результат:</b> сума знижки та сума до сплати.</p>
     `,
-    code: `p = float(input("Початкова ціна: "))
-d = float(input("Знижка (%): "))
 
-z = p * d / 100
-s = p - z
-
-print("Сума знижки:", z)
-print("До сплати:", s)`,
     tests: [
         {input: "1000\n10", expected: [100, 900]},
         {input: "500\n20", expected: [100, 400]},
@@ -578,21 +656,14 @@ print("До сплати:", s)`,
 
 {
     title: "Середній бал",
+
     description: `
         <h2>Завдання 7. Середній бал</h2>
         <p>Учень отримав три оцінки з навчального предмета.</p>
         <p>Створіть програму, яка запитує три оцінки та обчислює їх середнє арифметичне.</p>
-        <p><b>Формула:</b></p>
-        <p>Середній бал = (оцінка 1 + оцінка 2 + оцінка 3) / 3</p>
-        <p>Виведіть середній бал.</p>
+        <p><b>Результат:</b> середній бал учня.</p>
     `,
-    code: `a = float(input("Перша оцінка: "))
-b = float(input("Друга оцінка: "))
-c = float(input("Третя оцінка: "))
 
-s = (a + b + c) / 3
-
-print("Середній бал:", s)`,
     tests: [
         {input: "10\n11\n12", expected: [11]},
         {input: "8\n9\n10", expected: [9]},
@@ -602,22 +673,14 @@ print("Середній бал:", s)`,
 
 {
     title: "Перетворення секунд",
+
     description: `
         <h2>Завдання 8. Перетворення секунд</h2>
         <p>Створіть програму, яка запитує кількість секунд та перетворює їх на години, хвилини та секунди.</p>
-        <p>Наприклад, 3672 секунди — це 1 година, 1 хвилина та 12 секунд.</p>
-        <p>Використайте цілочисельне ділення // та остачу від ділення %.</p>
         <p>Виведіть кількість годин, хвилин та секунд окремо.</p>
+        <p>Для обчислень використайте цілочисельне ділення та остачу від ділення.</p>
     `,
-    code: `s = int(input("Кількість секунд: "))
 
-h = s // 3600
-m = s % 3600 // 60
-k = s % 60
-
-print("Години:", h)
-print("Хвилини:", m)
-print("Секунди:", k)`,
     tests: [
         {input: "3672", expected: [1, 1, 12]},
         {input: "7200", expected: [2, 0, 0]},
@@ -626,6 +689,10 @@ print("Секунди:", k)`,
 }
 
 ];
+
+// -------------------------------------
+// ПОВІДОМЛЕННЯ
+// -------------------------------------
 
 function showMessage(id, text, type) {
     const el = document.getElementById(id);
@@ -639,6 +706,10 @@ function hideMessage(id) {
     el.className = "message";
 }
 
+// -------------------------------------
+// ЗБЕРЕЖЕННЯ
+// -------------------------------------
+
 function saveData() {
     if (!student) return;
 
@@ -651,17 +722,19 @@ function saveData() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
+// -------------------------------------
+// РЕЄСТРАЦІЯ
+// -------------------------------------
+
 function startWork() {
+
     const surname = document.getElementById("surname").value.trim();
     const name = document.getElementById("name").value.trim();
     const className = document.getElementById("className").value;
 
     if (!surname || !name || !className) {
-        showMessage(
-            "registrationMessage",
-            "Заповніть прізвище, ім’я та оберіть клас.",
-            "error"
-        );
+        document.getElementById("registrationMessage").textContent =
+            "Заповніть прізвище, ім’я та оберіть клас.";
         return;
     }
 
@@ -679,18 +752,17 @@ function startWork() {
 }
 
 function continueWork() {
+
     const saved = localStorage.getItem(STORAGE_KEY);
 
     if (!saved) {
-        showMessage(
-            "registrationMessage",
-            "Збереженої роботи не знайдено.",
-            "error"
-        );
+        document.getElementById("registrationMessage").textContent =
+            "Збереженої роботи не знайдено.";
         return;
     }
 
     try {
+
         const data = JSON.parse(saved);
 
         student = data.student;
@@ -700,17 +772,19 @@ function continueWork() {
         openWork();
 
     } catch (e) {
-        showMessage(
-            "registrationMessage",
-            "Не вдалося відкрити збережену роботу.",
-            "error"
-        );
+
+        document.getElementById("registrationMessage").textContent =
+            "Не вдалося відкрити збережену роботу.";
+
     }
 }
 
 function openWork() {
+
     document.getElementById("registrationCard").classList.add("hidden");
+
     document.getElementById("workArea").classList.remove("hidden");
+
     document.getElementById("mainLayout").classList.remove("hidden");
 
     document.getElementById("studentInfo").textContent =
@@ -721,12 +795,20 @@ function openWork() {
     updateProgress();
 }
 
+// -------------------------------------
+// СПИСОК ЗАВДАНЬ
+// -------------------------------------
+
 function renderTaskList() {
+
     const list = document.getElementById("taskList");
+
     list.innerHTML = "";
 
     tasks.forEach((task, index) => {
+
         const item = document.createElement("div");
+
         item.className = "task-item";
 
         if (index === currentTask) {
@@ -737,32 +819,47 @@ function renderTaskList() {
             item.classList.add("done");
         }
 
-        item.innerHTML =
-            "<b>" + (index + 1) + ". " + task.title + "</b>" +
-            "<span>" +
-            (progress[index] && progress[index].completed
-                ? "✓ Виконано · " + progress[index].score + " б."
-                : "Не виконано") +
-            "</span>";
+        const title = document.createElement("b");
+        title.textContent = (index + 1) + ". " + task.title;
+
+        const status = document.createElement("span");
+
+        status.textContent =
+            progress[index] && progress[index].completed
+                ? "✓ Виконано · " + progress[index].score.toString().replace(".", ",") + " б."
+                : "Не виконано";
+
+        item.appendChild(title);
+        item.appendChild(status);
 
         item.onclick = () => {
+
             currentTask = index;
+
             saveData();
             renderTaskList();
             renderTask();
+
         };
 
         list.appendChild(item);
+
     });
 }
 
+// -------------------------------------
+// ВІДКРИТТЯ ЗАВДАННЯ
+// -------------------------------------
+
 function renderTask() {
+
     const task = tasks[currentTask];
 
     document.getElementById("taskDescription").innerHTML =
         task.description;
 
-    document.getElementById("codeEditor").value = task.code;
+    // РЕДАКТОР ЗАВЖДИ ПОРОЖНІЙ
+    document.getElementById("codeEditor").value = "";
 
     document.getElementById("inputData").value = "";
 
@@ -773,12 +870,20 @@ function renderTask() {
 
     hideMessage("taskMessage");
 
-    document.getElementById("prevBtn").disabled = currentTask === 0;
+    document.getElementById("prevBtn").disabled =
+        currentTask === 0;
+
     document.getElementById("nextBtn").disabled =
         currentTask === tasks.length - 1;
+
 }
 
+// -------------------------------------
+// НАВІГАЦІЯ
+// -------------------------------------
+
 function changeTask(direction) {
+
     const next = currentTask + direction;
 
     if (next < 0 || next >= tasks.length) return;
@@ -786,32 +891,53 @@ function changeTask(direction) {
     currentTask = next;
 
     saveData();
+
     renderTaskList();
     renderTask();
+
 }
 
+// -------------------------------------
+// PYODIDE
+// -------------------------------------
+
 async function loadPython() {
+
     if (pyodide) return pyodide;
 
     if (pythonLoading) {
+
         while (!pyodide) {
             await new Promise(resolve => setTimeout(resolve, 100));
         }
+
         return pyodide;
+
     }
 
     pythonLoading = true;
 
     try {
+
         pyodide = await loadPyodide();
+
         return pyodide;
+
     } catch (e) {
+
         pythonLoading = false;
         throw e;
+
     }
+
 }
 
+// -------------------------------------
+// ВИКОНАННЯ PYTHON
+// -------------------------------------
+
 async function executePython(code, inputs) {
+
     const py = await loadPython();
 
     const values = inputs
@@ -820,6 +946,7 @@ async function executePython(code, inputs) {
         .filter(x => x !== "");
 
     py.globals.set("__student_code", code);
+
     py.globals.set("__input_values", JSON.stringify(values));
 
     const wrapper = `
@@ -847,6 +974,7 @@ def __custom_input(prompt=""):
     value = str(__values[__position])
     __position += 1
 
+    # Записуємо підказку та введене учнем значення
     __input_log.write(str(prompt) + value + chr(10))
 
     return value
@@ -855,10 +983,15 @@ sys.stdout = __program_output
 builtins.input = __custom_input
 
 try:
+
     exec(compile(__student_code, "<student>", "exec"), {})
+
 except Exception as e:
+
     __error = str(e)
+
 finally:
+
     sys.stdout = __old_stdout
     builtins.input = __old_input
 
@@ -870,77 +1003,125 @@ json.dumps({
 `;
 
     const result = await py.runPythonAsync(wrapper);
+
     return JSON.parse(result);
+
 }
 
+// -------------------------------------
+// ЗАПУСК ПРОГРАМИ
+// -------------------------------------
+
 async function runCurrentCode() {
+
     const code = document.getElementById("codeEditor").value;
+
     const inputs = document.getElementById("inputData").value;
+
     const output = document.getElementById("outputData");
+
     const echo = document.getElementById("inputEcho");
+
     const runBtn = document.getElementById("runBtn");
 
     hideMessage("taskMessage");
 
+    if (!code.trim()) {
+
+        showMessage(
+            "taskMessage",
+            "Спочатку напишіть програму в редакторі Python.",
+            "error"
+        );
+
+        return;
+
+    }
+
     output.value = "Виконання програми...";
+
     echo.textContent = "Обробка вхідних даних...";
 
     runBtn.disabled = true;
     runBtn.textContent = "Зачекайте...";
 
     try {
+
         const result = await executePython(code, inputs);
 
+        // Показуємо підказки input() та введені значення
         echo.textContent =
             result.input_display || "Програма не використовувала input().";
 
+        // Показуємо ПОВНИЙ текст print()
         output.value = result.actual;
 
         if (result.error) {
+
             showMessage(
                 "taskMessage",
                 "Помилка виконання: " + result.error,
                 "error"
             );
+
         } else {
+
             showMessage(
                 "taskMessage",
                 "Програму успішно виконано.",
                 "success"
             );
+
         }
 
     } catch (e) {
+
         output.value = "";
+
         showMessage(
             "taskMessage",
             "Не вдалося виконати програму: " + e.message,
             "error"
         );
+
     }
 
     runBtn.disabled = false;
     runBtn.textContent = "▶ Запустити програму";
+
 }
 
+// -------------------------------------
+// ОЧИЩЕННЯ
+// -------------------------------------
+
 function clearOutput() {
+
     document.getElementById("outputData").value = "";
 
     document.getElementById("inputEcho").textContent =
         "Тут відображатимуться підказки input() та введені значення.";
 
     hideMessage("taskMessage");
+
 }
 
+// -------------------------------------
+// ЧИСЛОВІ РЕЗУЛЬТАТИ ДЛЯ АВТОПЕРЕВІРКИ
+// -------------------------------------
+
 function extractNumbers(text) {
+
     const matches = text.match(/-?\d+(?:[.,]\d+)?/g);
 
     if (!matches) return [];
 
     return matches.map(x => Number(x.replace(",", ".")));
+
 }
 
 function compareResults(actual, expected) {
+
     const numbers = extractNumbers(actual);
 
     if (numbers.length !== expected.length) {
@@ -948,21 +1129,42 @@ function compareResults(actual, expected) {
     }
 
     for (let i = 0; i < expected.length; i++) {
+
         if (Math.abs(numbers[i] - expected[i]) > 0.01) {
             return false;
         }
+
     }
 
     return true;
+
 }
 
+// -------------------------------------
+// АВТОМАТИЧНА ПЕРЕВІРКА
+// -------------------------------------
+
 async function checkTask() {
+
     const code = document.getElementById("codeEditor").value;
+
     const task = tasks[currentTask];
-    const message = document.getElementById("taskMessage");
+
     const runBtn = document.getElementById("runBtn");
 
     hideMessage("taskMessage");
+
+    if (!code.trim()) {
+
+        showMessage(
+            "taskMessage",
+            "Спочатку напишіть програму в редакторі Python.",
+            "error"
+        );
+
+        return;
+
+    }
 
     runBtn.disabled = true;
 
@@ -975,71 +1177,103 @@ async function checkTask() {
     let correct = 0;
 
     try {
+
         for (const test of task.tests) {
+
             const result = await executePython(code, test.input);
 
-            if (!result.error &&
-                compareResults(result.actual, test.expected)) {
+            if (
+                !result.error &&
+                compareResults(result.actual, test.expected)
+            ) {
+
                 correct++;
+
             }
+
         }
 
         const score = correct * 0.5;
 
         progress[currentTask] = {
+
             completed: correct === 3,
+
             score: score
+
         };
 
         saveData();
+
         renderTaskList();
+
         updateProgress();
 
         if (correct === 3) {
+
             showMessage(
                 "taskMessage",
                 "Чудово! Усі три тести пройдено. Оцінка: 1,5 бала.",
                 "success"
             );
+
         } else if (correct > 0) {
+
             showMessage(
                 "taskMessage",
                 "Пройдено тестів: " + correct + " із 3. " +
-                "Нараховано: " + score.toString().replace(".", ",") +
+                "Нараховано: " +
+                score.toString().replace(".", ",") +
                 " бала. Перевірте програму та спробуйте ще раз.",
                 "info"
             );
+
         } else {
+
             showMessage(
                 "taskMessage",
                 "Жоден тест не пройдено. Перевірте програму та спробуйте ще раз.",
                 "error"
             );
+
         }
 
     } catch (e) {
+
         showMessage(
             "taskMessage",
             "Помилка під час перевірки: " + e.message,
             "error"
         );
+
     }
 
     runBtn.disabled = false;
+
 }
 
+// -------------------------------------
+// ПРОГРЕС ТА ОЦІНКА
+// -------------------------------------
+
 function updateProgress() {
+
     let total = 0;
+
     let completed = 0;
 
     tasks.forEach((task, index) => {
+
         if (progress[index]) {
+
             total += progress[index].score || 0;
 
             if (progress[index].completed) {
                 completed++;
             }
+
         }
+
     });
 
     document.getElementById("totalScore").textContent =
@@ -1050,19 +1284,19 @@ function updateProgress() {
 
     document.getElementById("progressFill").style.width =
         (completed / tasks.length * 100) + "%";
+
 }
 
-// Збереження коду та вхідних даних під час переходу між завданнями
-document.getElementById("codeEditor").addEventListener("input", () => {
-    saveData();
-});
+// -------------------------------------
+// АВТОЗБЕРЕЖЕННЯ
+// -------------------------------------
 
-document.getElementById("inputData").addEventListener("input", () => {
-    saveData();
-});
+document.getElementById("codeEditor").addEventListener("input", saveData);
 
-// Автоматичне збереження при закритті сторінки
+document.getElementById("inputData").addEventListener("input", saveData);
+
 window.addEventListener("beforeunload", saveData);
+
 </script>
 
 </body>
