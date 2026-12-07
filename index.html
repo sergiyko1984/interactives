@@ -5,203 +5,214 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Інтерактивні навчальні матеріали.">
+<meta name="description" content="Інтерактивні навчальні матеріали з інформатики та технологій.">
+
 <title>Інтерактивні матеріали</title>
 
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+* {
+    box-sizing: border-box;
+}
 
-body{
-    margin:0;
-    min-height:100vh;
-    font-family:Arial,sans-serif;
-    color:#eaf2ff;
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    color: #203b5c;
+
     background:
-    radial-gradient(circle at 15% 10%,#15345a 0,transparent 35%),
-    radial-gradient(circle at 85% 85%,#281b52 0,transparent 35%),
-    #071426
+        radial-gradient(circle at 10% 10%, #dcecff 0, transparent 35%),
+        radial-gradient(circle at 90% 90%, #e3eaff 0, transparent 35%),
+        #f1f6fc;
 }
 
-.container{
-    max-width:1150px;
-    margin:0 auto;
-    padding:30px 20px
+.container {
+    max-width: 1150px;
+    margin: 0 auto;
 }
 
-header{
-    text-align:center;
-    padding:55px 15px 45px
+/* ШАПКА */
+
+header {
+    text-align: center;
+    padding: 35px 20px 30px;
+    margin-bottom: 25px;
 }
 
-.logo{
-    width:76px;
-    height:76px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin:0 auto 22px;
-    border-radius:22px;
-    font-size:38px;
-    background:linear-gradient(135deg,#2563eb,#7045c5);
-    box-shadow:0 10px 35px rgba(37,99,235,.3)
+.logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 20px;
+    background: linear-gradient(135deg, #3987e8, #695bd5);
+
+    color: white;
+    font-size: 35px;
+    box-shadow: 0 7px 18px rgba(53, 111, 205, 0.22);
 }
 
-h1{
-    margin:0 0 15px;
-    font-size:clamp(28px,5vw,42px);
-    letter-spacing:-1px
+header h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    color: #193c68;
 }
 
-.subtitle{
-    max-width:650px;
-    margin:0 auto;
-    color:#aabbd3;
-    font-size:16px;
-    line-height:1.7
+header p {
+    margin: 0;
+    color: #647b98;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
-/* Сітка основних розділів */
+/* СІТКА КАРТОК */
 
-.cards{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
-    margin-top:15px
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-top: 15px;
 }
 
-/* Блок розділу */
+/* КАРТКА */
 
-.card{
-    position:relative;
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-    min-height:290px;
-    padding:28px;
-    border:1px solid #29466c;
-    border-radius:18px;
-    background:rgba(17,35,61,.88);
-    transition:transform .3s,border-color .3s,box-shadow .3s,background .3s
+.card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #dce7f4;
+    border-radius: 18px;
+
+    padding: 25px 22px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-height: 225px;
+
+    box-shadow: 0 5px 18px rgba(42, 75, 115, 0.07);
+
+    transition: 0.25s ease;
 }
 
-.card:hover{
-    transform:translateY(-7px);
-    border-color:#60a5fa;
-    background:rgba(20,42,73,.96);
-    box-shadow:
-    0 0 12px rgba(59,130,246,.35),
-    0 0 28px rgba(59,130,246,.22),
-    0 0 45px rgba(124,58,237,.13),
-    0 15px 35px rgba(0,0,0,.3)
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #8bb9ef;
+    box-shadow: 0 12px 28px rgba(42, 100, 175, 0.15);
 }
 
-/* Значок */
+.card-icon {
+    width: 58px;
+    height: 58px;
 
-.card-icon{
-    width:68px;
-    height:68px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin-bottom:22px;
-    border-radius:16px;
-    font-size:34px;
-    background:linear-gradient(135deg,#174a82,#392d75);
-    transition:all .3s
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #eaf3ff;
+    border-radius: 16px;
+
+    font-size: 31px;
+    margin-bottom: 17px;
 }
 
-.card:hover .card-icon{
-    transform:scale(1.07);
-    box-shadow:
-    0 0 12px rgba(59,130,246,.35),
-    0 0 22px rgba(124,58,237,.2)
+.card h2 {
+    margin: 0 0 10px;
+    color: #24466e;
+    font-size: 19px;
 }
 
-/* Назва та опис */
+.card p {
+    margin: 0 0 20px;
+    color: #71839a;
+    font-size: 14px;
+    line-height: 1.5;
 
-.card h2{
-    margin:0 0 13px;
-    font-size:21px;
-    line-height:1.35
+    flex-grow: 1;
 }
 
-.card p{
-    margin:0 0 25px;
-    color:#aabbd3;
-    font-size:14px;
-    line-height:1.7
+/* КНОПКА */
+
+.card a.action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 12px 16px;
+
+    background: linear-gradient(135deg, #3987e8, #655bd5);
+    color: white;
+
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+
+    border-radius: 10px;
+
+    transition: 0.2s ease;
 }
 
-/* Кнопка */
-
-.card a.action{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    margin-top:auto;
-    padding:13px 17px;
-    border-radius:9px;
-    color:white;
-    background:linear-gradient(135deg,#2563eb,#5140a9);
-    text-decoration:none;
-    font-size:14px;
-    font-weight:bold;
-    transition:all .2s
+.card a.action:hover {
+    background: linear-gradient(135deg, #286fca, #5145c1);
+    box-shadow: 0 5px 14px rgba(55, 103, 202, 0.25);
 }
 
-.card a.action:hover{
-    filter:brightness(1.15);
-    box-shadow:0 0 15px rgba(59,130,246,.35)
+.card a.action span {
+    font-size: 18px;
 }
 
-.card a.action span{
-    transition:transform .2s
+/* ПІДВАЛ */
+
+footer {
+    text-align: center;
+    margin-top: 45px;
+    padding: 20px;
+
+    color: #91a2b7;
+    font-size: 13px;
+    border-top: 1px solid #dce6f1;
 }
 
-.card a.action:hover span{
-    transform:translateX(4px)
-}
+/* ПЛАНШЕТ */
 
-/* Нижня частина */
-
-footer{
-    margin-top:55px;
-    padding:20px 10px;
-    border-top:1px solid #203955;
-    color:#8297b2;
-    text-align:center;
-    font-size:13px
-}
-
-/* Планшети */
-
-@media(max-width:900px){
-    .cards{
-        grid-template-columns:repeat(2,1fr)
+@media (max-width: 900px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* Телефони */
+/* ТЕЛЕФОН */
 
-@media(max-width:600px){
-    .container{padding:15px}
-    header{padding:40px 5px 35px}
-    .cards{
-        grid-template-columns:1fr;
-        gap:16px
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
     }
-    .card{
-        min-height:250px;
-        padding:24px
-    }
-}
 
-@media(prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*:before,*:after{transition:none!important}
-    .card:hover,.card:hover .card-icon{transform:none}
+    header {
+        padding: 25px 10px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    header p {
+        font-size: 14px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .card {
+        min-height: 205px;
+    }
 }
 </style>
 </head>
@@ -210,117 +221,144 @@ footer{
 
 <div class="container">
 
-<header>
-    <div class="logo">✦</div>
-    <h1>Інтерактивні матеріали</h1>
-    <div class="subtitle">
-        Навчальні інструменти для практичної роботи,
-        експериментів та інтерактивного навчання.
-    </div>
-</header>
+    <header>
+        <div class="logo">✦</div>
 
-<main>
+        <h1>Інтерактивні матеріали</h1>
 
-<div class="cards">
-
-    <!-- Текстовий редактор -->
-    <article class="card">
-        <div class="card-icon">📝</div>
-        <h2>Текстовий редактор</h2>
         <p>
-            Створення, редагування та форматування текстових документів.
-            Практичні роботи й інтерактивні завдання.
+            Навчальні інструменти для практичної роботи,
+            експериментів та інтерактивного навчання
         </p>
-        <a class="action" href="text-editor.html">
-            Відкрити розділ <span>→</span>
-        </a>
-    </article>
+    </header>
 
-    <!-- Презентації -->
-    <article class="card">
-        <div class="card-icon">📊</div>
-        <h2>Редактор презентацій</h2>
-        <p>
-            Створення та оформлення слайдів, анімація,
-            мультимедіа та інтерактивні елементи.
-        </p>
-        <a class="action" href="presentations.html">
-            Відкрити розділ <span>→</span>
-        </a>
-    </article>
 
-    <!-- Табличний редактор -->
-    <article class="card">
-        <div class="card-icon">📈</div>
-        <h2>Табличний редактор</h2>
-        <p>
-            Електронні таблиці, формули, функції,
-            діаграми та автоматизація обчислень.
-        </p>
-        <a class="action" href="spreadsheets.html">
-            Відкрити розділ <span>→</span>
-        </a>
-    </article>
+    <main class="cards">
 
-    <!-- Бази даних -->
-    <article class="card">
-        <div class="card-icon">🗄️</div>
-        <h2>Бази даних</h2>
-        <p>
-            Створення баз даних, таблиць, запитів,
-            форм і звітів. Практичні завдання.
-        </p>
-        <a class="action" href="databases.html">
-            Відкрити розділ <span>→</span>
-        </a>
-    </article>
+        <!-- ТЕКСТОВИЙ РЕДАКТОР -->
+        <div class="card">
+            <div class="card-icon">📝</div>
 
-    <!-- Графічний редактор -->
-    <article class="card">
-        <div class="card-icon">🎨</div>
-        <h2>Графічний редактор</h2>
-        <p>
-            Створення та редагування зображень,
-            робота з кольорами й графічними об'єктами.
-        </p>
-        <a class="action" href="graphics.html">
-            Відкрити розділ <span>→</span>
-        </a>
-    </article>
+            <h2>Текстовий редактор</h2>
 
-    <!-- Програмування -->
-    <article class="card">
-        <div class="card-icon">🐍</div>
-        <h2>Програмування</h2>
-        <p>
-            Python: лінійні алгоритми, розгалуження,
-            цикли WHILE і FOR, графічний інтерфейс Tkinter.
-        </p>
-        <a class="action" href="programming.html">
-            Відкрити розділ <span>→</span>
-        </a>
-    </article>
+            <p>
+                Створення, редагування та форматування
+                текстових документів.
+            </p>
 
-    <!-- Технології -->
-    <article class="card">
-        <div class="card-icon">🛠️</div>
-        <h2>Технології</h2>
-        <p>
-            Навчальні проєкти, практичні роботи,
-            генерування ідей, проєктування та створення виробів.
-        </p>
-        <a class="action" href="technology.html">
-            Відкрити розділ <span>→</span>
-        </a>
-    </article>
+            <a class="action" href="text-editor.html">
+                Відкрити розділ <span>→</span>
+            </a>
+        </div>
 
-</div>
 
-</main>
+        <!-- ПРЕЗЕНТАЦІЇ -->
+        <div class="card">
+            <div class="card-icon">📊</div>
 
-<footer>
-    © 2026 Кабінет інформатики 1.7.1
-</footer>
+            <h2>Редактор презентацій</h2>
+
+            <p>
+                Створення слайдів, оформлення презентацій
+                та робота з мультимедіа.
+            </p>
+
+            <a class="action" href="presentations.html">
+                Відкрити розділ <span>→</span>
+            </a>
+        </div>
+
+
+        <!-- ТАБЛИЦІ -->
+        <div class="card">
+            <div class="card-icon">📈</div>
+
+            <h2>Табличний редактор</h2>
+
+            <p>
+                Робота з електронними таблицями,
+                формулами, функціями та діаграмами.
+            </p>
+
+            <a class="action" href="spreadsheets.html">
+                Відкрити розділ <span>→</span>
+            </a>
+        </div>
+
+
+        <!-- БАЗИ ДАНИХ -->
+        <div class="card">
+            <div class="card-icon">🗄️</div>
+
+            <h2>Бази даних</h2>
+
+            <p>
+                Створення баз даних, таблиць,
+                запитів та опрацювання інформації.
+            </p>
+
+            <a class="action" href="databases.html">
+                Відкрити розділ <span>→</span>
+            </a>
+        </div>
+
+
+        <!-- ГРАФІКА -->
+        <div class="card">
+            <div class="card-icon">🎨</div>
+
+            <h2>Графічний редактор</h2>
+
+            <p>
+                Створення та редагування зображень,
+                робота з графічними об'єктами.
+            </p>
+
+            <a class="action" href="graphics.html">
+                Відкрити розділ <span>→</span>
+            </a>
+        </div>
+
+
+        <!-- ПРОГРАМУВАННЯ -->
+        <div class="card">
+            <div class="card-icon">🐍</div>
+
+            <h2>Програмування</h2>
+
+            <p>
+                Вивчення Python, алгоритмів,
+                умов, циклів та створення програм.
+            </p>
+
+            <a class="action" href="programming.html">
+                Відкрити розділ <span>→</span>
+            </a>
+        </div>
+
+
+        <!-- ТЕХНОЛОГІЇ -->
+        <div class="card">
+            <div class="card-icon">🛠️</div>
+
+            <h2>Технології</h2>
+
+            <p>
+                Практичні завдання, проєктування,
+                творчість та технологічна діяльність.
+            </p>
+
+            <a class="action" href="technology.html">
+                Відкрити розділ <span>→</span>
+            </a>
+        </div>
+
+    </main>
+
+
+    <footer>
+        © 2026 Кабінет інформатики
+    </footer>
 
 </div>
 
