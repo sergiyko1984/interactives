@@ -1,1 +1,571 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Теоретичні матеріали — Python</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: #e8f1fc;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #9fb4cc;
+    font-size: 16px;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 25px;
+    color: #78bdff;
+    text-decoration: none;
+}
+
+.back:hover {
+    text-decoration: underline;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.card {
+    display: block;
+    padding: 22px;
+    background: #10243d;
+    border: 1px solid #203b5d;
+    border-radius: 14px;
+    text-decoration: none;
+    color: #e8f1fc;
+    transition: 0.2s;
+}
+
+.card:hover {
+    background: #183454;
+    transform: translateY(-3px);
+    border-color: #4da3ff;
+}
+
+.number {
+    color: #62b5ff;
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+}
+
+.card p {
+    color: #a9bed5;
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.topic {
+    background: #10243d;
+    border: 1px solid #203b5d;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 22px;
+    scroll-margin-top: 20px;
+}
+
+.topic h2 {
+    color: #78bdff;
+    margin-top: 0;
+}
+
+.topic p, .topic li {
+    line-height: 1.7;
+    color: #d1dfef;
+}
+
+.topic h3 {
+    color: #b8d9ff;
+    margin-top: 22px;
+}
+
+pre {
+    background: #06101e;
+    border: 1px solid #294563;
+    border-radius: 9px;
+    padding: 17px;
+    overflow-x: auto;
+    color: #a9dcff;
+    line-height: 1.6;
+}
+
+.note {
+    background: #173553;
+    border-left: 4px solid #4da3ff;
+    padding: 14px;
+    border-radius: 7px;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+.top {
+    display: inline-block;
+    margin-top: 15px;
+    color: #78bdff;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    color: #7890aa;
+    padding: 25px 0;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .topic {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<a class="back" href="programming.html">← Назад до програмування</a>
+
+<header>
+    <h1>Теоретичні матеріали</h1>
+    <div class="subtitle">
+        Основи програмування мовою Python
+    </div>
+</header>
+
+<div class="cards">
+
+<a class="card" href="#linear">
+    <div class="number">01</div>
+    <h3>Лінійні алгоритми</h3>
+    <p>Команди, змінні, введення та виведення даних.</p>
+</a>
+
+<a class="card" href="#conditions">
+    <div class="number">02</div>
+    <h3>Розгалуження</h3>
+    <p>Умовні оператори if, elif та else.</p>
+</a>
+
+<a class="card" href="#while">
+    <div class="number">03</div>
+    <h3>Цикл while</h3>
+    <p>Повторення команд за певної умови.</p>
+</a>
+
+<a class="card" href="#for">
+    <div class="number">04</div>
+    <h3>Цикл for</h3>
+    <p>Повторення команд задану кількість разів.</p>
+</a>
+
+<a class="card" href="#lists">
+    <div class="number">05</div>
+    <h3>Списки</h3>
+    <p>Створення, зберігання та опрацювання наборів даних.</p>
+</a>
+
+<a class="card" href="#functions">
+    <div class="number">06</div>
+    <h3>Функції</h3>
+    <p>Створення власних функцій та їх використання.</p>
+</a>
+
+<a class="card" href="#tkinter">
+    <div class="number">07</div>
+    <h3>Графіка Tkinter</h3>
+    <p>Створення вікон та графічних об'єктів.</p>
+</a>
+
+</div>
+
+<!-- 01 ЛІНІЙНІ АЛГОРИТМИ -->
+<section class="topic" id="linear">
+<h2>01. Лінійні алгоритми</h2>
+
+<p>
+Лінійний алгоритм — це алгоритм, у якому команди виконуються
+послідовно, одна за одною, без розгалужень і повторень.
+</p>
+
+<h3>Виведення даних</h3>
+<p>Для виведення інформації на екран використовують команду print().</p>
+
+<pre>
+print("Привіт!")
+print(25)
+</pre>
+
+<h3>Введення даних</h3>
+<p>Для введення інформації з клавіатури використовують команду input().</p>
+
+<pre>
+name = input("Як тебе звати? ")
+print("Привіт,", name)
+</pre>
+
+<h3>Змінні та типи даних</h3>
+<p>Змінна — це іменована ділянка пам'яті, у якій зберігається значення.</p>
+
+<pre>
+a = 10
+b = 5
+c = a + b
+
+print(c)
+</pre>
+
+<p>Для перетворення введеного тексту на число використовують int() або float().</p>
+
+<pre>
+a = int(input("Введіть число: "))
+b = float(input("Введіть дробове число: "))
+print(a + b)
+</pre>
+
+<div class="note">
+<strong>Запам'ятай:</strong> input() отримує текстове значення.
+Для виконання обчислень із числами потрібно перетворити його тип.
+</div>
+<a class="top" href="#">↑ До змісту</a>
+</section>
+
+<!-- 02 РОЗГАЛУЖЕННЯ -->
+<section class="topic" id="conditions">
+<h2>02. Розгалуження</h2>
+
+<p>
+Розгалуження — це алгоритмічна структура, яка дає змогу вибрати
+один із варіантів дій залежно від виконання певної умови.
+</p>
+
+<h3>Оператор if</h3>
+<pre>
+a = int(input("Введіть число: "))
+
+if a > 0:
+    print("Додатне число")
+</pre>
+
+<h3>Оператори if та else</h3>
+<pre>
+a = int(input("Введіть число: "))
+
+if a >= 0:
+    print("Невід'ємне")
+else:
+    print("Від'ємне")
+</pre>
+
+<h3>Оператори if, elif та else</h3>
+<pre>
+a = int(input("Введіть оцінку: "))
+
+if a >= 10:
+    print("Високий рівень")
+elif a >= 7:
+    print("Достатній рівень")
+elif a >= 4:
+    print("Середній рівень")
+else:
+    print("Початковий рівень")
+</pre>
+
+<h3>Оператори порівняння</h3>
+<ul>
+<li>== — дорівнює</li>
+<li>!= — не дорівнює</li>
+<li>> — більше</li>
+<li>< — менше</li>
+<li>>= — більше або дорівнює</li>
+<li><= — менше або дорівнює</li>
+</ul>
+
+<div class="note">
+<strong>Запам'ятай:</strong> після умови ставиться двокрапка.
+Команди всередині блоку мають відступ.
+</div>
+<a class="top" href="#">↑ До змісту</a>
+</section>
+
+<!-- 03 WHILE -->
+<section class="topic" id="while">
+<h2>03. Цикл while</h2>
+
+<p>
+Цикл while використовують для багаторазового виконання команд,
+доки задана умова залишається істинною.
+</p>
+
+<h3>Загальний вигляд</h3>
+<pre>
+while умова:
+    команда
+</pre>
+
+<h3>Приклад: виведення чисел від 1 до 5</h3>
+<pre>
+i = 1
+
+while i <= 5:
+    print(i)
+    i = i + 1
+</pre>
+
+<h3>Приклад: зменшення числа</h3>
+<pre>
+a = 20
+
+while a > 0:
+    print(a)
+    a = a - 5
+</pre>
+
+<div class="note">
+<strong>Запам'ятай:</strong> у циклі while важливо змінювати значення,
+від якого залежить умова. Інакше цикл може виконуватися нескінченно.
+</div>
+<a class="top" href="#">↑ До змісту</a>
+</section>
+
+<!-- 04 FOR -->
+<section class="topic" id="for">
+<h2>04. Цикл for</h2>
+
+<p>
+Цикл for використовують для повторення команд задану кількість разів
+або для послідовного опрацювання елементів.
+</p>
+
+<h3>Функція range()</h3>
+<pre>
+for i in range(5):
+    print(i)
+</pre>
+
+<p>У результаті буде виведено числа від 0 до 4.</p>
+
+<h3>Задання початку та кінця</h3>
+<pre>
+for i in range(1, 6):
+    print(i)
+</pre>
+
+<h3>Задання кроку</h3>
+<pre>
+for i in range(2, 11, 2):
+    print(i)
+</pre>
+
+<p>У результаті буде виведено парні числа від 2 до 10.</p>
+
+<div class="note">
+<strong>Запам'ятай:</strong> кінцеве значення у range() не включається
+до послідовності.
+</div>
+<a class="top" href="#">↑ До змісту</a>
+</section>
+
+<!-- 05 СПИСКИ -->
+<section class="topic" id="lists">
+<h2>05. Списки</h2>
+
+<p>
+Список — це впорядкована послідовність елементів, які можуть зберігати
+декілька значень під одним ім'ям.
+</p>
+
+<h3>Створення списку</h3>
+<pre>
+a = [5, 10, 15, 20]
+
+print(a)
+</pre>
+
+<h3>Звернення до елементів</h3>
+<pre>
+a = [5, 10, 15, 20]
+
+print(a[0])
+print(a[2])
+</pre>
+
+<p>Нумерація елементів списку починається з нуля.</p>
+
+<h3>Додавання елемента</h3>
+<pre>
+a = [5, 10, 15]
+
+a.append(20)
+
+print(a)
+</pre>
+
+<h3>Перебирання елементів списку</h3>
+<pre>
+a = [5, 10, 15, 20]
+
+for x in a:
+    print(x)
+</pre>
+
+<div class="note">
+<strong>Запам'ятай:</strong> для додавання нового елемента до списку
+використовують метод append().
+</div>
+<a class="top" href="#">↑ До змісту</a>
+</section>
+
+<!-- 06 ФУНКЦІЇ -->
+<section class="topic" id="functions">
+<h2>06. Функції</h2>
+
+<p>
+Функція — це іменована частина програми, яку можна викликати
+для виконання певної послідовності команд.
+</p>
+
+<h3>Створення функції</h3>
+<pre>
+def hello():
+    print("Привіт!")
+
+hello()
+</pre>
+
+<h3>Функція з параметрами</h3>
+<pre>
+def suma(a, b):
+    print(a + b)
+
+suma(5, 3)
+</pre>
+
+<h3>Функція з поверненням результату</h3>
+<pre>
+def suma(a, b):
+    return a + b
+
+c = suma(5, 3)
+print(c)
+</pre>
+
+<div class="note">
+<strong>Запам'ятай:</strong> функцію створюють за допомогою def.
+Команди функції записують із відступом.
+</div>
+<a class="top" href="#">↑ До змісту</a>
+</section>
+
+<!-- 07 TKINTER -->
+<section class="topic" id="tkinter">
+<h2>07. Графіка Tkinter</h2>
+
+<p>
+Tkinter — це бібліотека Python для створення програм із графічним
+інтерфейсом: вікнами, кнопками, написами та іншими елементами.
+</p>
+
+<h3>Створення вікна</h3>
+<pre>
+from tkinter import *
+
+root = Tk()
+
+root.title("Моя програма")
+root.geometry("500x400")
+
+root.mainloop()
+</pre>
+
+<h3>Створення полотна Canvas</h3>
+<pre>
+from tkinter import *
+
+root = Tk()
+root.geometry("500x400")
+
+c = Canvas(root, width=400, height=300)
+c.pack()
+
+c.create_rectangle(50, 50, 200, 150,
+                   fill="blue")
+
+root.mainloop()
+</pre>
+
+<h3>Основні графічні об'єкти</h3>
+<ul>
+<li>create_line() — лінія</li>
+<li>create_rectangle() — прямокутник</li>
+<li>create_oval() — овал або коло</li>
+<li>create_polygon() — багатокутник</li>
+<li>create_text() — текст</li>
+<li>create_arc() — дуга</li>
+</ul>
+
+<h3>Зміна властивостей об'єкта</h3>
+<pre>
+c.itemconfig(1, fill="red")
+</pre>
+
+<div class="note">
+<strong>Запам'ятай:</strong> Canvas — це полотно, на якому можна
+створювати та змінювати графічні об'єкти.
+</div>
+<a class="top" href="#">↑ До змісту</a>
+</section>
+
+<footer>
+Теоретичні матеріали з інформатики · Python
+</footer>
+
+</div>
+</body>
+</html>
+
