@@ -447,9 +447,9 @@ footer {
 
                 <div class="io-section">
                     <div>
-                        <h3>Вхідні дані</h3>
+                        <h3>ВВЕДЕННЯ ДАНИХ</h3>
                         <textarea id="inputData" placeholder="Вводь кожне значення з нового рядка"></textarea>
-                        <div class="small">Якщо програма використовує input(), введи значення тут — кожне з нового рядка.</div>
+                        <div class="small">Введи значення для ручної перевірки програми. Кожне значення вводь з нового рядка. Якщо програма використовує input(), саме ці дані вона отримає під час запуску.</div>
                     </div>
 
                     <div>
@@ -482,6 +482,8 @@ footer {
 
 <script>
 const STORAGE_KEY = "zavdanya1_linear_python_v3";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/a/macros/cynkalovskyi-school.ukr.education/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+const EXERCISE_NAME = "Python Lab 3 — Лінійні алгоритми";
 
 const tasks = [
 {
@@ -655,6 +657,13 @@ function makeStudentKey(surname, firstname, className) {
     );
 }
 
+function createAttemptId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+    }
+    return "attempt-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+}
+
 function createProfile(surname, firstname, className) {
     return {
         surname,
@@ -664,6 +673,8 @@ function createProfile(surname, firstname, className) {
         inputs: {},
         completed: [],
         currentTask: 0,
+        attemptId: createAttemptId(),
+        startedAt: new Date().toISOString(),
         lastVisit: new Date().toISOString()
     };
 }
@@ -721,6 +732,13 @@ function login() {
     profile.firstname = firstname;
     profile.className = className;
 
+    // Додаємо службові поля профілям, створеним у попередній версії сторінки.
+    if (!profile.attemptId) profile.attemptId = createAttemptId();
+    if (!profile.startedAt) profile.startedAt = new Date().toISOString();
+    if (!Array.isArray(profile.completed)) profile.completed = [];
+    if (!profile.codes) profile.codes = {};
+    if (!profile.inputs) profile.inputs = {};
+
     currentTask = Number(profile.currentTask) || 0;
 
     inputTranscriptShown = false;
@@ -735,6 +753,7 @@ function login() {
     showTask(currentTask);
     updateProgress();
     saveDatabase();
+    sendResultToSheet();
 }
 
 function logout() {
@@ -749,6 +768,7 @@ function logout() {
     profile.currentTask = currentTask;
 
     saveDatabase();
+    sendResultToSheet();
 
     currentProfileKey = null;
     inputTranscriptShown = false;
@@ -759,6 +779,48 @@ function logout() {
     document.getElementById("surname").value = "";
     document.getElementById("firstname").value = "";
     document.getElementById("className").value = "";
+}
+
+// НАДСИЛАННЯ ПОТОЧНОГО РЕЗУЛЬТАТУ ДО GOOGLE ТАБЛИЦІ
+// Використовується той самий ID спроби, тому нові рядки-дублікати не створюються.
+async function sendResultToSheet() {
+    if (!currentProfileKey || !database.profiles[currentProfileKey]) return;
+
+    const profile = database.profiles[currentProfileKey];
+    const completed = profile.completed.length;
+    const maxPoints = 12;
+    const points = completed * 1.5;
+    const startedAt = Date.parse(profile.startedAt || new Date().toISOString());
+    const duration = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+
+    const data = {
+        surname: profile.surname,
+        firstName: profile.firstname,
+        studentClass: profile.className,
+        exercise: EXERCISE_NAME,
+        completed: completed,
+        total: tasks.length,
+        points: points,
+        maxPoints: maxPoints,
+        duration: duration,
+        attemptId: profile.attemptId,
+        status: completed === tasks.length ? "Завершено" : "У процесі"
+    };
+
+    try {
+        // URLSearchParams надсилає дані як form-urlencoded;
+        // Apps Script отримує JSON у параметрі e.parameter.data.
+        const body = new URLSearchParams();
+        body.append("data", JSON.stringify(data));
+
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: body
+        });
+    } catch (error) {
+        console.warn("Не вдалося надіслати результат до Google Таблиці:", error);
+    }
 }
 
 function renderTaskList() {
@@ -1116,6 +1178,7 @@ async function checkTask() {
 
             updateProgress();
             saveDatabase();
+            sendResultToSheet();
         } else {
             status.textContent =
                 "Пройдено тестів: " + passed + " із 3.\n" +
