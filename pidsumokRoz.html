@@ -1,1 +1,1269 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Підсумковий тест — Умовний оператор</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: #eaf2ff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #70c5ff;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #b7c9df;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #10243d;
+    border: 1px solid #294663;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #80caff;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #dceaff;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #42617f;
+    background: #071a30;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 22px;
+    background: #1685d4;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #249ceF;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #405a75;
+}
+
+.secondary:hover {
+    background: #526f8d;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.progress-box {
+    background: #071a30;
+    border-radius: 20px;
+    height: 12px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #25a5ee;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    color: #b9d8f2;
+    font-size: 14px;
+}
+
+.question {
+    background: #132c49;
+    border: 1px solid #345575;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.question h3 {
+    margin-top: 0;
+    color: #8ed1ff;
+    font-size: 17px;
+}
+
+.question p {
+    line-height: 1.5;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px;
+    margin: 5px 0;
+    background: #0b2038;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.option input {
+    width: auto;
+    margin-top: 3px;
+}
+
+.option label {
+    display: inline;
+    margin: 0;
+    cursor: pointer;
+}
+
+pre {
+    background: #061321;
+    color: #b9edc5;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.match-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.match-row span {
+    color: #e1efff;
+}
+
+.match-row select {
+    min-width: 0;
+}
+
+.order-row {
+    display: grid;
+    grid-template-columns: 1fr 130px;
+    gap: 12px;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.notice {
+    padding: 15px;
+    background: #183b54;
+    border-left: 4px solid #32a9ed;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.success {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.success h2 {
+    color: #78e0a2;
+}
+
+.footer {
+    text-align: center;
+    color: #8fa9c4;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+@media(max-width: 650px) {
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .match-row,
+    .order-row {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Підсумковий тест</h1>
+    <div class="subtitle">Тема: Умовний оператор у Python</div>
+
+    <!-- РЕЄСТРАЦІЯ -->
+    <section class="card" id="registration">
+        <h2>Дані учня</h2>
+
+        <label for="surname">Прізвище</label>
+        <input id="surname" type="text" placeholder="Введіть прізвище">
+
+        <label for="firstname">Ім’я</label>
+        <input id="firstname" type="text" placeholder="Введіть ім’я">
+
+        <label for="studentClass">Клас</label>
+        <select id="studentClass">
+            <option value="">Оберіть клас</option>
+            <option>9-Б</option>
+            <option>10-У</option>
+            <option>10-К</option>
+            <option>10-А/П</option>
+            <option>10-П/П</option>
+            <option>10-Т/П</option>
+            <option>11-А</option>
+            <option>11-І</option>
+            <option>11-К</option>
+            <option>11-У</option>
+            <option>11-П</option>
+            <option>11-М</option>
+            <option>11-Х</option>
+            <option>10-Технології</option>
+        </select>
+
+        <div class="notice" style="margin-top:20px">
+            Тест містить 24 запитання різних типів.
+            Максимальна оцінка — 12 балів.
+            Після завершення тесту відповіді буде передано вчителю.
+        </div>
+
+        <button onclick="startTest()">Розпочати тест</button>
+        <button class="secondary hidden" id="newAttemptBtn"
+                onclick="newAttempt()">Почати нову спробу</button>
+    </section>
+
+    <!-- ТЕСТ -->
+    <section class="card hidden" id="testSection">
+
+        <h2>Виконання тесту</h2>
+
+        <div class="progress-text" id="progressText">
+            Опрацьовано 0 із 24 запитань
+        </div>
+
+        <div class="progress-box">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="questions"></div>
+
+        <button onclick="finishTest()" id="finishBtn">
+            Завершити тест
+        </button>
+    </section>
+
+    <!-- РЕЗУЛЬТАТ -->
+    <section class="card hidden success" id="resultSection">
+        <h2>Тест завершено!</h2>
+        <p>Ваші відповіді збережено.</p>
+        <p>Результати передано вчителю.</p>
+        <p>Дякуємо за виконання роботи!</p>
+        <a href="https://sergiyko1984.github.io/interactives/"
+           style="color:#80caff">Повернутися на головну сторінку</a>
+    </section>
+
+    <div class="footer">
+        Інтерактивні матеріали · Інформатика
+    </div>
+
+</div>
+
+<script>
+
+// ==========================================
+// НАЛАШТУВАННЯ
+// ==========================================
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+
+const STORAGE_KEY = "pidsumokRoz_python_v1";
+
+const TOTAL = 24;
+const MAX_POINTS = 12;
+
+let student = {};
+let answers = {};
+let attemptId = "";
+let finished = false;
+
+
+// ==========================================
+// ЗАПИТАННЯ
+// ==========================================
+
+const questions = [
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Для чого використовується умовний оператор if?",
+    options: [
+        "Для повторення команд",
+        "Для перевірки умови та вибору дій",
+        "Для введення даних",
+        "Для створення списків"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яке ключове слово використовується для виконання альтернативної гілки, якщо умова if хибна?",
+    options: ["for", "while", "else", "input"],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яке ключове слово дає змогу перевірити додаткову умову?",
+    options: ["elif", "print", "int", "range"],
+    correct: 0
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Який оператор порівняння означає «дорівнює»?",
+    options: ["=", "==", "!=", ">="],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яке значення має логічний вираз 7 > 3?",
+    options: ["False", "True", "7", "3"],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Який символ обов'язково ставиться після умови в конструкції if?",
+    options: ["Крапка", "Крапка з комою", "Двокрапка", "Кома"],
+    correct: 2
+},
+
+{
+    type: "multi",
+    points: 0.5,
+    text: "Оберіть усі оператори порівняння Python.",
+    options: [
+        ">",
+        "<",
+        "==",
+        "!=",
+        "and"
+    ],
+    correct: [0, 1, 2, 3]
+},
+
+{
+    type: "multi",
+    points: 0.5,
+    text: "Оберіть логічні оператори Python.",
+    options: [
+        "and",
+        "or",
+        "not",
+        "if",
+        "else"
+    ],
+    correct: [0, 1, 2]
+},
+
+{
+    type: "multi",
+    points: 0.5,
+    text: "Які з наведених записів умов є правильними?",
+    options: [
+        "if a > 5:",
+        "if a == 5:",
+        "if a != 5:",
+        "if a = 5:"
+    ],
+    correct: [0, 1, 2]
+},
+
+{
+    type: "multi",
+    points: 0.5,
+    text: "Які твердження про умовний оператор є правильними?",
+    options: [
+        "Умова може мати значення True або False",
+        "Після if записують умову",
+        "Команди всередині гілки мають відступ",
+        "У конструкції if завжди обов'язково має бути else"
+    ],
+    correct: [0, 1, 2]
+},
+
+{
+    type: "bool",
+    points: 0.25,
+    text: "Оператор == використовується для порівняння двох значень.",
+    correct: true
+},
+
+{
+    type: "bool",
+    points: 0.25,
+    text: "У Python після умови if потрібно ставити двокрапку.",
+    correct: true
+},
+
+{
+    type: "bool",
+    points: 0.25,
+    text: "Блок else виконується тоді, коли умова if істинна.",
+    correct: false
+},
+
+{
+    type: "output",
+    points: 0.75,
+    text: "Що буде виведено на екран?",
+    code: "a = 7\nif a > 5:\n    print('Так')\nelse:\n    print('Ні')",
+    options: ["Так", "Ні", "7", "Помилка"],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.75,
+    text: "Яке число буде виведено на екран?",
+    code: "a = 4\nb = 9\nif a > b:\n    print(a)\nelse:\n    print(b)",
+    options: ["4", "5", "9", "13"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.75,
+    text: "Що буде виведено на екран?",
+    code: "x = 10\nif x % 2 == 0:\n    print('Парне')\nelse:\n    print('Непарне')",
+    options: [
+        "Непарне",
+        "Парне",
+        "10",
+        "0"
+    ],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.75,
+    text: "Що буде виведено на екран?",
+    code: "x = 3\nif x > 5:\n    print('Велике')\nelif x > 0:\n    print('Додатне')\nelse:\n    print('Інше')",
+    options: [
+        "Велике",
+        "Додатне",
+        "Інше",
+        "3"
+    ],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.75,
+    text: "Що буде виведено на екран?",
+    code: "a = 5\nb = 5\nif a > b:\n    print('A')\nelif a < b:\n    print('B')\nelse:\n    print('Рівні')",
+    options: [
+        "A",
+        "B",
+        "Рівні",
+        "5"
+    ],
+    correct: 2
+},
+
+{
+    type: "match",
+    points: 1,
+    text: "Установіть відповідність між оператором порівняння та його призначенням.",
+    pairs: [
+        [">", "Більше"],
+        ["<", "Менше"],
+        ["==", "Дорівнює"],
+        ["!=", "Не дорівнює"]
+    ],
+    options: [
+        "Не дорівнює",
+        "Менше",
+        "Більше",
+        "Дорівнює"
+    ]
+},
+
+{
+    type: "match",
+    points: 1,
+    text: "Установіть відповідність між логічним оператором та його призначенням.",
+    pairs: [
+        ["and", "І — обидві умови істинні"],
+        ["or", "АБО — хоча б одна умова істинна"],
+        ["not", "НЕ — заперечення умови"]
+    ],
+    options: [
+        "НЕ — заперечення умови",
+        "І — обидві умови істинні",
+        "АБО — хоча б одна умова істинна"
+    ]
+},
+
+{
+    type: "match",
+    points: 1,
+    text: "Установіть відповідність між конструкцією та її призначенням.",
+    pairs: [
+        ["if", "Перевірка першої умови"],
+        ["elif", "Перевірка додаткової умови"],
+        ["else", "Альтернативна гілка"]
+    ],
+    options: [
+        "Альтернативна гілка",
+        "Перевірка додаткової умови",
+        "Перевірка першої умови"
+    ]
+},
+
+{
+    type: "sequence",
+    points: 1/3,
+    text: "Розташуйте команди у правильній послідовності для перевірки, чи є число додатним.",
+    items: [
+        "a = int(input('Число: '))",
+        "if a > 0:",
+        "    print('Додатне')",
+        "else:",
+        "    print('Не додатне')"
+    ],
+    correct: [0, 1, 2, 3, 4]
+},
+
+{
+    type: "sequence",
+    points: 1/3,
+    text: "Розташуйте команди у правильній послідовності для визначення більшого з двох чисел.",
+    items: [
+        "a = int(input('Перше число: '))",
+        "b = int(input('Друге число: '))",
+        "if a > b:",
+        "    print(a)",
+        "else:",
+        "    print(b)"
+    ],
+    correct: [0, 1, 2, 3, 4, 5]
+},
+
+{
+    type: "sequence",
+    points: 1/3,
+    text: "Розташуйте команди у правильній послідовності для визначення оцінки за кількістю балів: від 10 — «Високий», від 7 — «Достатній», інакше — «Початковий».",
+    items: [
+        "a = int(input('Бали: '))",
+        "if a >= 10:",
+        "    print('Високий')",
+        "elif a >= 7:",
+        "    print('Достатній')",
+        "else:",
+        "    print('Початковий')"
+    ],
+    correct: [0, 1, 2, 3, 4, 5, 6]
+}
+
+];
+
+
+// ==========================================
+// ВІДОБРАЖЕННЯ ЗАПИТАНЬ
+// ==========================================
+
+function renderQuestions() {
+
+    const box = document.getElementById("questions");
+    box.innerHTML = "";
+
+    questions.forEach((q, index) => {
+
+        const div = document.createElement("div");
+        div.className = "question";
+
+        let html = `<h3>Запитання ${index + 1}</h3>`;
+        html += `<p>${q.text}</p>`;
+
+        if (q.type === "single" || q.type === "output") {
+
+            if (q.code) {
+                html += `<pre>${escapeHTML(q.code)}</pre>`;
+            }
+
+            q.options.forEach((option, i) => {
+                html += `
+                <div class="option">
+                    <input type="radio"
+                        name="q${index}"
+                        value="${i}"
+                        onchange="saveAnswer(${index})">
+                    <label>${escapeHTML(option)}</label>
+                </div>`;
+            });
+        }
+
+        if (q.type === "multi") {
+
+            q.options.forEach((option, i) => {
+                html += `
+                <div class="option">
+                    <input type="checkbox"
+                        name="q${index}"
+                        value="${i}"
+                        onchange="saveAnswer(${index})">
+                    <label>${escapeHTML(option)}</label>
+                </div>`;
+            });
+        }
+
+        if (q.type === "bool") {
+
+            html += `
+            <div class="option">
+                <input type="radio" name="q${index}" value="true"
+                    onchange="saveAnswer(${index})">
+                <label>Так</label>
+            </div>
+            <div class="option">
+                <input type="radio" name="q${index}" value="false"
+                    onchange="saveAnswer(${index})">
+                <label>Ні</label>
+            </div>`;
+        }
+
+        if (q.type === "match") {
+
+            q.pairs.forEach((pair, i) => {
+
+                html += `
+                <div class="match-row">
+                    <span>${escapeHTML(pair[0])}</span>
+                    <select data-match="${i}"
+                        onchange="saveAnswer(${index})">
+                        <option value="">Оберіть відповідь</option>
+                        ${q.options.map((opt, j) =>
+                            `<option value="${j}">${escapeHTML(opt)}</option>`
+                        ).join("")}
+                    </select>
+                </div>`;
+            });
+        }
+
+        if (q.type === "sequence") {
+
+            q.items.forEach((item, i) => {
+
+                html += `
+                <div class="order-row">
+                    <span>${escapeHTML(item)}</span>
+                    <select data-order="${i}"
+                        onchange="saveAnswer(${index})">
+                        <option value="">Місце</option>
+                        ${q.items.map((_, j) =>
+                            `<option value="${j}">${j + 1}</option>`
+                        ).join("")}
+                    </select>
+                </div>`;
+            });
+        }
+
+        div.innerHTML = html;
+        box.appendChild(div);
+    });
+
+    restoreAnswers();
+    updateProgress();
+}
+
+
+// ==========================================
+// ЗАХИСТ ТЕКСТУ
+// ==========================================
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+
+// ==========================================
+// ОТРИМАННЯ ВІДПОВІДЕЙ
+// ==========================================
+
+function getAnswer(index) {
+
+    const q = questions[index];
+
+    if (q.type === "single" || q.type === "output") {
+
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        return selected ? Number(selected.value) : null;
+    }
+
+    if (q.type === "multi") {
+
+        return Array.from(
+            document.querySelectorAll(`input[name="q${index}"]:checked`)
+        ).map(el => Number(el.value));
+    }
+
+    if (q.type === "bool") {
+
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        return selected ? selected.value === "true" : null;
+    }
+
+    if (q.type === "match") {
+
+        return Array.from(
+            document.querySelectorAll(
+                `#questions .question:nth-child(${index + 1}) [data-match]`
+            )
+        ).map(el => el.value === "" ? null : Number(el.value));
+    }
+
+    if (q.type === "sequence") {
+
+        return Array.from(
+            document.querySelectorAll(
+                `#questions .question:nth-child(${index + 1}) [data-order]`
+            )
+        ).map(el => el.value === "" ? null : Number(el.value));
+    }
+
+    return null;
+}
+
+
+// ==========================================
+// ЗБЕРЕЖЕННЯ ВІДПОВІДІ
+// ==========================================
+
+function saveAnswer(index) {
+
+    answers[index] = getAnswer(index);
+
+    saveLocal();
+    updateProgress();
+}
+
+
+function restoreAnswers() {
+
+    questions.forEach((q, index) => {
+
+        if (!(index in answers)) return;
+
+        const answer = answers[index];
+
+        if (q.type === "single" || q.type === "output") {
+
+            if (answer !== null) {
+                const el = document.querySelector(
+                    `input[name="q${index}"][value="${answer}"]`
+                );
+                if (el) el.checked = true;
+            }
+        }
+
+        if (q.type === "multi" && Array.isArray(answer)) {
+
+            answer.forEach(value => {
+                const el = document.querySelector(
+                    `input[name="q${index}"][value="${value}"]`
+                );
+                if (el) el.checked = true;
+            });
+        }
+
+        if (q.type === "bool" && answer !== null) {
+
+            const el = document.querySelector(
+                `input[name="q${index}"][value="${answer}"]`
+            );
+
+            if (el) el.checked = true;
+        }
+
+        if (q.type === "match" && Array.isArray(answer)) {
+
+            document.querySelectorAll(
+                `#questions .question:nth-child(${index + 1}) [data-match]`
+            ).forEach((el, i) => {
+                el.value = answer[i] === null ? "" : answer[i];
+            });
+        }
+
+        if (q.type === "sequence" && Array.isArray(answer)) {
+
+            document.querySelectorAll(
+                `#questions .question:nth-child(${index + 1}) [data-order]`
+            ).forEach((el, i) => {
+                el.value = answer[i] === null ? "" : answer[i];
+            });
+        }
+    });
+}
+
+
+// ==========================================
+// ПРОГРЕС
+// ==========================================
+
+function isAnswered(index) {
+
+    const q = questions[index];
+    const a = answers[index];
+
+    if (a === undefined || a === null) return false;
+
+    if (q.type === "multi") {
+        return Array.isArray(a) && a.length > 0;
+    }
+
+    if (q.type === "match" || q.type === "sequence") {
+
+        const expected = q.type === "match"
+            ? q.pairs.length
+            : q.items.length;
+
+        return Array.isArray(a) &&
+            a.length === expected &&
+            a.every(x => x !== null && x !== undefined && x !== "");
+    }
+
+    return true;
+}
+
+
+function updateProgress() {
+
+    const count = questions.filter((q, i) => isAnswered(i)).length;
+
+    document.getElementById("progressText").textContent =
+        `Опрацьовано ${count} із ${TOTAL} запитань`;
+
+    document.getElementById("progressBar").style.width =
+        (count / TOTAL * 100) + "%";
+}
+
+
+// ==========================================
+// ЛОКАЛЬНЕ ЗБЕРЕЖЕННЯ
+// ==========================================
+
+function saveLocal() {
+
+    const data = {
+        student,
+        answers,
+        attemptId,
+        finished
+    };
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+
+function loadLocal() {
+
+    try {
+
+        const raw = localStorage.getItem(STORAGE_KEY);
+
+        if (!raw) return null;
+
+        return JSON.parse(raw);
+
+    } catch (e) {
+
+        return null;
+    }
+}
+
+
+// ==========================================
+// ПОЧАТОК ТЕСТУ
+// ==========================================
+
+function startTest() {
+
+    const surname = document.getElementById("surname").value.trim();
+    const firstname = document.getElementById("firstname").value.trim();
+    const className = document.getElementById("studentClass").value;
+
+    if (!surname || !firstname || !className) {
+        alert("Заповніть усі поля!");
+        return;
+    }
+
+    const saved = loadLocal();
+
+    if (saved && saved.finished) {
+
+        document.getElementById("newAttemptBtn").classList.remove("hidden");
+        alert("Попередню спробу вже завершено. Для нового проходження натисніть «Почати нову спробу».");
+        return;
+    }
+
+    if (saved && saved.attemptId) {
+
+        student = saved.student;
+        answers = saved.answers || {};
+        attemptId = saved.attemptId;
+        finished = false;
+
+    } else {
+
+        student = {
+            surname,
+            firstname,
+            className
+        };
+
+        answers = {};
+        attemptId = createAttemptId();
+        finished = false;
+
+        saveLocal();
+    }
+
+    document.getElementById("surname").value = student.surname;
+    document.getElementById("firstname").value = student.firstname;
+    document.getElementById("studentClass").value = student.className;
+
+    document.getElementById("registration").classList.add("hidden");
+    document.getElementById("testSection").classList.remove("hidden");
+
+    renderQuestions();
+}
+
+
+// ==========================================
+// НОВА СПРОБА
+// ==========================================
+
+function newAttempt() {
+
+    if (!confirm("Почати нову спробу? Попередні відповіді буде замінено.")) {
+        return;
+    }
+
+    localStorage.removeItem(STORAGE_KEY);
+
+    answers = {};
+    attemptId = createAttemptId();
+    finished = false;
+
+    student = {
+        surname: document.getElementById("surname").value.trim(),
+        firstname: document.getElementById("firstname").value.trim(),
+        className: document.getElementById("studentClass").value
+    };
+
+    saveLocal();
+
+    document.getElementById("newAttemptBtn").classList.add("hidden");
+    document.getElementById("registration").classList.add("hidden");
+    document.getElementById("testSection").classList.remove("hidden");
+
+    renderQuestions();
+}
+
+
+function createAttemptId() {
+
+    return "ROZ-" + Date.now() + "-" +
+        Math.random().toString(36).substring(2, 8);
+}
+
+
+// ==========================================
+// ПІДРАХУНОК БАЛІВ
+// ==========================================
+
+function calculateScore() {
+
+    let score = 0;
+
+    questions.forEach((q, index) => {
+
+        const a = answers[index];
+
+        if (a === undefined || a === null) return;
+
+        if (q.type === "single" || q.type === "output") {
+
+            if (a === q.correct) {
+                score += q.points;
+            }
+        }
+
+        if (q.type === "bool") {
+
+            if (a === q.correct) {
+                score += q.points;
+            }
+        }
+
+        if (q.type === "multi") {
+
+            const correct = q.correct;
+            const selected = Array.isArray(a) ? a : [];
+
+            let right = 0;
+            let wrong = 0;
+
+            selected.forEach(value => {
+                if (correct.includes(value)) {
+                    right++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            const result = Math.max(
+                0,
+                (right - wrong) / correct.length
+            );
+
+            score += q.points * result;
+        }
+
+        if (q.type === "match") {
+
+            let right = 0;
+
+            q.pairs.forEach((pair, i) => {
+
+                if (a[i] !== null &&
+                    q.options[a[i]] === pair[1]) {
+                    right++;
+                }
+            });
+
+            score += q.points * right / q.pairs.length;
+        }
+
+        if (q.type === "sequence") {
+
+            let right = 0;
+
+            q.correct.forEach((value, i) => {
+
+                if (a[i] === value) {
+                    right++;
+                }
+            });
+
+            score += q.points * right / q.correct.length;
+        }
+    });
+
+    return Math.round(score * 100) / 100;
+}
+
+
+// ==========================================
+// НАДСИЛАННЯ РЕЗУЛЬТАТУ В GOOGLE SHEETS
+// ==========================================
+
+function sendStatus(status, score = "") {
+
+    const data = {
+
+        surname: student.surname,
+        firstName: student.firstname,
+        studentClass: student.className,
+
+        exercise: "Підсумковий тест — Умовний оператор",
+
+        completed: questions.filter((q, i) => isAnswered(i)).length,
+        total: TOTAL,
+
+        // Основні поля для таблиці
+        points: score,
+        maxPoints: MAX_POINTS,
+
+        // Додаткові поля для сумісності
+        score: score,
+        maxScore: MAX_POINTS,
+
+        duration: "",
+        attemptId: attemptId,
+        status: status,
+
+        answers: answers
+    };
+
+    const body = new URLSearchParams();
+    body.append("data", JSON.stringify(data));
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: body
+    }).catch(error => {
+        console.log("Помилка надсилання результату:", error);
+    });
+}
+
+
+// ==========================================
+// ЗАВЕРШЕННЯ ТЕСТУ
+// ==========================================
+
+function finishTest() {
+
+    if (finished) return;
+
+    const unanswered = questions.filter(
+        (q, i) => !isAnswered(i)
+    ).length;
+
+    if (unanswered > 0) {
+
+        if (!confirm(
+            `Ви не відповіли на ${unanswered} запитань. Завершити тест?`
+        )) {
+            return;
+        }
+    }
+
+    if (!confirm("Ви впевнені, що хочете завершити тест?")) {
+        return;
+    }
+
+    const score = calculateScore();
+
+    finished = true;
+
+    saveLocal();
+
+    // Оцінка передається вчителю, але не показується учню.
+    sendStatus("Завершено", score);
+
+    document.getElementById("testSection").classList.add("hidden");
+    document.getElementById("resultSection").classList.remove("hidden");
+
+    document.getElementById("registration").classList.add("hidden");
+}
+
+
+// ==========================================
+// ПЕРЕВІРКА ЗБЕРЕЖЕНОЇ СПРОБИ ПРИ ЗАВАНТАЖЕННІ
+// ==========================================
+
+window.addEventListener("load", function() {
+
+    const saved = loadLocal();
+
+    if (!saved) return;
+
+    if (saved.finished) {
+
+        document.getElementById("surname").value =
+            saved.student?.surname || "";
+
+        document.getElementById("firstname").value =
+            saved.student?.firstname || "";
+
+        document.getElementById("studentClass").value =
+            saved.student?.className || "";
+
+        document.getElementById("newAttemptBtn").classList.remove("hidden");
+
+        return;
+    }
+
+    if (saved.student && saved.attemptId) {
+
+        document.getElementById("surname").value =
+            saved.student.surname || "";
+
+        document.getElementById("firstname").value =
+            saved.student.firstname || "";
+
+        document.getElementById("studentClass").value =
+            saved.student.className || "";
+    }
+});
+
+</script>
+
+</body>
+</html>
+
