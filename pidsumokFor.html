@@ -1,1 +1,1052 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Підсумковий тест — Цикл for</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: #eaf2ff;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #65b7ff;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #b7c9df;
+    line-height: 1.5;
+}
+
+.card {
+    background: #10243d;
+    border: 1px solid #294767;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #80c5ff;
+    margin-top: 0;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    margin-bottom: 15px;
+    border: 1px solid #45698d;
+    border-radius: 8px;
+    background: #071a30;
+    color: white;
+    font-size: 16px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #d9e8f8;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #1687df;
+    color: white;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #0872c4;
+}
+
+button:disabled {
+    background: #52677d;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #425b76;
+}
+
+.secondary:hover {
+    background: #536f8d;
+}
+
+.hidden {
+    display: none;
+}
+
+.progress-wrap {
+    width: 100%;
+    height: 12px;
+    background: #263d57;
+    border-radius: 10px;
+    margin: 15px 0 22px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #27a4ff;
+    transition: width 0.3s;
+}
+
+.question {
+    background: #132c49;
+    border: 1px solid #315372;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 17px;
+}
+
+.question h3 {
+    margin-top: 0;
+    color: #8bcaff;
+    font-size: 18px;
+}
+
+.question p {
+    line-height: 1.6;
+}
+
+.points {
+    color: #91aeca;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    margin: 7px 0;
+    background: #0b2038;
+    border-radius: 8px;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.option input {
+    width: auto;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+}
+
+.code {
+    background: #061525;
+    border: 1px solid #34516e;
+    padding: 13px;
+    border-radius: 8px;
+    overflow-x: auto;
+    color: #b8e1ff;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    margin: 12px 0;
+}
+
+.text-answer {
+    margin-top: 12px;
+}
+
+#result {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+#result h2 {
+    color: #65d69b;
+    font-size: 28px;
+}
+
+#result p {
+    line-height: 1.7;
+    color: #d5e5f5;
+}
+
+.footer {
+    text-align: center;
+    color: #7893ad;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .question {
+        padding: 13px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Підсумковий тест — Цикл for</h1>
+    <div class="subtitle">
+        Перевірка знань з програмування мовою Python<br>
+        24 завдання · Максимальна оцінка — 12 балів
+    </div>
+</header>
+
+<!-- РЕЄСТРАЦІЯ -->
+
+<div class="card" id="registration">
+    <h2>Дані учня</h2>
+
+    <label for="surname">Прізвище</label>
+    <input type="text" id="surname" placeholder="Введіть прізвище">
+
+    <label for="firstname">Ім’я</label>
+    <input type="text" id="firstname" placeholder="Введіть ім’я">
+
+    <label for="className">Клас</label>
+    <select id="className">
+        <option value="">Оберіть клас</option>
+        <option>9-Б</option>
+        <option>10-У</option>
+        <option>10-К</option>
+        <option>10-А/П</option>
+        <option>10-П/П</option>
+        <option>10-Т/П</option>
+        <option>11-А</option>
+        <option>11-І</option>
+        <option>11-К</option>
+        <option>11-У</option>
+        <option>11-П</option>
+        <option>11-М</option>
+        <option>11-Х</option>
+        <option>10-Технології</option>
+    </select>
+
+    <button onclick="startTest()">Почати тестування</button>
+</div>
+
+<!-- ТЕСТ -->
+
+<div class="card hidden" id="test">
+
+    <h2>Виконайте всі завдання</h2>
+
+    <p class="subtitle">
+        Уважно читайте умови та аналізуйте роботу циклів.
+        У завданнях із вибором кількох відповідей позначте всі правильні варіанти.
+        У завданнях на результат роботи програми введіть значення через пробіл.
+    </p>
+
+    <div class="progress-wrap">
+        <div class="progress" id="progress"></div>
+    </div>
+
+    <div id="progressText" class="subtitle"></div>
+
+    <div id="questions"></div>
+
+    <button onclick="finishTest()" id="finishButton">
+        Завершити тест
+    </button>
+
+</div>
+
+<!-- РЕЗУЛЬТАТ -->
+
+<div class="card hidden" id="result">
+    <h2>Роботу завершено!</h2>
+    <p>
+        Дякуємо за виконання тесту.<br>
+        Ваші відповіді передано для перевірки.<br>
+        Результат буде доступний учителю.
+    </p>
+</div>
+
+<div class="footer">
+    Інтерактивні матеріали · Python
+</div>
+
+</div>
+
+<script>
+
+// ==========================================
+// НАЛАШТУВАННЯ
+// ==========================================
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+
+const TOTAL = 24;
+const MAX_POINTS = 12;
+const STORAGE_KEY = "pidsumokFor_python_v1";
+
+let student = {};
+let answers = {};
+let startedAt = null;
+let attemptId = "";
+let finished = false;
+
+
+// ==========================================
+// ЗАВДАННЯ
+// ==========================================
+
+const questions = [
+
+{
+    type: "single",
+    points: 0.5,
+    text: "1. Який результат виведе програма?",
+    code: `for i in range(3, 16, 4):
+    print(i, end=" ")`,
+    options: [
+        "3 7 11 15",
+        "3 7 11",
+        "3 4 5 6 7 8 9 10 11 12 13 14 15",
+        "7 11 15"
+    ],
+    correct: 0
+},
+
+{
+    type: "single",
+    points: 0.5,
+    text: "2. Скільки разів виконається тіло циклу?",
+    code: `for i in range(20, 4, -3):
+    print(i)`,
+    options: [
+        "4",
+        "5",
+        "6",
+        "7"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.5,
+    text: "3. Яке значення матиме змінна s після виконання програми?",
+    code: `s = 0
+for i in range(2, 11, 2):
+    s = s + i * 2
+print(s)`,
+    options: [
+        "20",
+        "30",
+        "40",
+        "60"
+    ],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.5,
+    text: "4. Який результат виведе програма?",
+    code: `for i in range(1, 10):
+    if i % 3 == 0:
+        print(i, end=" ")`,
+    options: [
+        "3 6 9",
+        "1 4 7",
+        "2 5 8",
+        "3 6"
+    ],
+    correct: 0
+},
+
+{
+    type: "single",
+    points: 0.5,
+    text: "5. Яке значення матиме змінна p?",
+    code: `p = 1
+for i in range(1, 5):
+    p = p * i
+print(p)`,
+    options: [
+        "10",
+        "20",
+        "24",
+        "120"
+    ],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.5,
+    text: "6. Скільки разів буде виведено слово Python?",
+    code: `for i in range(2, 18, 5):
+    print("Python")`,
+    options: [
+        "2",
+        "3",
+        "4",
+        "5"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.5,
+    text: "7. Який результат роботи програми?",
+    code: `s = 0
+for i in range(1, 7):
+    if i % 2 == 0:
+        s += i
+    else:
+        s -= i
+print(s)`,
+    options: [
+        "3",
+        "6",
+        "-3",
+        "-6"
+    ],
+    correct: 0
+},
+
+{
+    type: "single",
+    points: 0.5,
+    text: "8. Які значення виведе програма?",
+    code: `for i in range(10, 0, -2):
+    print(i // 2, end=" ")`,
+    options: [
+        "5 4 3 2 1",
+        "5 4 3 2",
+        "10 8 6 4 2",
+        "5 3 1"
+    ],
+    correct: 0
+},
+
+// ==========================================
+// МНОЖИННИЙ ВИБІР
+// ==========================================
+
+{
+    type: "multi",
+    points: 0.5,
+    text: "9. Які записи створять цикл, що виведе числа 2, 4, 6, 8?",
+    options: [
+        "for i in range(2, 10, 2): print(i)",
+        "for i in range(2, 9, 2): print(i)",
+        "for i in range(1, 9): print(i * 2)",
+        "for i in range(2, 8, 2): print(i)"
+    ],
+    correct: [0, 1]
+},
+
+{
+    type: "multi",
+    points: 0.5,
+    text: "10. Які твердження про range() правильні?",
+    options: [
+        "range(5) створює послідовність 0, 1, 2, 3, 4",
+        "range(2, 7) містить число 7",
+        "range(2, 10, 2) створює парні числа від 2 до 8",
+        "range(10, 2, -2) створює послідовність 10, 8, 6, 4"
+    ],
+    correct: [0, 2, 3]
+},
+
+{
+    type: "multi",
+    points: 0.5,
+    text: "11. Які фрагменти програм виведуть числа у зворотному порядку: 5, 4, 3, 2, 1?",
+    options: [
+        "for i in range(5, 0, -1): print(i)",
+        "for i in range(1, 6, -1): print(i)",
+        "for i in range(1, 6): print(6-i)",
+        "for i in range(5, 1, -1): print(i)"
+    ],
+    correct: [0, 2]
+},
+
+{
+    type: "multi",
+    points: 0.5,
+    text: "12. Які твердження про вкладені цикли правильні?",
+    options: [
+        "Вкладений цикл розміщується всередині іншого циклу",
+        "Внутрішній цикл може виконуватися кілька разів для кожної ітерації зовнішнього",
+        "Вкладені цикли не можуть використовувати різні змінні",
+        "Кількість виконань внутрішнього циклу залежить від кількості виконань зовнішнього та внутрішнього циклів"
+    ],
+    correct: [0, 1, 3]
+},
+
+// ==========================================
+// ТАК / НІ
+// ==========================================
+
+{
+    type: "boolean",
+    points: 0.25,
+    text: "13. У range(1, 10) число 10 входить до послідовності.",
+    correct: false
+},
+
+{
+    type: "boolean",
+    points: 0.25,
+    text: "14. Цикл for може перебирати символи рядка.",
+    correct: true
+},
+
+{
+    type: "boolean",
+    points: 0.25,
+    text: "15. У range(10, 0, -2) останнім значенням буде 0.",
+    correct: false
+},
+
+{
+    type: "boolean",
+    points: 0.25,
+    text: "16. У вкладених циклах внутрішній цикл може виконатися декілька разів за одну ітерацію зовнішнього.",
+    correct: true
+},
+
+// ==========================================
+// РЕЗУЛЬТАТ РОБОТИ ПРОГРАМИ
+// ==========================================
+
+{
+    type: "text",
+    points: 0.625,
+    text: "17. Запишіть результат виконання програми.",
+    code: `s = 0
+for i in range(2, 12, 3):
+    s += i
+print(s)`,
+    correct: ["26"]
+},
+
+{
+    type: "text",
+    points: 0.625,
+    text: "18. Запишіть усі числа, які виведе програма через пробіл.",
+    code: `for i in range(30, 5, -6):
+    print(i // 3, end=" ")`,
+    correct: ["10 8 6 4 2"]
+},
+
+{
+    type: "text",
+    points: 0.625,
+    text: "19. Яке значення буде виведено на екран?",
+    code: `s = 0
+for i in range(1, 6):
+    s += i ** 2
+print(s)`,
+    correct: ["55"]
+},
+
+{
+    type: "text",
+    points: 0.625,
+    text: "20. Запишіть числа, які виведе програма через пробіл.",
+    code: `for i in range(1, 11):
+    if i % 2 == 0:
+        print(i * 3, end=" ")`,
+    correct: ["6 12 18 24 30"]
+},
+
+{
+    type: "text",
+    points: 0.625,
+    text: "21. Яке значення матиме змінна s після виконання програми?",
+    code: `s = 0
+for i in range(10, 2, -2):
+    s += i // 2
+print(s)`,
+    correct: ["20"]
+},
+
+{
+    type: "text",
+    points: 0.625,
+    text: "22. Запишіть результат роботи програми через пробіл.",
+    code: `for i in range(1, 4):
+    for j in range(2, 5):
+        print(i + j, end=" ")`,
+    correct: ["3 4 5 4 5 6 5 6 7"]
+},
+
+{
+    type: "text",
+    points: 0.625,
+    text: "23. Яке значення буде виведено на екран?",
+    code: `k = 0
+for i in range(1, 20):
+    if i % 4 == 0:
+        k += i
+print(k)`,
+    correct: ["40"]
+},
+
+{
+    type: "text",
+    points: 0.625,
+    text: "24. Запишіть результат виконання програми через пробіл.",
+    code: `s = 0
+for i in range(1, 5):
+    for j in range(i):
+        s += 1
+    print(s, end=" ")`,
+    correct: ["1 3 6 10"]
+}
+
+];
+
+
+// ==========================================
+// СТВОРЕННЯ ID СПРОБИ
+// ==========================================
+
+function createAttemptId() {
+    return "FOR-" + Date.now() + "-" +
+        Math.random().toString(36).substring(2, 8);
+}
+
+
+// ==========================================
+// ПОЧАТОК ТЕСТУ
+// ==========================================
+
+function startTest() {
+
+    const surname = document.getElementById("surname").value.trim();
+    const firstname = document.getElementById("firstname").value.trim();
+    const className = document.getElementById("className").value;
+
+    if (!surname || !firstname || !className) {
+        alert("Заповніть усі поля!");
+        return;
+    }
+
+    student = {
+        surname: surname,
+        firstname: firstname,
+        className: className
+    };
+
+    answers = {};
+    startedAt = Date.now();
+    attemptId = createAttemptId();
+    finished = false;
+
+    document.getElementById("registration").classList.add("hidden");
+    document.getElementById("test").classList.remove("hidden");
+    document.getElementById("result").classList.add("hidden");
+
+    renderQuestions();
+    updateProgress();
+
+    saveProgress();
+}
+
+
+// ==========================================
+// ВІДОБРАЖЕННЯ ЗАВДАНЬ
+// ==========================================
+
+function renderQuestions() {
+
+    const area = document.getElementById("questions");
+    area.innerHTML = "";
+
+    questions.forEach((q, index) => {
+
+        const div = document.createElement("div");
+        div.className = "question";
+
+        let html = `<h3>${q.text}</h3>`;
+
+        if (q.code) {
+            html += `<div class="code">${q.code}</div>`;
+        }
+
+        if (q.type === "single") {
+
+            q.options.forEach((option, i) => {
+                html += `
+                    <label class="option">
+                        <input type="radio"
+                            name="q${index}"
+                            value="${i}"
+                            onchange="setAnswer(${index}, ${i})">
+                        <span>${option}</span>
+                    </label>
+                `;
+            });
+
+        }
+
+        else if (q.type === "multi") {
+
+            q.options.forEach((option, i) => {
+                html += `
+                    <label class="option">
+                        <input type="checkbox"
+                            name="q${index}"
+                            value="${i}"
+                            onchange="setMultiAnswer(${index})">
+                        <span>${option}</span>
+                    </label>
+                `;
+            });
+
+        }
+
+        else if (q.type === "boolean") {
+
+            html += `
+                <label class="option">
+                    <input type="radio"
+                        name="q${index}"
+                        value="true"
+                        onchange="setAnswer(${index}, true)">
+                    <span>Так</span>
+                </label>
+
+                <label class="option">
+                    <input type="radio"
+                        name="q${index}"
+                        value="false"
+                        onchange="setAnswer(${index}, false)">
+                    <span>Ні</span>
+                </label>
+            `;
+
+        }
+
+        else if (q.type === "text") {
+
+            html += `
+                <input
+                    class="text-answer"
+                    type="text"
+                    id="q${index}"
+                    placeholder="Введіть відповідь"
+                    oninput="setTextAnswer(${index})">
+            `;
+
+        }
+
+        html += `<div class="points">Максимум: ${q.points} бала</div>`;
+
+        div.innerHTML = html;
+        area.appendChild(div);
+
+    });
+
+}
+
+
+// ==========================================
+// ЗБЕРЕЖЕННЯ ВІДПОВІДЕЙ
+// ==========================================
+
+function setAnswer(index, value) {
+
+    answers[index] = value;
+    updateProgress();
+    saveProgress();
+
+}
+
+function setMultiAnswer(index) {
+
+    const checked = document.querySelectorAll(
+        `input[name="q${index}"]:checked`
+    );
+
+    answers[index] = Array.from(checked).map(x => Number(x.value));
+
+    updateProgress();
+    saveProgress();
+
+}
+
+function setTextAnswer(index) {
+
+    answers[index] = document.getElementById("q" + index).value.trim();
+
+    updateProgress();
+    saveProgress();
+
+}
+
+
+// ==========================================
+// ПРОГРЕС
+// ==========================================
+
+function updateProgress() {
+
+    const count = Object.keys(answers).filter(key => {
+
+        const value = answers[key];
+
+        if (Array.isArray(value)) {
+            return value.length > 0;
+        }
+
+        return value !== "" && value !== null && value !== undefined;
+
+    }).length;
+
+    const percent = count / TOTAL * 100;
+
+    document.getElementById("progress").style.width = percent + "%";
+
+    document.getElementById("progressText").textContent =
+        "Виконано завдань: " + count + " із " + TOTAL;
+
+}
+
+
+// ==========================================
+// ЛОКАЛЬНЕ ЗБЕРЕЖЕННЯ
+// ==========================================
+
+function saveProgress() {
+
+    const data = {
+        student: student,
+        answers: answers,
+        startedAt: startedAt,
+        attemptId: attemptId
+    };
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+}
+
+
+// ==========================================
+// ПЕРЕВІРКА ВІДПОВІДЕЙ
+// ==========================================
+
+function normalizeText(value) {
+
+    return String(value)
+        .trim()
+        .replace(/,/g, " ")
+        .replace(/\s+/g, " ")
+        .replace(/;+$/g, "")
+        .toLowerCase();
+
+}
+
+function checkAnswer(q, answer) {
+
+    if (answer === undefined || answer === null || answer === "") {
+        return false;
+    }
+
+    if (q.type === "single") {
+        return Number(answer) === q.correct;
+    }
+
+    if (q.type === "boolean") {
+        return answer === q.correct;
+    }
+
+    if (q.type === "multi") {
+
+        if (!Array.isArray(answer)) return false;
+
+        const user = answer.map(Number).sort((a, b) => a - b);
+        const correct = [...q.correct].sort((a, b) => a - b);
+
+        return JSON.stringify(user) === JSON.stringify(correct);
+    }
+
+    if (q.type === "text") {
+
+        const user = normalizeText(answer);
+
+        return q.correct.some(correct =>
+            normalizeText(correct) === user
+        );
+    }
+
+    return false;
+
+}
+
+
+// ==========================================
+// ПІДРАХУНОК РЕЗУЛЬТАТУ
+// ==========================================
+
+function calculateScore() {
+
+    let score = 0;
+
+    questions.forEach((q, index) => {
+
+        if (checkAnswer(q, answers[index])) {
+            score += q.points;
+        }
+
+    });
+
+    return Math.round(score * 100) / 100;
+
+}
+
+function calculateGrade(score) {
+
+    if (score >= 11.5) return 12;
+    if (score >= 10.5) return 11;
+    if (score >= 9.5) return 10;
+    if (score >= 8.5) return 9;
+    if (score >= 7.5) return 8;
+    if (score >= 6.5) return 7;
+    if (score >= 5.5) return 6;
+    if (score >= 4.5) return 5;
+    if (score >= 3.5) return 4;
+    if (score >= 2.5) return 3;
+    if (score >= 1.5) return 2;
+    if (score >= 0.5) return 1;
+
+    return 0;
+
+}
+
+
+// ==========================================
+// ЗАВЕРШЕННЯ ТЕСТУ
+// ==========================================
+
+function finishTest() {
+
+    if (finished) return;
+
+    const confirmed = confirm(
+        "Ви впевнені, що хочете завершити тестування?"
+    );
+
+    if (!confirmed) return;
+
+    finished = true;
+
+    document.getElementById("finishButton").disabled = true;
+
+    const score = calculateScore();
+    const grade = calculateGrade(score);
+
+    const duration = Math.round((Date.now() - startedAt) / 1000);
+
+    const data = {
+
+        surname: student.surname,
+        firstName: student.firstname,
+        studentClass: student.className,
+
+        exercise: "Підсумковий тест — Цикл for",
+
+        completed: true,
+        total: TOTAL,
+
+        points: score,
+        maxPoints: MAX_POINTS,
+        grade: grade,
+
+        duration: duration,
+        attemptId: attemptId,
+
+        status: "Завершено",
+
+        answers: JSON.stringify(answers)
+
+    };
+
+    sendResult(data);
+
+    localStorage.removeItem(STORAGE_KEY);
+
+    document.getElementById("test").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+}
+
+
+// ==========================================
+// ПЕРЕДАВАННЯ РЕЗУЛЬТАТУ В GOOGLE SHEETS
+// ==========================================
+
+function sendResult(data) {
+
+    const body = new URLSearchParams();
+
+    body.append("data", JSON.stringify(data));
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: body
+    })
+    .then(() => {
+        console.log("Запит на передавання результату надіслано.");
+    })
+    .catch(error => {
+        console.error("Помилка передавання:", error);
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+
