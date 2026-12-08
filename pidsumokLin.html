@@ -56,6 +56,12 @@ h2 {
     margin-top: 0;
 }
 
+label {
+    display: block;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
 input, select {
     width: 100%;
     padding: 12px;
@@ -67,10 +73,11 @@ input, select {
     font-size: 16px;
 }
 
-label {
-    display: block;
-    margin: 10px 0;
-    line-height: 1.5;
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin: 0 8px 0 0;
+    accent-color: #1685d4;
 }
 
 .question {
@@ -129,11 +136,6 @@ button {
     color: white;
 }
 
-button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-}
-
 .progress-box {
     background: #071426;
     height: 13px;
@@ -165,22 +167,25 @@ button:disabled {
 
 .result {
     text-align: center;
-    padding: 30px;
+    padding: 35px 25px;
 }
 
-.score {
-    font-size: 48px;
+.success-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.success-title {
     color: #69c5ff;
+    font-size: 27px;
     font-weight: bold;
-    margin: 20px;
+    margin-bottom: 15px;
 }
 
-.result-row {
-    background: #142c48;
-    padding: 12px;
-    border-radius: 8px;
-    margin: 8px 0;
-    text-align: left;
+.success-text {
+    color: #c5d7e9;
+    line-height: 1.7;
+    font-size: 17px;
 }
 
 .small {
@@ -204,8 +209,8 @@ button:disabled {
         padding: 15px;
     }
 
-    .score {
-        font-size: 38px;
+    .success-title {
+        font-size: 23px;
     }
 }
 </style>
@@ -222,12 +227,17 @@ button:disabled {
         Інформатика · Python<br>
         24 запитання · Максимум 12 балів
     </div>
+
     <a class="back" href="https://sergiyko1984.github.io/interactives/">
         ← На головну сторінку
     </a>
 </header>
 
+
+<!-- РЕЄСТРАЦІЯ -->
+
 <div class="card" id="registration">
+
     <h2>Реєстрація учня</h2>
 
     <label>Прізвище</label>
@@ -237,6 +247,7 @@ button:disabled {
     <input id="firstname" placeholder="Введіть ім’я">
 
     <label>Клас</label>
+
     <select id="className">
         <option value="">Оберіть клас</option>
         <option>9-Б</option>
@@ -255,49 +266,81 @@ button:disabled {
         <option>10-Технології</option>
     </select>
 
-    <button class="primary" onclick="login()">Почати тест</button>
+    <button class="primary" onclick="login()">
+        Почати тест
+    </button>
+
     <p class="small">
         Відповіді зберігаються автоматично. Якщо ви закриєте сторінку,
         можна буде продовжити виконання тесту.
     </p>
+
 </div>
+
+
+<!-- ТЕСТ -->
 
 <div id="testArea" class="hidden">
 
     <div class="card">
+
         <h2>Виконання тесту</h2>
+
         <div id="studentInfo"></div>
+
         <div class="progress-box">
             <div class="progress" id="progress"></div>
         </div>
+
         <div class="progress-text" id="progressText">
             Опрацьовано 0 із 24 запитань
         </div>
+
     </div>
 
     <div id="questions"></div>
 
     <div class="actions">
+
         <button class="primary" onclick="finishTest()">
-            Завершити тест і отримати результат
+            Завершити тест
         </button>
+
     </div>
+
 </div>
+
+
+<!-- ПОВІДОМЛЕННЯ ПІСЛЯ ЗАВЕРШЕННЯ -->
 
 <div id="resultArea" class="hidden">
+
     <div class="card result">
-        <h2>Результат тестування</h2>
-        <div id="studentResult"></div>
-        <div class="score" id="finalScore"></div>
-        <div id="resultDetails"></div>
-        <p id="gradeText"></p>
-        <button class="secondary" onclick="location.reload()">
-            Повернутися
-        </button>
+
+        <div class="success-icon">✓</div>
+
+        <div class="success-title">
+            Тест завершено!
+        </div>
+
+        <div class="success-text">
+            Ваші відповіді збережено.<br>
+            Результати передано вчителю.<br><br>
+            Дякуємо за виконання роботи!
+        </div>
+
+        <br>
+
+        <a class="back" href="https://sergiyko1984.github.io/interactives/">
+            Повернутися на головну сторінку
+        </a>
+
     </div>
+
 </div>
 
 </div>
+
 
 <script>
 
@@ -720,6 +763,7 @@ function login() {
             );
 
             if (resume) {
+
                 student = old.student;
                 answers = old.answers || {};
                 attemptId = old.attemptId;
@@ -763,6 +807,7 @@ function login() {
 function openTest() {
 
     document.getElementById("registration").classList.add("hidden");
+
     document.getElementById("testArea").classList.remove("hidden");
 
     document.getElementById("studentInfo").innerHTML =
@@ -787,9 +832,9 @@ function renderQuestions() {
 
         let html = `
         <div class="question" id="q${q.id}">
+
             <div class="question-type">
                 Запитання ${index + 1} із 24 · ${q.section}
-                · ${formatPoints(q.points)} б.
             </div>
 
             <h3>${q.id}. ${q.text}</h3>
@@ -872,6 +917,7 @@ function renderQuestions() {
 
                 html += `
                 <label><b>${escapeHTML(pair)}</b></label>
+
                 <select onchange="saveAnswer(${q.id})">
                     <option value="">Оберіть відповідь</option>`;
 
@@ -898,6 +944,7 @@ function renderQuestions() {
 
                 html += `
                 <label>${escapeHTML(item)}</label>
+
                 <select onchange="saveAnswer(${q.id})">
                     <option value="">Порядок виконання</option>`;
 
@@ -1097,23 +1144,8 @@ function finishTest() {
 
     let total = 0;
 
-    const sections = {};
-
     questions.forEach(q => {
-
-        const points = gradeQuestion(q);
-
-        total += points;
-
-        if (!sections[q.section]) {
-            sections[q.section] = {
-                score: 0,
-                max: 0
-            };
-        }
-
-        sections[q.section].score += points;
-        sections[q.section].max += q.points;
+        total += gradeQuestion(q);
     });
 
     total = Math.round(total * 100) / 100;
@@ -1121,61 +1153,14 @@ function finishTest() {
     finished = true;
     saveData();
 
-    showResult(total, sections);
+    // Оцінка надсилається вчителю,
+    // але учневі не відображається.
 
     sendStatus("Завершено", total);
-}
-
-
-// ==========================================
-// РЕЗУЛЬТАТ
-// ==========================================
-
-function showResult(total, sections) {
 
     document.getElementById("testArea").classList.add("hidden");
 
     document.getElementById("resultArea").classList.remove("hidden");
-
-    document.getElementById("studentResult").innerHTML =
-        `${escapeHTML(student.surname)} ${escapeHTML(student.firstname)}
-        · ${escapeHTML(student.className)}`;
-
-    document.getElementById("finalScore").textContent =
-        `${formatPoints(total)} / 12 балів`;
-
-    let details = `
-        <div class="result-row">
-            <b>Повністю правильних запитань:</b>
-            ${questions.filter(q => gradeQuestion(q) === q.points).length}
-            із 24
-        </div>`;
-
-    Object.keys(sections).forEach(name => {
-
-        details += `
-        <div class="result-row">
-            <b>${name}</b><br>
-            ${formatPoints(sections[name].score)}
-            із ${formatPoints(sections[name].max)} балів
-        </div>`;
-    });
-
-    document.getElementById("resultDetails").innerHTML = details;
-
-    let text = "";
-
-    if (total >= 10.5) {
-        text = "Відмінний результат!";
-    } else if (total >= 8) {
-        text = "Дуже добре!";
-    } else if (total >= 6) {
-        text = "Непоганий результат. Є над чим попрацювати.";
-    } else {
-        text = "Варто повторити тему лінійних алгоритмів.";
-    }
-
-    document.getElementById("gradeText").textContent = text;
 }
 
 
@@ -1211,13 +1196,8 @@ function sendStatus(status, score = "") {
 
 
 // ==========================================
-// ДОПОМІЖНІ ФУНКЦІЇ
+// ДОПОМІЖНА ФУНКЦІЯ
 // ==========================================
-
-function formatPoints(value) {
-    return Number(value).toFixed(2).replace(/\.?0+$/, "");
-}
-
 
 function escapeHTML(value) {
 
@@ -1234,4 +1214,3 @@ function escapeHTML(value) {
 
 </body>
 </html>
-
