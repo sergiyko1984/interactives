@@ -1,1 +1,1237 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Підсумковий тест — Лінійні алгоритми</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: #e8f0fa;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 25px 15px;
+    margin-bottom: 20px;
+    background: #10243d;
+    border-radius: 16px;
+}
+
+h1 {
+    color: #69c5ff;
+    margin-top: 0;
+}
+
+.subtitle {
+    color: #b7c8dc;
+    line-height: 1.6;
+}
+
+.card {
+    background: #10243d;
+    border: 1px solid #263f5e;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 18px;
+}
+
+h2 {
+    color: #69c5ff;
+    margin-top: 0;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 7px 0 15px;
+    border-radius: 8px;
+    border: 1px solid #45617e;
+    background: #071426;
+    color: white;
+    font-size: 16px;
+}
+
+label {
+    display: block;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+.question {
+    background: #142c48;
+    border: 1px solid #294765;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 17px;
+}
+
+.question h3 {
+    margin-top: 0;
+    color: #8bd2ff;
+    font-size: 18px;
+}
+
+.question-type {
+    color: #9db5ce;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.code {
+    background: #06111f;
+    border: 1px solid #294765;
+    border-radius: 8px;
+    padding: 14px;
+    margin: 12px 0;
+    font-family: Consolas, monospace;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    color: #c5e5ff;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 22px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.primary {
+    background: #1685d4;
+    color: white;
+}
+
+.primary:hover {
+    background: #0870b9;
+}
+
+.secondary {
+    background: #294765;
+    color: white;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.progress-box {
+    background: #071426;
+    height: 13px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #28a9ed;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    color: #b7c8dc;
+    font-size: 14px;
+}
+
+.actions {
+    text-align: center;
+    padding: 20px;
+}
+
+.hidden {
+    display: none;
+}
+
+.result {
+    text-align: center;
+    padding: 30px;
+}
+
+.score {
+    font-size: 48px;
+    color: #69c5ff;
+    font-weight: bold;
+    margin: 20px;
+}
+
+.result-row {
+    background: #142c48;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 8px 0;
+    text-align: left;
+}
+
+.small {
+    color: #9db5ce;
+    font-size: 13px;
+}
+
+.back {
+    display: inline-block;
+    color: #8bd2ff;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+@media(max-width:600px) {
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .score {
+        font-size: 38px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Підсумковий тест</h1>
+    <div class="subtitle">
+        Тема: Лінійні алгоритми<br>
+        Інформатика · Python<br>
+        24 запитання · Максимум 12 балів
+    </div>
+    <a class="back" href="https://sergiyko1984.github.io/interactives/">
+        ← На головну сторінку
+    </a>
+</header>
+
+<div class="card" id="registration">
+    <h2>Реєстрація учня</h2>
+
+    <label>Прізвище</label>
+    <input id="surname" placeholder="Введіть прізвище">
+
+    <label>Ім’я</label>
+    <input id="firstname" placeholder="Введіть ім’я">
+
+    <label>Клас</label>
+    <select id="className">
+        <option value="">Оберіть клас</option>
+        <option>9-Б</option>
+        <option>10-У</option>
+        <option>10-К</option>
+        <option>10-А/П</option>
+        <option>10-П/П</option>
+        <option>10-Т/П</option>
+        <option>11-А</option>
+        <option>11-І</option>
+        <option>11-К</option>
+        <option>11-У</option>
+        <option>11-П</option>
+        <option>11-М</option>
+        <option>11-Х</option>
+        <option>10-Технології</option>
+    </select>
+
+    <button class="primary" onclick="login()">Почати тест</button>
+    <p class="small">
+        Відповіді зберігаються автоматично. Якщо ви закриєте сторінку,
+        можна буде продовжити виконання тесту.
+    </p>
+</div>
+
+<div id="testArea" class="hidden">
+
+    <div class="card">
+        <h2>Виконання тесту</h2>
+        <div id="studentInfo"></div>
+        <div class="progress-box">
+            <div class="progress" id="progress"></div>
+        </div>
+        <div class="progress-text" id="progressText">
+            Опрацьовано 0 із 24 запитань
+        </div>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="actions">
+        <button class="primary" onclick="finishTest()">
+            Завершити тест і отримати результат
+        </button>
+    </div>
+</div>
+
+<div id="resultArea" class="hidden">
+    <div class="card result">
+        <h2>Результат тестування</h2>
+        <div id="studentResult"></div>
+        <div class="score" id="finalScore"></div>
+        <div id="resultDetails"></div>
+        <p id="gradeText"></p>
+        <button class="secondary" onclick="location.reload()">
+            Повернутися
+        </button>
+    </div>
+</div>
+
+</div>
+
+<script>
+
+// ==========================================
+// НАЛАШТУВАННЯ
+// ==========================================
+
+const STORAGE_KEY = "pidsumokLin_python_v1";
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+
+let student = {};
+let answers = {};
+let attemptId = "";
+let finished = false;
+
+
+// ==========================================
+// БАЗА ЗАПИТАНЬ
+// ==========================================
+
+const questions = [
+
+{
+id: 1,
+type: "single",
+points: 0.25,
+section: "Одна відповідь",
+text: "Що називають лінійним алгоритмом?",
+options: [
+"Алгоритм, у якому команди виконуються послідовно одна за одною",
+"Алгоритм, який містить розгалуження",
+"Алгоритм, у якому команди повторюються",
+"Алгоритм, який не має початку"
+],
+correct: 0
+},
+
+{
+id: 2,
+type: "single",
+points: 0.25,
+section: "Одна відповідь",
+text: "Яка команда використовується для виведення інформації в Python?",
+options: [
+"input()",
+"print()",
+"int()",
+"float()"
+],
+correct: 1
+},
+
+{
+id: 3,
+type: "single",
+points: 0.25,
+section: "Одна відповідь",
+text: "Яка команда дозволяє отримати дані від користувача?",
+options: [
+"print()",
+"str()",
+"input()",
+"type()"
+],
+correct: 2
+},
+
+{
+id: 4,
+type: "single",
+points: 0.25,
+section: "Одна відповідь",
+text: "Яка функція перетворює введене значення на ціле число?",
+options: [
+"float()",
+"str()",
+"input()",
+"int()"
+],
+correct: 3
+},
+
+{
+id: 5,
+type: "single",
+points: 0.25,
+section: "Одна відповідь",
+text: "Який оператор використовується для присвоювання значення змінній?",
+options: [
+"=",
+"==",
+"!=",
+">"
+],
+correct: 0
+},
+
+{
+id: 6,
+type: "single",
+points: 0.25,
+section: "Одна відповідь",
+text: "Який тип даних використовують для збереження десяткового числа?",
+options: [
+"int",
+"str",
+"float",
+"bool"
+],
+correct: 2
+},
+
+{
+id: 7,
+type: "multi",
+points: 0.5,
+section: "Кілька відповідей",
+text: "Оберіть усі команди, які можуть використовуватися для перетворення типів даних.",
+options: [
+"int()",
+"float()",
+"str()",
+"print()",
+"input()"
+],
+correct: [0, 1, 2]
+},
+
+{
+id: 8,
+type: "multi",
+points: 0.5,
+section: "Кілька відповідей",
+text: "Які з наведених операцій є арифметичними операціями Python?",
+options: [
+"+",
+"-",
+"*",
+"/",
+"="
+],
+correct: [0, 1, 2, 3]
+},
+
+{
+id: 9,
+type: "multi",
+points: 0.5,
+section: "Кілька відповідей",
+text: "Які твердження про змінні правильні?",
+options: [
+"Змінна має ім’я",
+"Змінній можна присвоїти значення",
+"Змінна може зберігати результат обчислення",
+"Ім’я змінної обов’язково має складатися з однієї літери",
+"Значення змінної можна змінювати"
+],
+correct: [0, 1, 2, 4]
+},
+
+{
+id: 10,
+type: "multi",
+points: 0.5,
+section: "Кілька відповідей",
+text: "Які з наведених команд можуть бути використані для введення та виведення даних?",
+options: [
+"input()",
+"print()",
+"int()",
+"float()",
+"str()"
+],
+correct: [0, 1]
+},
+
+{
+id: 11,
+type: "bool",
+points: 0.25,
+section: "Так / Ні",
+text: "У лінійному алгоритмі команди виконуються послідовно.",
+correct: true
+},
+
+{
+id: 12,
+type: "bool",
+points: 0.25,
+section: "Так / Ні",
+text: "Команда input() автоматично перетворює введене число на тип int.",
+correct: false
+},
+
+{
+id: 13,
+type: "bool",
+points: 0.25,
+section: "Так / Ні",
+text: "У Python результат ділення операцією / має тип float.",
+correct: true
+},
+
+{
+id: 14,
+type: "output",
+points: 0.75,
+section: "Аналіз коду",
+text: "Що буде виведено на екран після виконання програми?",
+code: `a = 8
+b = 3
+c = a + b
+print(c)`,
+options: ["5", "11", "24", "83"],
+correct: 1
+},
+
+{
+id: 15,
+type: "output",
+points: 0.75,
+section: "Аналіз коду",
+text: "Визначте результат виконання програми.",
+code: `a = 15
+b = 4
+c = a - b
+print(c)`,
+options: ["11", "19", "60", "3"],
+correct: 0
+},
+
+{
+id: 16,
+type: "output",
+points: 0.75,
+section: "Аналіз коду",
+text: "Що виведе програма?",
+code: `a = 6
+b = 7
+c = a * b
+print(c)`,
+options: ["13", "42", "1", "67"],
+correct: 1
+},
+
+{
+id: 17,
+type: "output",
+points: 0.75,
+section: "Аналіз коду",
+text: "Який результат буде отримано?",
+code: `a = 20
+b = 4
+c = a / b
+print(c)`,
+options: ["5", "5.0", "16", "80"],
+correct: 1
+},
+
+{
+id: 18,
+type: "output",
+points: 0.75,
+section: "Аналіз коду",
+text: "Що буде виведено на екран?",
+code: `a = 2
+b = 3
+c = a + b * 2
+print(c)`,
+options: ["10", "8", "12", "7"],
+correct: 1
+},
+
+{
+id: 19,
+type: "match",
+points: 1,
+section: "Відповідність",
+text: "Установіть відповідність між командою та її призначенням.",
+pairs: [
+"print()",
+"input()",
+"int()",
+"float()"
+],
+options: [
+"Виведення інформації",
+"Введення даних",
+"Перетворення на ціле число",
+"Перетворення на дійсне число"
+],
+correct: [0, 1, 2, 3]
+},
+
+{
+id: 20,
+type: "match",
+points: 1,
+section: "Відповідність",
+text: "Установіть відповідність між оператором та його призначенням.",
+pairs: [
+"+",
+"-",
+"*",
+"/"
+],
+options: [
+"Додавання",
+"Віднімання",
+"Множення",
+"Ділення"
+],
+correct: [0, 1, 2, 3]
+},
+
+{
+id: 21,
+type: "match",
+points: 1,
+section: "Відповідність",
+text: "Установіть відповідність між типом даних та прикладом значення.",
+pairs: [
+"int",
+"float",
+"str",
+"bool"
+],
+options: [
+"25",
+"3.14",
+"\"Привіт\"",
+"True"
+],
+correct: [0, 1, 2, 3]
+},
+
+{
+id: 22,
+type: "sequence",
+points: 1/3,
+section: "Послідовність",
+text: "Розташуйте команди у правильному порядку для введення двох чисел та виведення їх суми.",
+items: [
+"a = int(input())",
+"b = int(input())",
+"s = a + b",
+"print(s)"
+],
+correct: [0, 1, 2, 3]
+},
+
+{
+id: 23,
+type: "sequence",
+points: 1/3,
+section: "Послідовність",
+text: "Розташуйте команди у правильному порядку для обчислення середнього арифметичного трьох чисел.",
+items: [
+"a = float(input())",
+"b = float(input())",
+"c = float(input())",
+"s = a + b + c",
+"m = s / 3",
+"print(m)"
+],
+correct: [0, 1, 2, 3, 4, 5]
+},
+
+{
+id: 24,
+type: "sequence",
+points: 1/3,
+section: "Послідовність",
+text: "Розташуйте команди у правильному порядку для обчислення ціни товару після знижки.",
+items: [
+"s = float(input())",
+"z = float(input())",
+"d = s * z / 100",
+"p = s - d",
+"print(p)"
+],
+correct: [0, 1, 2, 3, 4]
+}
+
+];
+
+
+// ==========================================
+// РЕЄСТРАЦІЯ
+// ==========================================
+
+function login() {
+
+    const surname =
+        document.getElementById("surname").value.trim();
+
+    const firstname =
+        document.getElementById("firstname").value.trim();
+
+    const className =
+        document.getElementById("className").value;
+
+    if (!surname || !firstname || !className) {
+        alert("Заповніть усі поля реєстрації!");
+        return;
+    }
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+
+        const old = JSON.parse(saved);
+
+        if (!old.finished) {
+
+            const resume = confirm(
+                "Знайдено незавершений тест. Продовжити попередню спробу?"
+            );
+
+            if (resume) {
+                student = old.student;
+                answers = old.answers || {};
+                attemptId = old.attemptId;
+                finished = false;
+
+                openTest();
+                return;
+            }
+
+        } else {
+
+            const newAttempt = confirm(
+                "Попередню спробу завершено. Почати нову?"
+            );
+
+            if (!newAttempt) return;
+        }
+    }
+
+    student = {
+        surname,
+        firstname,
+        className
+    };
+
+    answers = {};
+    attemptId = Date.now().toString();
+    finished = false;
+
+    saveData();
+    sendStatus("У процесі");
+
+    openTest();
+}
+
+
+// ==========================================
+// ВІДКРИТТЯ ТЕСТУ
+// ==========================================
+
+function openTest() {
+
+    document.getElementById("registration").classList.add("hidden");
+    document.getElementById("testArea").classList.remove("hidden");
+
+    document.getElementById("studentInfo").innerHTML =
+        `<b>${escapeHTML(student.surname)} ${escapeHTML(student.firstname)}</b>
+        · ${escapeHTML(student.className)}`;
+
+    renderQuestions();
+    updateProgress();
+}
+
+
+// ==========================================
+// ВІДОБРАЖЕННЯ ЗАПИТАНЬ
+// ==========================================
+
+function renderQuestions() {
+
+    const box = document.getElementById("questions");
+    box.innerHTML = "";
+
+    questions.forEach((q, index) => {
+
+        let html = `
+        <div class="question" id="q${q.id}">
+            <div class="question-type">
+                Запитання ${index + 1} із 24 · ${q.section}
+                · ${formatPoints(q.points)} б.
+            </div>
+
+            <h3>${q.id}. ${q.text}</h3>
+        `;
+
+        if (q.code) {
+            html += `<div class="code">${escapeHTML(q.code)}</div>`;
+        }
+
+        if (q.type === "single" || q.type === "output") {
+
+            q.options.forEach((option, i) => {
+
+                const checked =
+                    answers[q.id] == i ? "checked" : "";
+
+                html += `
+                <label>
+                    <input type="radio"
+                        name="q${q.id}"
+                        value="${i}"
+                        ${checked}
+                        onchange="saveAnswer(${q.id})">
+                    ${escapeHTML(option)}
+                </label>`;
+            });
+
+        }
+
+        if (q.type === "multi") {
+
+            q.options.forEach((option, i) => {
+
+                const arr = answers[q.id] || [];
+
+                const checked =
+                    arr.includes(i) ? "checked" : "";
+
+                html += `
+                <label>
+                    <input type="checkbox"
+                        name="q${q.id}"
+                        value="${i}"
+                        ${checked}
+                        onchange="saveAnswer(${q.id})">
+                    ${escapeHTML(option)}
+                </label>`;
+            });
+
+        }
+
+        if (q.type === "bool") {
+
+            ["Так", "Ні"].forEach((option, i) => {
+
+                const val = i === 0 ? "true" : "false";
+
+                const checked =
+                    answers[q.id] === val ? "checked" : "";
+
+                html += `
+                <label>
+                    <input type="radio"
+                        name="q${q.id}"
+                        value="${val}"
+                        ${checked}
+                        onchange="saveAnswer(${q.id})">
+                    ${option}
+                </label>`;
+            });
+
+        }
+
+        if (q.type === "match") {
+
+            q.pairs.forEach((pair, i) => {
+
+                const selected =
+                    answers[q.id]?.[i] ?? "";
+
+                html += `
+                <label><b>${escapeHTML(pair)}</b></label>
+                <select onchange="saveAnswer(${q.id})">
+                    <option value="">Оберіть відповідь</option>`;
+
+                q.options.forEach((option, j) => {
+
+                    html += `
+                    <option value="${j}"
+                        ${selected === j ? "selected" : ""}>
+                        ${escapeHTML(option)}
+                    </option>`;
+                });
+
+                html += `</select>`;
+            });
+
+        }
+
+        if (q.type === "sequence") {
+
+            q.items.forEach((item, i) => {
+
+                const selected =
+                    answers[q.id]?.[i] ?? "";
+
+                html += `
+                <label>${escapeHTML(item)}</label>
+                <select onchange="saveAnswer(${q.id})">
+                    <option value="">Порядок виконання</option>`;
+
+                for (let j = 0; j < q.items.length; j++) {
+
+                    html += `
+                    <option value="${j}"
+                        ${selected === j ? "selected" : ""}>
+                        ${j + 1}
+                    </option>`;
+                }
+
+                html += `</select>`;
+            });
+
+        }
+
+        html += `</div>`;
+
+        box.innerHTML += html;
+    });
+}
+
+
+// ==========================================
+// ЗБЕРЕЖЕННЯ ВІДПОВІДЕЙ
+// ==========================================
+
+function saveAnswer(id) {
+
+    const q = questions.find(x => x.id === id);
+
+    if (q.type === "single" || q.type === "output" || q.type === "bool") {
+
+        const selected =
+            document.querySelector(`input[name="q${id}"]:checked`);
+
+        answers[id] = selected ? selected.value : null;
+    }
+
+    if (q.type === "multi") {
+
+        const selected =
+            document.querySelectorAll(`input[name="q${id}"]:checked`);
+
+        answers[id] =
+            Array.from(selected).map(x => Number(x.value));
+    }
+
+    if (q.type === "match" || q.type === "sequence") {
+
+        const selects =
+            document.querySelectorAll(`#q${id} select`);
+
+        answers[id] =
+            Array.from(selects).map(x =>
+                x.value === "" ? null : Number(x.value)
+            );
+    }
+
+    saveData();
+    updateProgress();
+}
+
+
+// ==========================================
+// ЛОКАЛЬНЕ ЗБЕРЕЖЕННЯ
+// ==========================================
+
+function saveData() {
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        student,
+        answers,
+        attemptId,
+        finished
+    }));
+}
+
+
+// ==========================================
+// ПРОГРЕС ВИКОНАННЯ
+// ==========================================
+
+function isAnswered(q) {
+
+    const a = answers[q.id];
+
+    if (q.type === "match" || q.type === "sequence") {
+
+        const expected =
+            q.type === "match" ? q.pairs.length : q.items.length;
+
+        return Array.isArray(a) &&
+            a.length === expected &&
+            a.every(x => x !== null && x !== undefined && x !== "");
+    }
+
+    if (q.type === "multi") {
+        return Array.isArray(a) && a.length > 0;
+    }
+
+    return a !== undefined && a !== null && a !== "";
+}
+
+
+function updateProgress() {
+
+    const count =
+        questions.filter(q => isAnswered(q)).length;
+
+    const percent = count / questions.length * 100;
+
+    document.getElementById("progress").style.width =
+        percent + "%";
+
+    document.getElementById("progressText").textContent =
+        `Опрацьовано ${count} із 24 запитань`;
+}
+
+
+// ==========================================
+// ПЕРЕВІРКА ВІДПОВІДЕЙ
+// ==========================================
+
+function gradeQuestion(q) {
+
+    const a = answers[q.id];
+
+    if (q.type === "single" || q.type === "output") {
+
+        return Number(a) === q.correct ? q.points : 0;
+    }
+
+    if (q.type === "bool") {
+
+        return a === String(q.correct) ? q.points : 0;
+    }
+
+    if (q.type === "multi") {
+
+        if (!Array.isArray(a)) return 0;
+
+        const correct = q.correct;
+
+        const right = a.filter(x => correct.includes(x)).length;
+        const wrong = a.filter(x => !correct.includes(x)).length;
+
+        const fraction =
+            Math.max(0, (right - wrong) / correct.length);
+
+        return q.points * fraction;
+    }
+
+    if (q.type === "match" || q.type === "sequence") {
+
+        if (!Array.isArray(a)) return 0;
+
+        let right = 0;
+
+        q.correct.forEach((correct, i) => {
+            if (a[i] === correct) right++;
+        });
+
+        return q.points * right / q.correct.length;
+    }
+
+    return 0;
+}
+
+
+// ==========================================
+// ЗАВЕРШЕННЯ ТЕСТУ
+// ==========================================
+
+function finishTest() {
+
+    if (finished) return;
+
+    const unanswered =
+        questions.filter(q => !isAnswered(q)).length;
+
+    if (unanswered > 0) {
+
+        const ok = confirm(
+            `Ви не відповіли на ${unanswered} запитань. Завершити тест?`
+        );
+
+        if (!ok) return;
+    }
+
+    const ok = confirm(
+        "Ви впевнені, що хочете завершити тест? Після завершення змінити відповіді буде неможливо."
+    );
+
+    if (!ok) return;
+
+    let total = 0;
+
+    const sections = {};
+
+    questions.forEach(q => {
+
+        const points = gradeQuestion(q);
+
+        total += points;
+
+        if (!sections[q.section]) {
+            sections[q.section] = {
+                score: 0,
+                max: 0
+            };
+        }
+
+        sections[q.section].score += points;
+        sections[q.section].max += q.points;
+    });
+
+    total = Math.round(total * 100) / 100;
+
+    finished = true;
+    saveData();
+
+    showResult(total, sections);
+
+    sendStatus("Завершено", total);
+}
+
+
+// ==========================================
+// РЕЗУЛЬТАТ
+// ==========================================
+
+function showResult(total, sections) {
+
+    document.getElementById("testArea").classList.add("hidden");
+
+    document.getElementById("resultArea").classList.remove("hidden");
+
+    document.getElementById("studentResult").innerHTML =
+        `${escapeHTML(student.surname)} ${escapeHTML(student.firstname)}
+        · ${escapeHTML(student.className)}`;
+
+    document.getElementById("finalScore").textContent =
+        `${formatPoints(total)} / 12 балів`;
+
+    let details = `
+        <div class="result-row">
+            <b>Повністю правильних запитань:</b>
+            ${questions.filter(q => gradeQuestion(q) === q.points).length}
+            із 24
+        </div>`;
+
+    Object.keys(sections).forEach(name => {
+
+        details += `
+        <div class="result-row">
+            <b>${name}</b><br>
+            ${formatPoints(sections[name].score)}
+            із ${formatPoints(sections[name].max)} балів
+        </div>`;
+    });
+
+    document.getElementById("resultDetails").innerHTML = details;
+
+    let text = "";
+
+    if (total >= 10.5) {
+        text = "Відмінний результат!";
+    } else if (total >= 8) {
+        text = "Дуже добре!";
+    } else if (total >= 6) {
+        text = "Непоганий результат. Є над чим попрацювати.";
+    } else {
+        text = "Варто повторити тему лінійних алгоритмів.";
+    }
+
+    document.getElementById("gradeText").textContent = text;
+}
+
+
+// ==========================================
+// ВІДПРАВЛЕННЯ РЕЗУЛЬТАТУ
+// ==========================================
+
+function sendStatus(status, score = "") {
+
+    const data = {
+        surname: student.surname,
+        firstname: student.firstname,
+        className: student.className,
+        page: "pidsumokLin.html",
+        status: status,
+        score: score,
+        attemptId: attemptId,
+        answers: answers,
+        maxScore: 12
+    };
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+    }).catch(error => {
+        console.log("Помилка надсилання результату:", error);
+    });
+}
+
+
+// ==========================================
+// ДОПОМІЖНІ ФУНКЦІЇ
+// ==========================================
+
+function formatPoints(value) {
+    return Number(value).toFixed(2).replace(/\.?0+$/, "");
+}
+
+
+function escapeHTML(value) {
+
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[char]);
+}
+
+</script>
+
+</body>
+</html>
+
