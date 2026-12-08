@@ -1,1 +1,1359 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Підсумковий тест — Цикл while</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: #eaf2ff;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: #70c5ff;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #a9bfd8;
+}
+
+.card {
+    background: #10243d;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+    border: 1px solid #203d5d;
+}
+
+h2 {
+    color: #70c5ff;
+    margin-top: 0;
+}
+
+h3 {
+    color: #b9ddff;
+    margin-top: 0;
+}
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0 14px;
+    border: 1px solid #345574;
+    border-radius: 7px;
+    background: #0b2038;
+    color: white;
+    font-size: 16px;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+}
+
+button {
+    background: #1685d4;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    margin: 8px 5px 8px 0;
+}
+
+button:hover {
+    background: #279de9;
+}
+
+button:disabled {
+    background: #52677c;
+    cursor: not-allowed;
+}
+
+.question {
+    background: #132c49;
+    padding: 18px;
+    margin: 16px 0;
+    border-radius: 10px;
+    border: 1px solid #254563;
+}
+
+.question-title {
+    font-weight: bold;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.points {
+    color: #8fcfff;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    margin: 6px 0;
+    background: #0b2038;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #12304d;
+}
+
+.option input {
+    flex: 0 0 auto;
+    width: auto;
+    margin-top: 4px;
+    cursor: pointer;
+}
+
+.option span {
+    display: block;
+    flex: 1;
+    cursor: pointer;
+    line-height: 1.45;
+}
+
+.option:focus-within {
+    outline: 2px solid #70c5ff;
+    outline-offset: 1px;
+}
+
+.option:has(input:checked) {
+    background: #123b5b;
+    border-color: #278dc7;
+}
+
+code {
+    color: #9de0ff;
+    background: #071a2d;
+    padding: 2px 5px;
+    border-radius: 4px;
+}
+
+pre {
+    background: #071a2d;
+    color: #d9edff;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid #294966;
+    white-space: pre;
+}
+
+.progress-wrap {
+    background: #071a2d;
+    border-radius: 20px;
+    height: 14px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress {
+    height: 100%;
+    width: 0%;
+    background: #1685d4;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    color: #a9bfd8;
+    font-size: 14px;
+}
+
+.hidden {
+    display: none;
+}
+
+.result {
+    background: #0b2038;
+    border: 1px solid #278dc7;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.result-score {
+    font-size: 28px;
+    color: #70c5ff;
+    font-weight: bold;
+}
+
+.status {
+    color: #a9bfd8;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+.match-row,
+.sequence-row {
+    margin: 10px 0;
+}
+
+.match-row select,
+.sequence-row select {
+    margin-top: 5px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 90px;
+    background: #0b2038;
+    color: white;
+    border: 1px solid #345574;
+    border-radius: 7px;
+    padding: 10px;
+}
+
+@media(max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 14px;
+    }
+
+    pre {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Підсумковий тест</h1>
+    <div class="subtitle">Тема: Цикл while у Python</div>
+    <div class="subtitle">24 запитання · Максимальна оцінка — 12 балів</div>
+</header>
+
+<!-- РЕЄСТРАЦІЯ -->
+
+<div class="card" id="registration">
+    <h2>Реєстрація учня</h2>
+
+    <label>Прізвище</label>
+    <input type="text" id="surname" placeholder="Введіть прізвище">
+
+    <label>Ім’я</label>
+    <input type="text" id="firstname" placeholder="Введіть ім’я">
+
+    <label>Клас</label>
+    <select id="className">
+        <option value="">Оберіть клас</option>
+        <option>9-Б</option>
+        <option>10-У</option>
+        <option>10-К</option>
+        <option>10-А/П</option>
+        <option>10-П/П</option>
+        <option>10-Т/П</option>
+        <option>11-А</option>
+        <option>11-І</option>
+        <option>11-К</option>
+        <option>11-У</option>
+        <option>11-П</option>
+        <option>11-М</option>
+        <option>11-Х</option>
+        <option>10-Технології</option>
+    </select>
+
+    <button onclick="startTest()">Розпочати тест</button>
+    <button onclick="newAttempt()">Нова спроба</button>
+
+    <div class="status" id="registrationStatus"></div>
+</div>
+
+<!-- ТЕСТ -->
+
+<div id="testArea" class="hidden">
+
+    <div class="card">
+        <h2>Виконання тесту</h2>
+        <div class="progress-text" id="progressText">
+            Опрацьовано 0 із 24 запитань
+        </div>
+        <div class="progress-wrap">
+            <div class="progress" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="card">
+        <h2>Завершення роботи</h2>
+        <p>Перевірте свої відповіді перед завершенням тесту.</p>
+        <button onclick="finishTest()">Завершити тест</button>
+        <div class="status" id="finishStatus"></div>
+    </div>
+
+</div>
+
+<!-- РЕЗУЛЬТАТ -->
+
+<div id="resultArea" class="hidden">
+    <div class="card">
+        <h2>Результат тестування</h2>
+        <div class="result">
+            <div id="studentResult"></div>
+            <div class="result-score" id="scoreResult"></div>
+            <div id="gradeResult"></div>
+            <div class="status" id="sendResult"></div>
+        </div>
+        <button onclick="newAttempt()">Нова спроба</button>
+    </div>
+</div>
+
+</div>
+
+<script>
+
+// ==========================================
+// НАЛАШТУВАННЯ
+// ==========================================
+
+const STORAGE_KEY = "pidsumokWhile_python_v1";
+
+const TOTAL = 24;
+const MAX_POINTS = 12;
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+
+let student = {};
+let attemptId = "";
+let answers = {};
+let finished = false;
+
+
+// ==========================================
+// ЗАВДАННЯ
+// ==========================================
+
+const questionsData = [
+
+{
+    type: "single",
+    points: 0.5,
+    question: "1. Яке призначення циклу while у Python?",
+    options: [
+        "Повторювати команди, поки умова істинна",
+        "Виконати команди лише один раз",
+        "Повторити команди фіксовану кількість разів",
+        "Перевірити умову лише після завершення циклу"
+    ],
+    correct: 0
+},
+
+{
+    type: "single",
+    points: 0.5,
+    question: "2. Яке значення матиме змінна x після виконання програми?",
+    code: `x = 4
+while x < 30:
+    x = x * 2`,
+    options: [
+        "16",
+        "24",
+        "32",
+        "30"
+    ],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.5,
+    question: "3. Скільки разів виконається тіло циклу?",
+    code: `i = 3
+while i <= 18:
+    i += 5`,
+    options: [
+        "3",
+        "4",
+        "5",
+        "6"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.5,
+    question: "4. Що буде виведено на екран?",
+    code: `a = 17
+while a > 2:
+    a -= 4
+print(a)`,
+    options: [
+        "1",
+        "5",
+        "2",
+        "-3"
+    ],
+    correct: 0
+},
+
+{
+    type: "single",
+    points: 0.5,
+    question: "5. Яке значення матиме s після виконання циклу?",
+    code: `i = 2
+s = 0
+while i <= 8:
+    s += i
+    i += 2`,
+    options: [
+        "12",
+        "16",
+        "20",
+        "24"
+    ],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.5,
+    question: "6. Яка умова забезпечить виконання циклу, поки число a не стане нулем?",
+    options: [
+        "while a == 0:",
+        "while a != 0:",
+        "while a = 0:",
+        "while a > 0:"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.5,
+    question: "7. Що буде виведено на екран?",
+    code: `x = 1
+while x < 10:
+    x += 2
+    if x == 5:
+        continue
+    print(x, end=" ")`,
+    options: [
+        "3 5 7 9 11",
+        "3 7 9 11",
+        "1 3 7 9",
+        "3 7 9"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.5,
+    question: "8. Який результат виконання програми?",
+    code: `a = 20
+b = 3
+while a > b:
+    a -= b
+print(a)`,
+    options: [
+        "1",
+        "2",
+        "3",
+        "4"
+    ],
+    correct: 1
+},
+
+{
+    type: "multi",
+    points: 0.5,
+    question: "9. Оберіть усі правильні твердження про цикл while.",
+    options: [
+        "Умова перевіряється перед кожним виконанням тіла циклу",
+        "Цикл може не виконатися жодного разу",
+        "Цикл while завжди виконується хоча б один раз",
+        "Для завершення циклу може змінюватися значення змінної в його тілі"
+    ],
+    correct: [0, 1, 3]
+},
+
+{
+    type: "multi",
+    points: 0.5,
+    question: "10. Які фрагменти коду завершаться самостійно?",
+    options: [
+        `i = 1
+while i < 5:
+    i += 1`,
+        `i = 5
+while i > 0:
+    i -= 1`,
+        `i = 2
+while i < 10:
+    i -= 1`,
+        `i = 10
+while i > 2:
+    i //= 2`
+    ],
+    correct: [0, 1, 3]
+},
+
+{
+    type: "multi",
+    points: 0.5,
+    question: "11. Які фрагменти виведуть числа 2, 4, 6, 8?",
+    options: [
+        `i = 2
+while i <= 8:
+    print(i)
+    i += 2`,
+        `i = 0
+while i < 8:
+    i += 2
+    print(i)`,
+        `i = 2
+while i < 8:
+    print(i)
+    i += 1`,
+        `i = 8
+while i >= 2:
+    print(i)
+    i -= 2`
+    ],
+    correct: [0, 1]
+},
+
+{
+    type: "multi",
+    points: 0.5,
+    question: "12. Які ситуації можуть призвести до нескінченного циклу?",
+    options: [
+        "Умова завжди залишається істинною",
+        "Змінна в умові не змінюється, а умова істинна",
+        "У тілі циклу є команда print()",
+        "Змінна змінюється в напрямку, який не наближає до завершення циклу"
+    ],
+    correct: [0, 1, 3]
+},
+
+{
+    type: "bool",
+    points: 0.25,
+    question: "13. Якщо умова while одразу хибна, тіло циклу не виконається жодного разу.",
+    correct: true
+},
+
+{
+    type: "bool",
+    points: 0.25,
+    question: "14. Команда break негайно припиняє виконання найближчого циклу.",
+    correct: true
+},
+
+{
+    type: "bool",
+    points: 0.25,
+    question: "15. Команда continue повністю завершує виконання циклу.",
+    correct: false
+},
+
+{
+    type: "bool",
+    points: 0.25,
+    question: "16. У циклі while умова перевіряється після виконання тіла циклу.",
+    correct: false
+},
+
+{
+    type: "output",
+    points: 0.625,
+    question: "17. Визначте, що буде виведено на екран.",
+    code: `a = 3
+while a < 20:
+    a += 4
+    print(a, end=" ")`,
+    answer: "7 11 15 19 23"
+},
+
+{
+    type: "output",
+    points: 0.625,
+    question: "18. Яка послідовність чисел буде виведена?",
+    code: `a = 81
+while a > 1:
+    a //= 3
+    print(a, end=" ")`,
+    answer: "27 9 3 1"
+},
+
+{
+    type: "output",
+    points: 0.625,
+    question: "19. Визначте кінцеве значення змінної s.",
+    code: `i = 1
+s = 0
+while i <= 5:
+    s += i * i
+    i += 2
+print(s)`,
+    answer: "35"
+},
+
+{
+    type: "output",
+    points: 0.625,
+    question: "20. Що буде виведено на екран?",
+    code: `x = 2
+while x < 30:
+    if x % 3 == 0:
+        print(x, end=" ")
+    x += 4`,
+    answer: "6 18"
+},
+
+{
+    type: "output",
+    points: 0.625,
+    question: "21. Які числа буде виведено після виконання програми?",
+    code: `n = 50
+while n > 0:
+    n -= 7
+    if n % 2 == 0:
+        print(n, end=" ")`,
+    answer: "36 22 8 -6"
+},
+
+{
+    type: "output",
+    points: 0.625,
+    question: "22. Визначте кінцеві значення змінних a та b.",
+    code: `a = 5
+b = 2
+while a < 20:
+    a = a + b
+    b += 1
+print(a, b)`,
+    answer: "25 7"
+},
+
+{
+    type: "output",
+    points: 0.625,
+    question: "23. Що буде виведено на екран?",
+    code: `x = 100
+k = 0
+while x >= 10:
+    x //= 2
+    k += 1
+print(k, x)`,
+    answer: "4 6"
+},
+
+{
+    type: "output",
+    points: 0.625,
+    question: "24. Визначте кінцеві значення змінних i та j.",
+    code: `i = 0
+j = 10
+while i < j:
+    i += 2
+    j -= 1
+print(i, j)`,
+    answer: "8 6"
+}
+
+];
+
+
+// ==========================================
+// ВІДОБРАЖЕННЯ ЗАВДАНЬ
+// ==========================================
+
+function escapeHTML(str) {
+    return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function renderQuestions() {
+
+    let html = "";
+
+    questionsData.forEach((q, index) => {
+
+        html += `
+        <div class="question" id="question${index}">
+
+            <div class="question-title">
+                ${escapeHTML(q.question)}
+            </div>
+
+            <div class="points">
+                Максимум: ${q.points} бала
+            </div>
+        `;
+
+        if (q.code) {
+            html += `<pre>${escapeHTML(q.code)}</pre>`;
+        }
+
+        if (q.type === "single") {
+
+            q.options.forEach((option, i) => {
+                html += `
+                <label class="option">
+                    <input type="radio"
+                        name="q${index}"
+                        value="${i}"
+                        onchange="saveAnswer(${index})">
+                    <span>${escapeHTML(option)}</span>
+                </label>`;
+            });
+
+        }
+
+        if (q.type === "multi") {
+
+            q.options.forEach((option, i) => {
+                html += `
+                <label class="option">
+                    <input type="checkbox"
+                        name="q${index}"
+                        value="${i}"
+                        onchange="saveAnswer(${index})">
+                    <span>${escapeHTML(option).replace(/\n/g, "<br>")}</span>
+                </label>`;
+            });
+
+        }
+
+        if (q.type === "bool") {
+
+            html += `
+            <label class="option">
+                <input type="radio"
+                    name="q${index}"
+                    value="true"
+                    onchange="saveAnswer(${index})">
+                <span>Так</span>
+            </label>
+
+            <label class="option">
+                <input type="radio"
+                    name="q${index}"
+                    value="false"
+                    onchange="saveAnswer(${index})">
+                <span>Ні</span>
+            </label>`;
+        }
+
+        if (q.type === "output") {
+
+            html += `
+            <label>Ваша відповідь:</label>
+            <input type="text"
+                id="q${index}"
+                placeholder="Введіть результат"
+                oninput="saveAnswer(${index})">`;
+        }
+
+        html += `</div>`;
+
+    });
+
+    document.getElementById("questions").innerHTML = html;
+
+}
+
+
+// ==========================================
+// ОТРИМАННЯ ВІДПОВІДІ
+// ==========================================
+
+function getAnswer(index) {
+
+    const q = questionsData[index];
+
+    if (q.type === "single" || q.type === "bool") {
+
+        const selected = document.querySelector(
+            `input[name="q${index}"]:checked`
+        );
+
+        return selected ? selected.value : null;
+    }
+
+    if (q.type === "multi") {
+
+        const selected = document.querySelectorAll(
+            `input[name="q${index}"]:checked`
+        );
+
+        return Array.from(selected).map(el => Number(el.value));
+    }
+
+    if (q.type === "output") {
+
+        const field = document.getElementById(`q${index}`);
+
+        return field ? field.value.trim() : "";
+    }
+
+    return null;
+}
+
+
+// ==========================================
+// ЗБЕРЕЖЕННЯ ВІДПОВІДІ
+// ==========================================
+
+function saveAnswer(index) {
+
+    if (finished) return;
+
+    answers[index] = getAnswer(index);
+
+    saveLocal();
+    updateProgress();
+
+}
+
+
+// ==========================================
+// ВІДНОВЛЕННЯ ВІДПОВІДЕЙ
+// ==========================================
+
+function restoreAnswers() {
+
+    questionsData.forEach((q, index) => {
+
+        const answer = answers[index];
+
+        if (answer === undefined || answer === null) return;
+
+        if (q.type === "single" || q.type === "bool") {
+
+            const el = document.querySelector(
+                `input[name="q${index}"][value="${answer}"]`
+            );
+
+            if (el) el.checked = true;
+        }
+
+        if (q.type === "multi" && Array.isArray(answer)) {
+
+            answer.forEach(value => {
+
+                const el = document.querySelector(
+                    `input[name="q${index}"][value="${value}"]`
+                );
+
+                if (el) el.checked = true;
+
+            });
+        }
+
+        if (q.type === "output") {
+
+            const el = document.getElementById(`q${index}`);
+
+            if (el) el.value = answer;
+        }
+
+    });
+
+    updateProgress();
+}
+
+
+// ==========================================
+// ПЕРЕВІРКА ЗАПОВНЕННЯ
+// ==========================================
+
+function isAnswered(index) {
+
+    const q = questionsData[index];
+    const answer = answers[index];
+
+    if (answer === undefined || answer === null) return false;
+
+    if (q.type === "single" || q.type === "bool") {
+        return answer !== "";
+    }
+
+    if (q.type === "multi") {
+        return Array.isArray(answer) && answer.length > 0;
+    }
+
+    if (q.type === "output") {
+        return String(answer).trim() !== "";
+    }
+
+    return false;
+}
+
+
+// ==========================================
+// ПРОГРЕС
+// ==========================================
+
+function updateProgress() {
+
+    let count = 0;
+
+    for (let i = 0; i < TOTAL; i++) {
+        if (isAnswered(i)) count++;
+    }
+
+    const percent = count / TOTAL * 100;
+
+    document.getElementById("progressBar").style.width =
+        percent + "%";
+
+    document.getElementById("progressText").textContent =
+        `Опрацьовано ${count} із ${TOTAL} запитань`;
+
+}
+
+
+// ==========================================
+// ЛОКАЛЬНЕ ЗБЕРЕЖЕННЯ
+// ==========================================
+
+function saveLocal() {
+
+    const data = {
+        student,
+        attemptId,
+        answers,
+        finished
+    };
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+}
+
+
+function loadLocal() {
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) return;
+
+    try {
+
+        const data = JSON.parse(saved);
+
+        student = data.student || {};
+        attemptId = data.attemptId || "";
+        answers = data.answers || {};
+        finished = data.finished || false;
+
+        if (student.surname) {
+            document.getElementById("surname").value =
+                student.surname;
+        }
+
+        if (student.firstname) {
+            document.getElementById("firstname").value =
+                student.firstname;
+        }
+
+        if (student.className) {
+            document.getElementById("className").value =
+                student.className;
+        }
+
+        if (finished) {
+            document.getElementById("registrationStatus").textContent =
+                "Попередня спроба завершена. Для повторного проходження натисніть «Нова спроба».";
+        }
+
+    } catch (e) {
+
+        console.error("Помилка відновлення:", e);
+
+    }
+
+}
+
+
+// ==========================================
+// СТВОРЕННЯ НОМЕРА СПРОБИ
+// ==========================================
+
+function createAttemptId() {
+
+    return "WHILE-" +
+        Date.now() + "-" +
+        Math.floor(Math.random() * 10000);
+
+}
+
+
+// ==========================================
+// ПОЧАТОК ТЕСТУ
+// ==========================================
+
+function startTest() {
+
+    const surname =
+        document.getElementById("surname").value.trim();
+
+    const firstname =
+        document.getElementById("firstname").value.trim();
+
+    const className =
+        document.getElementById("className").value;
+
+    if (!surname || !firstname || !className) {
+
+        alert("Заповніть прізвище, ім’я та оберіть клас.");
+        return;
+    }
+
+    if (finished) {
+
+        alert("Ця спроба вже завершена. Натисніть «Нова спроба».");
+        return;
+    }
+
+    student = {
+        surname,
+        firstname,
+        className
+    };
+
+    if (!attemptId) {
+        attemptId = createAttemptId();
+    }
+
+    document.getElementById("registration").classList.add("hidden");
+    document.getElementById("testArea").classList.remove("hidden");
+
+    renderQuestions();
+    restoreAnswers();
+
+    saveLocal();
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// ==========================================
+// НОВА СПРОБА
+// ==========================================
+
+function newAttempt() {
+
+    if (!confirm("Розпочати нову спробу? Попередні відповіді буде очищено.")) {
+        return;
+    }
+
+    answers = {};
+    attemptId = createAttemptId();
+    finished = false;
+
+    localStorage.removeItem(STORAGE_KEY);
+
+    document.getElementById("testArea").classList.add("hidden");
+    document.getElementById("resultArea").classList.add("hidden");
+    document.getElementById("registration").classList.remove("hidden");
+
+    document.getElementById("registrationStatus").textContent =
+        "Готові до нової спроби.";
+
+    document.getElementById("progressBar").style.width = "0%";
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// ==========================================
+// НОРМАЛІЗАЦІЯ ТЕКСТОВОЇ ВІДПОВІДІ
+// ==========================================
+
+function normalizeAnswer(value) {
+
+    return String(value)
+        .trim()
+        .replace(/,/g, " ")
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+
+}
+
+
+// ==========================================
+// ОБЧИСЛЕННЯ РЕЗУЛЬТАТУ
+// ==========================================
+
+function calculateScore() {
+
+    let score = 0;
+
+    questionsData.forEach((q, index) => {
+
+        const answer = answers[index];
+
+        if (answer === undefined || answer === null) return;
+
+        if (q.type === "single") {
+
+            if (Number(answer) === q.correct) {
+                score += q.points;
+            }
+
+        }
+
+        if (q.type === "multi") {
+
+            const userAnswer = [...answer]
+                .map(Number)
+                .sort((a, b) => a - b);
+
+            const correctAnswer = [...q.correct]
+                .sort((a, b) => a - b);
+
+            if (
+                JSON.stringify(userAnswer) ===
+                JSON.stringify(correctAnswer)
+            ) {
+                score += q.points;
+            }
+
+        }
+
+        if (q.type === "bool") {
+
+            if (String(answer) === String(q.correct)) {
+                score += q.points;
+            }
+
+        }
+
+        if (q.type === "output") {
+
+            if (
+                normalizeAnswer(answer) ===
+                normalizeAnswer(q.answer)
+            ) {
+                score += q.points;
+            }
+
+        }
+
+    });
+
+    return Math.min(MAX_POINTS, Math.round(score * 100) / 100);
+
+}
+
+
+// ==========================================
+// ВИЗНАЧЕННЯ ОЦІНКИ
+// ==========================================
+
+function getGrade(score) {
+
+    if (score >= 10.5) return 12;
+    if (score >= 9.5) return 11;
+    if (score >= 8.5) return 10;
+    if (score >= 7.5) return 9;
+    if (score >= 6.5) return 8;
+    if (score >= 5.5) return 7;
+    if (score >= 4.5) return 6;
+    if (score >= 3.5) return 5;
+    if (score >= 2.5) return 4;
+    if (score >= 1.5) return 3;
+    if (score >= 0.5) return 2;
+
+    return 1;
+
+}
+
+
+// ==========================================
+// ВІДПРАВЛЕННЯ РЕЗУЛЬТАТУ
+// ==========================================
+
+function sendStatus(score, grade) {
+
+    const data = {
+
+        attemptId: attemptId,
+
+        surname: student.surname,
+        firstname: student.firstname,
+        className: student.className,
+
+        exercise: "Підсумковий тест — Цикл while",
+
+        score: score,
+        grade: grade,
+
+        maxPoints: MAX_POINTS,
+
+        totalQuestions: TOTAL,
+
+        answeredQuestions: Object.keys(answers).length,
+
+        date: new Date().toLocaleString("uk-UA"),
+
+        answers: JSON.stringify(answers)
+
+    };
+
+    document.getElementById("sendResult").textContent =
+        "Відправлення результату...";
+
+    fetch(SCRIPT_URL, {
+
+        method: "POST",
+
+        mode: "no-cors",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify(data)
+
+    })
+    .then(() => {
+
+        document.getElementById("sendResult").textContent =
+            "Запит на відправлення результату надіслано.";
+
+    })
+    .catch(error => {
+
+        console.error(error);
+
+        document.getElementById("sendResult").textContent =
+            "Не вдалося надіслати результат. Збережіть його на екрані.";
+
+    });
+
+}
+
+
+// ==========================================
+// ЗАВЕРШЕННЯ ТЕСТУ
+// ==========================================
+
+function finishTest() {
+
+    if (finished) return;
+
+    const unanswered = [];
+
+    for (let i = 0; i < TOTAL; i++) {
+
+        if (!isAnswered(i)) {
+            unanswered.push(i + 1);
+        }
+
+    }
+
+    if (unanswered.length > 0) {
+
+        const message =
+            "Не заповнено запитання: " +
+            unanswered.join(", ") +
+            ".\n\nЗавершити тест із пропущеними відповідями?";
+
+        if (!confirm(message)) return;
+
+    } else {
+
+        if (!confirm("Ви впевнені, що хочете завершити тест?")) {
+            return;
+        }
+
+    }
+
+    finished = true;
+
+    const score = calculateScore();
+    const grade = getGrade(score);
+
+    saveLocal();
+
+    document.getElementById("testArea").classList.add("hidden");
+    document.getElementById("resultArea").classList.remove("hidden");
+
+    document.getElementById("studentResult").innerHTML =
+        `<p><b>Учень:</b> ${escapeHTML(student.surname)} ${escapeHTML(student.firstname)}</p>
+         <p><b>Клас:</b> ${escapeHTML(student.className)}</p>`;
+
+    document.getElementById("scoreResult").textContent =
+        `${score.toFixed(2)} / ${MAX_POINTS} балів`;
+
+    document.getElementById("gradeResult").innerHTML =
+        `<h3>Оцінка: ${grade} балів за 12-бальною шкалою</h3>`;
+
+    sendStatus(score, grade);
+
+    saveLocal();
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// ==========================================
+// ЗАВАНТАЖЕННЯ СТОРІНКИ
+// ==========================================
+
+window.addEventListener("load", function() {
+
+    loadLocal();
+
+});
+
+</script>
+
+</body>
+</html>
+
