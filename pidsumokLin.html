@@ -137,26 +137,61 @@ button:disabled {
     line-height: 1.5;
 }
 
+/* ==========================================
+   ВАРІАНТИ ВІДПОВІДЕЙ
+   ========================================== */
+
 .option {
     display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 9px;
-    margin: 5px 0;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin: 7px 0;
     background: #0b2038;
-    border-radius: 7px;
+    border: 1px solid #294663;
+    border-radius: 9px;
     cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    color: #eaf2ff;
+    user-select: none;
+}
+
+.option:hover {
+    background: #173957;
+    border-color: #4c91c2;
 }
 
 .option input {
-    width: auto;
-    margin-top: 3px;
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    accent-color: #29a9f2;
+    flex-shrink: 0;
 }
 
-.option label {
-    display: inline;
-    margin: 0;
+.option span {
+    display: block;
+    flex: 1;
+    line-height: 1.4;
     cursor: pointer;
+}
+
+.option:has(input:checked) {
+    background: #16466b;
+    border-color: #35adf5;
+    box-shadow: 0 0 0 1px #35adf5;
+}
+
+.option:has(input:checked) span {
+    color: #ffffff;
+}
+
+.option:has(input:focus-visible) {
+    outline: 2px solid #80caff;
+    outline-offset: 2px;
 }
 
 pre {
@@ -621,13 +656,13 @@ function renderQuestions() {
 
             q.options.forEach((option, i) => {
                 html += `
-                <div class="option">
+                <label class="option">
                     <input type="radio"
                         name="q${index}"
                         value="${i}"
                         onchange="saveAnswer(${index})">
-                    <label>${escapeHTML(option)}</label>
-                </div>`;
+                    <span>${escapeHTML(option)}</span>
+                </label>`;
             });
         }
 
@@ -635,29 +670,29 @@ function renderQuestions() {
 
             q.options.forEach((option, i) => {
                 html += `
-                <div class="option">
+                <label class="option">
                     <input type="checkbox"
                         name="q${index}"
                         value="${i}"
                         onchange="saveAnswer(${index})">
-                    <label>${escapeHTML(option)}</label>
-                </div>`;
+                    <span>${escapeHTML(option)}</span>
+                </label>`;
             });
         }
 
         if (q.type === "bool") {
 
             html += `
-            <div class="option">
+            <label class="option">
                 <input type="radio" name="q${index}" value="true"
                     onchange="saveAnswer(${index})">
-                <label>Так</label>
-            </div>
-            <div class="option">
+                <span>Так</span>
+            </label>
+            <label class="option">
                 <input type="radio" name="q${index}" value="false"
                     onchange="saveAnswer(${index})">
-                <label>Ні</label>
-            </div>`;
+                <span>Ні</span>
+            </label>`;
         }
 
         if (q.type === "match") {
