@@ -207,36 +207,10 @@ pre {
     margin-top: 20px;
 }
 
-.result-score {
-    font-size: 28px;
-    color: #70c5ff;
-    font-weight: bold;
-}
-
 .status {
     color: #a9bfd8;
     font-size: 14px;
     margin-top: 12px;
-}
-
-.match-row,
-.sequence-row {
-    margin: 10px 0;
-}
-
-.match-row select,
-.sequence-row select {
-    margin-top: 5px;
-}
-
-textarea {
-    width: 100%;
-    min-height: 90px;
-    background: #0b2038;
-    color: white;
-    border: 1px solid #345574;
-    border-radius: 7px;
-    padding: 10px;
 }
 
 @media(max-width: 600px) {
@@ -268,6 +242,7 @@ textarea {
 <!-- РЕЄСТРАЦІЯ -->
 
 <div class="card" id="registration">
+
     <h2>Реєстрація учня</h2>
 
     <label>Прізвище</label>
@@ -277,6 +252,7 @@ textarea {
     <input type="text" id="firstname" placeholder="Введіть ім’я">
 
     <label>Клас</label>
+
     <select id="className">
         <option value="">Оберіть клас</option>
         <option>9-Б</option>
@@ -299,49 +275,71 @@ textarea {
     <button onclick="newAttempt()">Нова спроба</button>
 
     <div class="status" id="registrationStatus"></div>
+
 </div>
+
 
 <!-- ТЕСТ -->
 
 <div id="testArea" class="hidden">
 
     <div class="card">
+
         <h2>Виконання тесту</h2>
+
         <div class="progress-text" id="progressText">
             Опрацьовано 0 із 24 запитань
         </div>
+
         <div class="progress-wrap">
             <div class="progress" id="progressBar"></div>
         </div>
+
     </div>
 
     <div id="questions"></div>
 
     <div class="card">
+
         <h2>Завершення роботи</h2>
+
         <p>Перевірте свої відповіді перед завершенням тесту.</p>
+
         <button onclick="finishTest()">Завершити тест</button>
+
         <div class="status" id="finishStatus"></div>
+
     </div>
 
 </div>
+
 
 <!-- РЕЗУЛЬТАТ -->
 
 <div id="resultArea" class="hidden">
+
     <div class="card">
-        <h2>Результат тестування</h2>
+
+        <h2>Роботу завершено!</h2>
+
         <div class="result">
-            <div id="studentResult"></div>
-            <div class="result-score" id="scoreResult"></div>
-            <div id="gradeResult"></div>
+
+            <h3>Дякуємо за виконання тесту.</h3>
+
+            <p>Ваші відповіді передано для перевірки.</p>
+
+            <p>Результат буде доступний учителю.</p>
+
             <div class="status" id="sendResult"></div>
+
         </div>
-        <button onclick="newAttempt()">Нова спроба</button>
+
     </div>
+
 </div>
 
 </div>
+
 
 <script>
 
@@ -361,6 +359,7 @@ let student = {};
 let attemptId = "";
 let answers = {};
 let finished = false;
+let startedAt = null;
 
 
 // ==========================================
@@ -705,13 +704,16 @@ print(i, j)`,
 // ==========================================
 
 function escapeHTML(str) {
+
     return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+
 }
+
 
 function renderQuestions() {
 
@@ -738,6 +740,7 @@ function renderQuestions() {
         if (q.type === "single") {
 
             q.options.forEach((option, i) => {
+
                 html += `
                 <label class="option">
                     <input type="radio"
@@ -746,6 +749,7 @@ function renderQuestions() {
                         onchange="saveAnswer(${index})">
                     <span>${escapeHTML(option)}</span>
                 </label>`;
+
             });
 
         }
@@ -753,6 +757,7 @@ function renderQuestions() {
         if (q.type === "multi") {
 
             q.options.forEach((option, i) => {
+
                 html += `
                 <label class="option">
                     <input type="checkbox"
@@ -761,6 +766,7 @@ function renderQuestions() {
                         onchange="saveAnswer(${index})">
                     <span>${escapeHTML(option).replace(/\n/g, "<br>")}</span>
                 </label>`;
+
             });
 
         }
@@ -783,16 +789,19 @@ function renderQuestions() {
                     onchange="saveAnswer(${index})">
                 <span>Ні</span>
             </label>`;
+
         }
 
         if (q.type === "output") {
 
             html += `
             <label>Ваша відповідь:</label>
+
             <input type="text"
                 id="q${index}"
                 placeholder="Введіть результат"
                 oninput="saveAnswer(${index})">`;
+
         }
 
         html += `</div>`;
@@ -819,6 +828,7 @@ function getAnswer(index) {
         );
 
         return selected ? selected.value : null;
+
     }
 
     if (q.type === "multi") {
@@ -828,6 +838,7 @@ function getAnswer(index) {
         );
 
         return Array.from(selected).map(el => Number(el.value));
+
     }
 
     if (q.type === "output") {
@@ -835,9 +846,11 @@ function getAnswer(index) {
         const field = document.getElementById(`q${index}`);
 
         return field ? field.value.trim() : "";
+
     }
 
     return null;
+
 }
 
 
@@ -876,6 +889,7 @@ function restoreAnswers() {
             );
 
             if (el) el.checked = true;
+
         }
 
         if (q.type === "multi" && Array.isArray(answer)) {
@@ -889,6 +903,7 @@ function restoreAnswers() {
                 if (el) el.checked = true;
 
             });
+
         }
 
         if (q.type === "output") {
@@ -896,11 +911,13 @@ function restoreAnswers() {
             const el = document.getElementById(`q${index}`);
 
             if (el) el.value = answer;
+
         }
 
     });
 
     updateProgress();
+
 }
 
 
@@ -928,6 +945,7 @@ function isAnswered(index) {
     }
 
     return false;
+
 }
 
 
@@ -940,7 +958,9 @@ function updateProgress() {
     let count = 0;
 
     for (let i = 0; i < TOTAL; i++) {
+
         if (isAnswered(i)) count++;
+
     }
 
     const percent = count / TOTAL * 100;
@@ -964,7 +984,8 @@ function saveLocal() {
         student,
         attemptId,
         answers,
-        finished
+        finished,
+        startedAt
     };
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -986,6 +1007,7 @@ function loadLocal() {
         attemptId = data.attemptId || "";
         answers = data.answers || {};
         finished = data.finished || false;
+        startedAt = data.startedAt || null;
 
         if (student.surname) {
             document.getElementById("surname").value =
@@ -1003,8 +1025,10 @@ function loadLocal() {
         }
 
         if (finished) {
+
             document.getElementById("registrationStatus").textContent =
                 "Попередня спроба завершена. Для повторного проходження натисніть «Нова спроба».";
+
         }
 
     } catch (e) {
@@ -1048,28 +1072,36 @@ function startTest() {
 
         alert("Заповніть прізвище, ім’я та оберіть клас.");
         return;
+
     }
 
     if (finished) {
 
         alert("Ця спроба вже завершена. Натисніть «Нова спроба».");
         return;
+
     }
 
     student = {
-        surname,
-        firstname,
-        className
+        surname: surname,
+        firstname: firstname,
+        className: className
     };
 
     if (!attemptId) {
         attemptId = createAttemptId();
     }
 
+    if (!startedAt) {
+        startedAt = Date.now();
+    }
+
     document.getElementById("registration").classList.add("hidden");
+
     document.getElementById("testArea").classList.remove("hidden");
 
     renderQuestions();
+
     restoreAnswers();
 
     saveLocal();
@@ -1092,17 +1124,23 @@ function newAttempt() {
     answers = {};
     attemptId = createAttemptId();
     finished = false;
+    startedAt = null;
 
     localStorage.removeItem(STORAGE_KEY);
 
     document.getElementById("testArea").classList.add("hidden");
+
     document.getElementById("resultArea").classList.add("hidden");
+
     document.getElementById("registration").classList.remove("hidden");
 
     document.getElementById("registrationStatus").textContent =
         "Готові до нової спроби.";
 
     document.getElementById("progressBar").style.width = "0%";
+
+    document.getElementById("progressText").textContent =
+        "Опрацьовано 0 із 24 запитань";
 
     window.scrollTo(0, 0);
 
@@ -1185,7 +1223,10 @@ function calculateScore() {
 
     });
 
-    return Math.min(MAX_POINTS, Math.round(score * 100) / 100);
+    return Math.min(
+        MAX_POINTS,
+        Math.round(score * 100) / 100
+    );
 
 }
 
@@ -1219,33 +1260,46 @@ function getGrade(score) {
 
 function sendStatus(score, grade) {
 
+    const duration = startedAt
+        ? Math.floor((Date.now() - startedAt) / 1000)
+        : 0;
+
     const data = {
 
-        attemptId: attemptId,
-
         surname: student.surname,
-        firstname: student.firstname,
-        className: student.className,
+
+        firstName: student.firstname,
+
+        studentClass: student.className,
 
         exercise: "Підсумковий тест — Цикл while",
 
-        score: score,
-        grade: grade,
+        completed: true,
+
+        total: TOTAL,
+
+        points: score,
 
         maxPoints: MAX_POINTS,
 
-        totalQuestions: TOTAL,
+        grade: grade,
 
-        answeredQuestions: Object.keys(answers).length,
+        duration: duration,
 
-        date: new Date().toLocaleString("uk-UA"),
+        attemptId: attemptId,
+
+        status: "Завершено",
 
         answers: JSON.stringify(answers)
 
     };
 
+    const body = new URLSearchParams();
+
+    body.append("data", JSON.stringify(data));
+
     document.getElementById("sendResult").textContent =
-        "Відправлення результату...";
+        "Надсилання результату...";
 
     fetch(SCRIPT_URL, {
 
@@ -1253,25 +1307,21 @@ function sendStatus(score, grade) {
 
         mode: "no-cors",
 
-        headers: {
-            "Content-Type": "application/json"
-        },
-
-        body: JSON.stringify(data)
+        body: body
 
     })
     .then(() => {
 
         document.getElementById("sendResult").textContent =
-            "Запит на відправлення результату надіслано.";
+            "Запит на передавання результату надіслано.";
 
     })
     .catch(error => {
 
-        console.error(error);
+        console.error("Помилка надсилання:", error);
 
         document.getElementById("sendResult").textContent =
-            "Не вдалося надіслати результат. Збережіть його на екрані.";
+            "Не вдалося надіслати результат. Повідомте вчителя.";
 
     });
 
@@ -1316,22 +1366,17 @@ function finishTest() {
     finished = true;
 
     const score = calculateScore();
+
     const grade = getGrade(score);
 
     saveLocal();
 
     document.getElementById("testArea").classList.add("hidden");
+
     document.getElementById("resultArea").classList.remove("hidden");
 
-    document.getElementById("studentResult").innerHTML =
-        `<p><b>Учень:</b> ${escapeHTML(student.surname)} ${escapeHTML(student.firstname)}</p>
-         <p><b>Клас:</b> ${escapeHTML(student.className)}</p>`;
-
-    document.getElementById("scoreResult").textContent =
-        `${score.toFixed(2)} / ${MAX_POINTS} балів`;
-
-    document.getElementById("gradeResult").innerHTML =
-        `<h3>Оцінка: ${grade} балів за 12-бальною шкалою</h3>`;
+    document.getElementById("sendResult").textContent =
+        "Підготовка результату...";
 
     sendStatus(score, grade);
 
@@ -1356,4 +1401,3 @@ window.addEventListener("load", function() {
 
 </body>
 </html>
-
