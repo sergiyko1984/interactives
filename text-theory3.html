@@ -5,19 +5,35 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Створення та оформлення списків — Інтерактивні матеріали</title>
+<title>Створення списків у текстовому редакторі</title>
 
 <style>
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --text: #243247;
+    --muted: #64748b;
+    --primary: #3568d4;
+    --primary-light: #eaf1ff;
+    --border: #e1e8f2;
+    --green: #16845b;
+    --green-light: #e8f7f0;
+    --orange: #c47a19;
+    --orange-light: #fff5e5;
+    --red: #c64b4b;
+    --red-light: #fff0f0;
+}
+
 body {
     margin: 0;
     padding: 24px;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #253247;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
     line-height: 1.65;
 }
 
@@ -26,250 +42,376 @@ body {
     margin: auto;
 }
 
-header {
-    background: linear-gradient(135deg, #ffffff, #e8f1ff);
-    padding: 35px;
-    border-radius: 18px;
-    margin-bottom: 25px;
-    border: 1px solid #dce6f2;
-    box-shadow: 0 5px 18px rgba(30, 60, 100, 0.07);
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
 }
 
-header h1 {
-    color: #174a83;
-    margin: 0 0 12px;
-    font-size: 30px;
-}
-
-header p {
-    margin: 0;
-    color: #52647b;
-    font-size: 17px;
-}
-
-.nav {
-    margin: 20px 0;
-}
-
-.nav a {
+.nav-link {
     display: inline-block;
     text-decoration: none;
-    color: #1765b0;
-    background: #fff;
-    border: 1px solid #d8e4f0;
-    padding: 10px 17px;
-    border-radius: 9px;
+    color: var(--primary);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 15px;
     font-weight: bold;
+    transition: .2s;
 }
 
-.nav a:hover {
-    background: #e5f1ff;
+.nav-link:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.hero {
+    background: linear-gradient(135deg, #e6efff, #f8fbff);
+    border: 1px solid #d9e5fb;
+    border-radius: 22px;
+    padding: 36px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    line-height: 1.2;
+    margin: 0 0 15px;
+    color: #1d3e79;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #536782;
+    max-width: 850px;
+    margin-bottom: 0;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #d6e5ff;
+    color: #2855a4;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
 }
 
 .section {
-    background: #fff;
-    padding: 28px;
-    border-radius: 16px;
-    margin-bottom: 22px;
-    box-shadow: 0 4px 15px rgba(30, 60, 100, 0.06);
-    border: 1px solid #e2eaf2;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(30, 55, 90, .04);
 }
 
 .section h2 {
-    color: #175b9e;
-    margin-top: 0;
+    color: #244b91;
     font-size: 23px;
-    border-bottom: 2px solid #e3edf7;
-    padding-bottom: 12px;
+    margin: 0 0 17px;
 }
 
 .section h3 {
-    color: #245f94;
-    margin-top: 25px;
+    color: #334d70;
+    font-size: 18px;
+    margin: 20px 0 10px;
 }
 
-.example {
-    background: #f3f8fd;
-    border-left: 5px solid #438bd0;
+.section p {
+    margin: 10px 0;
+}
+
+.section ul,
+.section ol {
+    padding-left: 25px;
+}
+
+.section li {
+    margin: 7px 0;
+}
+
+.info {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 14px 18px;
     border-radius: 9px;
-    padding: 17px 22px;
-    margin: 18px 0;
-}
-
-.example-title {
-    font-weight: bold;
-    color: #1d5b94;
-    margin-bottom: 8px;
-}
-
-.note {
-    background: #fff8e8;
-    border-left: 5px solid #e6ad36;
-    border-radius: 9px;
-    padding: 15px 20px;
-    margin: 18px 0;
+    margin: 16px 0;
 }
 
 .success {
-    background: #edfaf1;
-    border-left: 5px solid #42a66b;
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    padding: 14px 18px;
     border-radius: 9px;
-    padding: 15px 20px;
-    margin: 18px 0;
+    margin: 16px 0;
+}
+
+.warning {
+    background: var(--orange-light);
+    border-left: 4px solid var(--orange);
+    padding: 14px 18px;
+    border-radius: 9px;
+    margin: 16px 0;
 }
 
 .danger {
-    background: #fff0f0;
-    border-left: 5px solid #dc6868;
+    background: var(--red-light);
+    border-left: 4px solid var(--red);
+    padding: 14px 18px;
     border-radius: 9px;
-    padding: 15px 20px;
+    margin: 16px 0;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
     margin: 18px 0;
 }
 
-.visual {
-    background: #f8fafc;
-    border: 1px solid #dce6f0;
-    border-radius: 13px;
-    padding: 22px;
-    margin: 20px 0;
+.type-card {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    background: #fbfdff;
 }
 
-.visual-title {
-    font-weight: bold;
-    color: #365b7d;
-    margin-bottom: 15px;
-    text-align: center;
+.type-card h3 {
+    margin-top: 0;
+    color: #2856a5;
+}
+
+.type-card p {
+    color: var(--muted);
+    font-size: 14px;
 }
 
 .list-demo {
-    background: white;
-    border: 1px solid #d8e1eb;
-    border-radius: 10px;
-    padding: 18px 25px;
-    max-width: 560px;
-    margin: auto;
-    box-shadow: 0 3px 10px rgba(30, 60, 100, 0.05);
+    background: #f7f9fd;
+    border: 1px solid #e1e8f2;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin: 14px 0;
 }
 
 .list-demo ul,
 .list-demo ol {
-    margin-top: 8px;
-    margin-bottom: 8px;
+    margin: 5px 0;
 }
 
 .list-demo li {
-    padding: 3px 0;
+    margin: 5px 0;
 }
 
-.columns {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    margin: 20px 0;
-}
-
-.column-card {
-    background: #f7faff;
-    border: 1px solid #dce7f3;
-    border-radius: 12px;
-    padding: 20px;
-}
-
-.column-card h3 {
-    margin-top: 0;
+.demo-title {
+    color: #526985;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 8px;
 }
 
 .steps {
     counter-reset: step;
-    list-style: none;
-    padding: 0;
 }
 
-.steps li {
-    counter-increment: step;
+.step {
     position: relative;
-    padding: 12px 15px 12px 55px;
-    margin: 10px 0;
-    background: #f3f8fd;
-    border-radius: 9px;
+    padding: 5px 0 15px 48px;
+    min-height: 48px;
 }
 
-.steps li::before {
+.step::before {
+    counter-increment: step;
     content: counter(step);
     position: absolute;
-    left: 13px;
-    top: 10px;
-    width: 28px;
-    height: 28px;
-    background: #2674b9;
-    color: white;
+    left: 0;
+    top: 2px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    text-align: center;
-    line-height: 28px;
+    background: var(--primary-light);
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     font-weight: bold;
 }
 
-.code {
-    background: #edf2f7;
-    border-radius: 6px;
-    padding: 3px 7px;
+kbd {
+    display: inline-block;
+    background: #f0f3f8;
+    border: 1px solid #d7deea;
+    border-radius: 5px;
+    padding: 2px 7px;
     font-family: Consolas, monospace;
-    color: #174e80;
+    font-size: 13px;
+    color: #334155;
 }
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 18px 0;
-    background: white;
+    margin: 15px 0;
+    font-size: 15px;
 }
 
 th, td {
-    border: 1px solid #d7e1eb;
-    padding: 12px;
+    border: 1px solid var(--border);
+    padding: 11px;
     text-align: left;
 }
 
 th {
-    background: #e8f1fa;
-    color: #244f77;
+    background: #edf3ff;
+    color: #294d8a;
 }
 
 tr:nth-child(even) td {
-    background: #f8fafc;
+    background: #fafcff;
 }
 
-.compare {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    margin: 20px 0;
+.interactive {
+    background: linear-gradient(135deg, #f5f8ff, #ffffff);
+    border: 1px solid #dce6f7;
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 18px;
 }
 
-.compare-card {
-    background: #f7faff;
-    border: 1px solid #dce7f3;
+.interactive h3 {
+    margin-top: 0;
+}
+
+.control-group {
+    margin: 15px 0;
+}
+
+.control-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+select,
+input[type="text"] {
+    width: 100%;
+    max-width: 450px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: white;
+    font-size: 15px;
+    color: var(--text);
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px 5px 5px 0;
+    transition: .2s;
+}
+
+button:hover {
+    background: #244fa9;
+    transform: translateY(-1px);
+}
+
+button.secondary {
+    background: #e8eef8;
+    color: #35527c;
+}
+
+button.secondary:hover {
+    background: #d8e3f4;
+}
+
+.preview {
+    background: white;
+    border: 1px dashed #aabbd4;
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 160px;
+    margin-top: 18px;
+}
+
+.preview h4 {
+    margin: 0 0 12px;
+    color: #334d70;
+}
+
+.preview ul,
+.preview ol {
+    padding-left: 28px;
+}
+
+.preview li {
+    padding: 3px 0;
+}
+
+.result-message {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.quiz-question {
+    background: #f8faff;
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 17px;
-    text-align: center;
+    margin: 15px 0;
 }
 
-.compare-card .symbol {
-    font-size: 30px;
-    color: #2876b9;
-    margin-bottom: 8px;
+.quiz-question p {
+    font-weight: bold;
+    margin-top: 0;
 }
 
-.compare-card strong {
+.quiz-question label {
     display: block;
-    color: #245b91;
-    margin-bottom: 8px;
+    padding: 6px 0;
+    cursor: pointer;
 }
 
-footer {
+.quiz-question input {
+    margin-right: 8px;
+}
+
+.quiz-result {
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 16px;
+    display: none;
+    font-weight: bold;
+}
+
+.practice-task {
+    background: #f8faff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin: 14px 0;
+}
+
+.practice-task strong {
+    color: #2856a5;
+}
+
+.footer {
     text-align: center;
-    color: #718096;
-    padding: 20px;
+    color: var(--muted);
+    padding: 25px 10px;
     font-size: 14px;
 }
 
@@ -278,25 +420,24 @@ footer {
         padding: 12px;
     }
 
-    header {
-        padding: 23px;
+    .hero {
+        padding: 25px 20px;
     }
 
-    header h1 {
-        font-size: 24px;
+    .hero h1 {
+        font-size: 27px;
     }
 
     .section {
-        padding: 20px;
+        padding: 19px;
     }
 
-    .columns,
-    .compare {
+    .cards {
         grid-template-columns: 1fr;
     }
 
     table {
-        font-size: 14px;
+        font-size: 13px;
     }
 
     th, td {
@@ -309,653 +450,853 @@ footer {
 <body>
 <div class="container">
 
-<header>
-    <h1>Створення та оформлення списків у текстовому редакторі</h1>
-    <p>
-        Як упорядкувати інформацію, зробити текст зрозумілим
-        і зручним для читання за допомогою списків.
-    </p>
-</header>
-
-<div class="nav">
-    <a href="text-theory.html">← До теоретичних матеріалів</a>
-</div>
-
-<!-- РОЗДІЛ 1 -->
-<section class="section">
-    <h2>1. Що таке список і для чого він потрібний?</h2>
-
-    <p>
-        Під час створення документів часто виникає потреба подати
-        інформацію не суцільним текстом, а у вигляді окремих пунктів.
-        Для цього використовують <b>списки</b>.
-    </p>
-
-    <p>
-        <b>Список</b> — це впорядкований набір пунктів, кожен з яких
-        починається з маркера, номера або іншого позначення.
-    </p>
-
-    <div class="example">
-        <div class="example-title">Звичайний текст:</div>
-        Для навчання потрібно підготувати зошит, ручку, підручник,
-        олівець і лінійку.
+    <div class="top-nav">
+        <a class="nav-link" href="text-theory.html">← До всіх тем</a>
+        <a class="nav-link" href="text-editor.html">На головну розділу</a>
     </div>
 
-    <div class="example">
-        <div class="example-title">Той самий текст у вигляді списку:</div>
+    <header class="hero">
+        <span class="hero-label">ТЕОРЕТИЧНИЙ МАТЕРІАЛ</span>
+        <h1>Створення списків у текстовому редакторі</h1>
+        <p>
+            Навчимося створювати марковані, нумеровані та багаторівневі списки,
+            налаштовувати їхній вигляд, змінювати рівні пунктів і правильно
+            оформлювати інформацію в документі.
+        </p>
+    </header>
+
+    <!-- 1 -->
+    <section class="section">
+        <h2>1. Для чого потрібні списки?</h2>
+
+        <p>
+            Список — це спосіб упорядкованого подання інформації, коли окремі
+            елементи розташовуються один під одним. Списки допомагають зробити
+            документ зрозумілішим, зручнішим для читання та сприйняття.
+        </p>
+
+        <p>Списки використовують для:</p>
         <ul>
-            <li>Зошит</li>
-            <li>Ручка</li>
-            <li>Підручник</li>
-            <li>Олівець</li>
-            <li>Лінійка</li>
+            <li>переліку предметів, товарів або документів;</li>
+            <li>запису послідовності дій;</li>
+            <li>подання правил та інструкцій;</li>
+            <li>структурування навчального матеріалу;</li>
+            <li>створення планів, змісту та переліків завдань.</li>
         </ul>
-    </div>
 
-    <p>
-        Список допомагає швидко знайти потрібну інформацію,
-        побачити послідовність дій та виділити основні думки.
-    </p>
-
-    <div class="success">
-        <b>Запам'ятайте!</b> Якщо інформацію можна подати окремими
-        пунктами, використання списку часто робить документ
-        зрозумілішим і охайнішим.
-    </div>
-</section>
-
-<!-- РОЗДІЛ 2 -->
-<section class="section">
-    <h2>2. Основні види списків</h2>
-
-    <p>
-        У текстовому редакторі Microsoft Word найчастіше використовують
-        три види списків:
-    </p>
-
-    <div class="compare">
-        <div class="compare-card">
-            <div class="symbol">•</div>
-            <strong>Маркований список</strong>
-            Пункти позначаються маркерами.
+        <div class="info">
+            <strong>Важливо!</strong> Список — це не просто текст із символами
+            на початку кожного рядка. У текстовому редакторі це спеціальний
+            формат абзаців, який можна змінювати та налаштовувати.
         </div>
+    </section>
 
-        <div class="compare-card">
-            <div class="symbol">1.</div>
-            <strong>Нумерований список</strong>
-            Пункти позначаються числами або літерами.
+    <!-- 2 -->
+    <section class="section">
+        <h2>2. Основні види списків</h2>
+
+        <div class="cards">
+            <div class="type-card">
+                <h3>Маркований список</h3>
+                <p>Використовується, коли порядок елементів не має значення.</p>
+                <div class="list-demo">
+                    <div class="demo-title">Приклад</div>
+                    <ul>
+                        <li>Комп'ютер</li>
+                        <li>Монітор</li>
+                        <li>Клавіатура</li>
+                        <li>Миша</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="type-card">
+                <h3>Нумерований список</h3>
+                <p>Використовується, коли важливий порядок пунктів.</p>
+                <div class="list-demo">
+                    <div class="demo-title">Приклад</div>
+                    <ol>
+                        <li>Увімкнути комп'ютер</li>
+                        <li>Запустити програму</li>
+                        <li>Створити документ</li>
+                        <li>Зберегти файл</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="type-card">
+                <h3>Багаторівневий список</h3>
+                <p>Дозволяє створювати вкладені пункти та підпункти.</p>
+                <div class="list-demo">
+                    <div class="demo-title">Приклад</div>
+                    <ol>
+                        <li>Комп'ютерна техніка
+                            <ul>
+                                <li>Системний блок</li>
+                                <li>Монітор</li>
+                            </ul>
+                        </li>
+                        <li>Периферійні пристрої
+                            <ul>
+                                <li>Принтер</li>
+                                <li>Сканер</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="compare-card">
-            <div class="symbol">1.1</div>
-            <strong>Багаторівневий список</strong>
-            Має основні пункти та підпункти.
-        </div>
-    </div>
+    <!-- 3 -->
+    <section class="section">
+        <h2>3. Де розташовані інструменти для створення списків?</h2>
 
-    <p>
-        Вибір виду списку залежить від того, яку інформацію потрібно
-        подати та чи важлива послідовність пунктів.
-    </p>
-</section>
+        <p>
+            Основні інструменти для роботи зі списками розташовані на вкладці
+            <strong>Основне</strong> у групі <strong>Абзац</strong>.
+        </p>
 
-<!-- РОЗДІЛ 3 -->
-<section class="section">
-    <h2>3. Марковані списки</h2>
-
-    <p>
-        <b>Маркований список</b> використовують тоді, коли порядок
-        пунктів не має значення. Кожен пункт позначається спеціальним
-        символом — маркером.
-    </p>
-
-    <div class="visual">
-        <div class="visual-title">Приклад маркованого списку</div>
         <div class="list-demo">
-            <b>Основні пристрої комп'ютера:</b>
+            <div class="demo-title">Основні інструменти</div>
+            <p><strong>• Маркери</strong> — створення маркованого списку.</p>
+            <p><strong>1. Нумерація</strong> — створення нумерованого списку.</p>
+            <p><strong>1.1 Багаторівневий список</strong> — створення списку з підпунктами.</p>
+        </div>
+
+        <p>Щоб створити список:</p>
+
+        <div class="steps">
+            <div class="step">Відкрийте документ у Word.</div>
+            <div class="step">Перейдіть на вкладку <strong>Основне</strong>.</div>
+            <div class="step">Знайдіть групу інструментів <strong>Абзац</strong>.</div>
+            <div class="step">Виберіть потрібний тип списку.</div>
+            <div class="step">Введіть текст першого пункту та натисніть Enter.</div>
+            <div class="step">Продовжуйте вводити наступні пункти.</div>
+        </div>
+
+        <div class="success">
+            <strong>Порада.</strong> Можна спочатку виділити вже набрані абзаци,
+            а потім застосувати до них маркований або нумерований список.
+        </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="section">
+        <h2>4. Створення маркованого списку</h2>
+
+        <p>
+            Маркований список використовують тоді, коли елементи переліку
+            рівнозначні та не потребують нумерації.
+        </p>
+
+        <h3>Послідовність створення</h3>
+        <ol>
+            <li>Установіть курсор у місце, де має починатися список.</li>
+            <li>На вкладці <strong>Основне</strong> натисніть кнопку <strong>Маркери</strong>.</li>
+            <li>Введіть перший пункт.</li>
+            <li>Натисніть Enter для переходу до наступного пункту.</li>
+            <li>Після введення останнього пункту двічі натисніть Enter або натисніть Enter на порожньому пункті, щоб завершити список.</li>
+        </ol>
+
+        <div class="list-demo">
+            <div class="demo-title">Приклад маркованого списку</div>
+            <ul>
+                <li>Текстовий редактор</li>
+                <li>Графічний редактор</li>
+                <li>Електронні таблиці</li>
+                <li>Система керування базами даних</li>
+            </ul>
+        </div>
+
+        <h3>Як змінити маркер?</h3>
+        <p>
+            Біля кнопки «Маркери» є стрілка для відкриття меню. У ньому можна
+            вибрати інший вигляд маркерів або створити власний символ.
+        </p>
+
+        <ul>
+            <li>звичайна крапка;</li>
+            <li>порожнє коло;</li>
+            <li>квадрат;</li>
+            <li>інший символ із набору символів.</li>
+        </ul>
+
+        <div class="info">
+            Маркер можна змінити для всього списку або для окремого рівня
+            багаторівневого списку.
+        </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="section">
+        <h2>5. Створення нумерованого списку</h2>
+
+        <p>
+            Нумерований список використовують, якщо елементи мають певну
+            послідовність: кроки інструкції, етапи роботи, правила або план.
+        </p>
+
+        <h3>Послідовність створення</h3>
+        <ol>
+            <li>Установіть курсор у потрібне місце документа.</li>
+            <li>На вкладці <strong>Основне</strong> виберіть кнопку <strong>Нумерація</strong>.</li>
+            <li>Введіть перший пункт списку.</li>
+            <li>Натискайте Enter після кожного пункту.</li>
+            <li>Завершіть список подвійним натисканням Enter.</li>
+        </ol>
+
+        <div class="list-demo">
+            <div class="demo-title">Приклад нумерованого списку</div>
+            <ol>
+                <li>Створити новий документ.</li>
+                <li>Ввести потрібний текст.</li>
+                <li>Відформатувати документ.</li>
+                <li>Зберегти документ.</li>
+            </ol>
+        </div>
+
+        <h3>Зміна формату нумерації</h3>
+        <p>У меню кнопки «Нумерація» можна вибрати різні варіанти:</p>
+
+        <div class="cards">
+            <div class="type-card">
+                <h3>Арабські цифри</h3>
+                <div class="list-demo">
+                    <ol>
+                        <li>Перший пункт</li>
+                        <li>Другий пункт</li>
+                        <li>Третій пункт</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="type-card">
+                <h3>Літери</h3>
+                <div class="list-demo">
+                    <ol type="A">
+                        <li>Перший пункт</li>
+                        <li>Другий пункт</li>
+                        <li>Третій пункт</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="type-card">
+                <h3>Римські цифри</h3>
+                <div class="list-demo">
+                    <ol type="I">
+                        <li>Перший пункт</li>
+                        <li>Другий пункт</li>
+                        <li>Третій пункт</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="section">
+        <h2>6. Створення багаторівневого списку</h2>
+
+        <p>
+            Багаторівневий список дає змогу об'єднувати інформацію в групи,
+            підгрупи та підпункти. Він особливо корисний для планів, змісту
+            документів і складних інструкцій.
+        </p>
+
+        <div class="list-demo">
+            <div class="demo-title">Приклад багаторівневого списку</div>
+            <ol>
+                <li>Інформаційні технології
+                    <ol>
+                        <li>Комп'ютерна техніка</li>
+                        <li>Програмне забезпечення</li>
+                    </ol>
+                </li>
+                <li>Комп'ютерні мережі
+                    <ol>
+                        <li>Локальні мережі</li>
+                        <li>Глобальні мережі</li>
+                    </ol>
+                </li>
+                <li>Інформаційна безпека
+                    <ol>
+                        <li>Захист даних</li>
+                        <li>Безпечна робота в мережі</li>
+                    </ol>
+                </li>
+            </ol>
+        </div>
+
+        <h3>Як створити підпункт?</h3>
+
+        <div class="steps">
+            <div class="step">Створіть звичайний нумерований або маркований список.</div>
+            <div class="step">Установіть курсор на початок потрібного пункту.</div>
+            <div class="step">Натисніть клавішу Tab, щоб перемістити пункт на нижчий рівень.</div>
+            <div class="step">Щоб повернути пункт на попередній рівень, використайте Shift + Tab.</div>
+        </div>
+
+        <div class="warning">
+            Якщо клавіша Tab переміщує курсор до наступного елемента документа,
+            можна скористатися кнопками «Збільшити відступ» і «Зменшити відступ»
+            на вкладці «Основне».
+        </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="section">
+        <h2>7. Зміна рівнів та відступів списку</h2>
+
+        <p>
+            Для зручного оформлення списків важливо правильно налаштувати
+            розташування маркерів, номерів і тексту.
+        </p>
+
+        <h3>Основні поняття</h3>
+        <ul>
+            <li><strong>Відступ маркера</strong> — відстань від лівого краю документа до маркера або номера.</li>
+            <li><strong>Відступ тексту</strong> — відстань між маркером або номером і текстом пункту.</li>
+            <li><strong>Рівень списку</strong> — ступінь вкладеності пункту.</li>
+        </ul>
+
+        <div class="list-demo">
+            <div class="demo-title">Схематичне зображення відступів</div>
+            <div style="padding-left:10px;">
+                <p>● Основний пункт</p>
+                <div style="padding-left:35px;">
+                    <p>○ Вкладений пункт</p>
+                    <div style="padding-left:35px;">
+                        <p>▪ Пункт третього рівня</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p>Для налаштування відступів:</p>
+        <ol>
+            <li>Клацніть правою кнопкою миші на маркері або номері.</li>
+            <li>Виберіть пункт «Налаштувати відступи списку» або відповідну команду меню.</li>
+            <li>Задайте положення маркера, відступ тексту та положення після маркера.</li>
+            <li>Підтвердьте зміни.</li>
+        </ol>
+    </section>
+
+    <!-- 8 -->
+    <section class="section">
+        <h2>8. Продовження та перенумерація списку</h2>
+
+        <p>
+            Під час редагування документа іноді потрібно продовжити нумерацію
+            або почати її з нового числа.
+        </p>
+
+        <h3>Продовжити нумерацію</h3>
+        <p>
+            Якщо між частинами списку є текст, Word може автоматично почати
+            нумерацію заново. Щоб продовжити попередню нумерацію, відкрийте
+            контекстне меню номера та виберіть команду продовження нумерації.
+        </p>
+
+        <h3>Почати нумерацію з іншого числа</h3>
+        <ol>
+            <li>Клацніть правою кнопкою миші на номері пункту.</li>
+            <li>Виберіть команду «Задати початкове значення».</li>
+            <li>Укажіть потрібне число.</li>
+            <li>Підтвердьте зміни.</li>
+        </ol>
+
+        <div class="info">
+            Це зручно, коли потрібно створити кілька окремих фрагментів
+            одного нумерованого переліку.
+        </div>
+    </section>
+
+    <!-- 9 -->
+    <section class="section">
+        <h2>9. Перетворення тексту на список</h2>
+
+        <p>
+            Не обов'язково створювати список перед введенням тексту.
+            Можна спочатку набрати звичайні абзаци, а потім перетворити їх
+            на список.
+        </p>
+
+        <h3>Порядок виконання</h3>
+        <ol>
+            <li>Введіть кожен майбутній пункт з нового абзацу.</li>
+            <li>Виділіть усі абзаци, які потрібно перетворити на список.</li>
+            <li>На вкладці «Основне» виберіть потрібний тип списку.</li>
+            <li>За потреби змініть вигляд маркерів або нумерації.</li>
+        </ol>
+
+        <div class="list-demo">
+            <div class="demo-title">Було — звичайні абзаци</div>
+            <p>Монітор</p>
+            <p>Клавіатура</p>
+            <p>Миша</p>
+            <p>Принтер</p>
+        </div>
+
+        <div class="list-demo">
+            <div class="demo-title">Стало — маркований список</div>
             <ul>
                 <li>Монітор</li>
                 <li>Клавіатура</li>
                 <li>Миша</li>
-                <li>Системний блок</li>
+                <li>Принтер</li>
             </ul>
         </div>
-    </div>
+    </section>
 
-    <h3>Які маркери можна використовувати?</h3>
+    <!-- 10 -->
+    <section class="section">
+        <h2>10. Видалення та редагування списків</h2>
 
-    <p>
-        У текстовому редакторі можна вибрати різні позначення:
-    </p>
+        <p>
+            Список можна змінювати так само, як і звичайний текст.
+            Можна додавати, видаляти, переміщувати та редагувати його пункти.
+        </p>
 
-    <div class="columns">
-        <div class="column-card">
-            <h3>Класичні маркери</h3>
-            <ul>
-                <li>Кругла крапка</li>
-                <li>Порожнє коло</li>
-                <li>Квадрат</li>
-            </ul>
+        <table>
+            <tr>
+                <th>Дія</th>
+                <th>Як виконати</th>
+            </tr>
+            <tr>
+                <td>Додати пункт</td>
+                <td>Установити курсор у кінці пункту та натиснути Enter.</td>
+            </tr>
+            <tr>
+                <td>Видалити пункт</td>
+                <td>Видалити текст абзацу або виділити пункт і натиснути Delete.</td>
+            </tr>
+            <tr>
+                <td>Завершити список</td>
+                <td>Двічі натиснути Enter після останнього пункту.</td>
+            </tr>
+            <tr>
+                <td>Змінити рівень</td>
+                <td>Використати Tab або Shift + Tab на початку пункту.</td>
+            </tr>
+            <tr>
+                <td>Змінити вигляд</td>
+                <td>Скористатися меню маркерів або нумерації.</td>
+            </tr>
+            <tr>
+                <td>Видалити формат списку</td>
+                <td>Виділити список і натиснути відповідну кнопку списку.</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- 11 -->
+    <section class="section">
+        <h2>11. Типові помилки під час роботи зі списками</h2>
+
+        <div class="danger">
+            <strong>Помилка 1.</strong> Створення списку за допомогою ручного
+            введення символів «-», «*» або цифр замість використання інструментів
+            форматування.
         </div>
 
-        <div class="column-card">
-            <h3>Інші маркери</h3>
-            <ul style="list-style-type: square;">
-                <li>Квадратні позначення</li>
-            </ul>
-            <ul style="list-style-type: circle;">
-                <li>Порожні кола</li>
-            </ul>
-            <ul style="list-style-type: disc;">
-                <li>Заповнені кола</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="note">
-        <b>Де використовують?</b> Марковані списки зручні для
-        переліку предметів, властивостей, переваг, продуктів,
-        необхідних матеріалів або складових пристрою.
-    </div>
-</section>
-
-<!-- РОЗДІЛ 4 -->
-<section class="section">
-    <h2>4. Нумеровані списки</h2>
-
-    <p>
-        <b>Нумерований список</b> використовують тоді, коли важлива
-        послідовність пунктів. Кожен пункт отримує свій номер.
-    </p>
-
-    <div class="visual">
-        <div class="visual-title">Приклад нумерованого списку</div>
-        <div class="list-demo">
-            <b>Порядок створення документа:</b>
-            <ol>
-                <li>Запустити текстовий редактор.</li>
-                <li>Створити новий документ.</li>
-                <li>Ввести текст.</li>
-                <li>Відформатувати документ.</li>
-                <li>Зберегти файл.</li>
-            </ol>
-        </div>
-    </div>
-
-    <h3>Формати нумерації</h3>
-
-    <p>Для нумерованих списків можна використовувати:</p>
-
-    <div class="columns">
-        <div class="column-card">
-            <b>Арабські цифри</b>
-            <ol>
-                <li>Перший пункт</li>
-                <li>Другий пункт</li>
-                <li>Третій пункт</li>
-            </ol>
+        <div class="danger">
+            <strong>Помилка 2.</strong> Використання пробілів для вирівнювання
+            пунктів. Для цього потрібно застосовувати налаштування відступів.
         </div>
 
-        <div class="column-card">
-            <b>Літери</b>
-            <ol type="A">
-                <li>Перший пункт</li>
-                <li>Другий пункт</li>
-                <li>Третій пункт</li>
-            </ol>
+        <div class="danger">
+            <strong>Помилка 3.</strong> Надмірна кількість рівнів вкладеності,
+            через що структура списку стає складною для сприйняття.
         </div>
 
-        <div class="column-card">
-            <b>Римські цифри</b>
-            <ol type="I">
-                <li>Перший пункт</li>
-                <li>Другий пункт</li>
-                <li>Третій пункт</li>
-            </ol>
+        <div class="danger">
+            <strong>Помилка 4.</strong> Змішування різних стилів маркерів
+            без логічної потреби.
         </div>
 
-        <div class="column-card">
-            <b>Малі літери</b>
-            <ol type="a">
-                <li>Перший пункт</li>
-                <li>Другий пункт</li>
-                <li>Третій пункт</li>
-            </ol>
+        <div class="success">
+            **Як правильно?** Використовуйте вбудовані інструменти списків,
+            дотримуйтеся єдиного стилю оформлення та створюйте зрозумілу
+            структуру документа.
         </div>
-    </div>
+    </section>
 
-    <div class="note">
-        <b>Де використовують?</b> Нумеровані списки зручні для
-        інструкцій, рецептів, алгоритмів, правил, етапів виконання
-        роботи та послідовності дій.
-    </div>
-</section>
+    <!-- 12 -->
+    <section class="section">
+        <h2>12. Корисні клавіші та комбінації</h2>
 
-<!-- РОЗДІЛ 5 -->
-<section class="section">
-    <h2>5. Багаторівневі списки</h2>
+        <table>
+            <tr>
+                <th>Клавіша або комбінація</th>
+                <th>Призначення</th>
+            </tr>
+            <tr>
+                <td><kbd>Enter</kbd></td>
+                <td>Створити наступний пункт списку.</td>
+            </tr>
+            <tr>
+                <td><kbd>Enter</kbd> двічі</td>
+                <td>Завершити список.</td>
+            </tr>
+            <tr>
+                <td><kbd>Tab</kbd></td>
+                <td>Перемістити пункт на нижчий рівень.</td>
+            </tr>
+            <tr>
+                <td><kbd>Shift</kbd> + <kbd>Tab</kbd></td>
+                <td>Повернути пункт на вищий рівень.</td>
+            </tr>
+            <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td>
+                <td>Скасувати останню дію.</td>
+            </tr>
+            <tr>
+                <td><kbd>Ctrl</kbd> + <kbd>A</kbd></td>
+                <td>Виділити весь текст документа.</td>
+            </tr>
+        </table>
 
-    <p>
-        <b>Багаторівневий список</b> — це список, який містить
-        основні пункти та підпункти. Він дає змогу відображати
-        структуру складної інформації.
-    </p>
-
-    <div class="visual">
-        <div class="visual-title">Приклад багаторівневого списку</div>
-        <div class="list-demo">
-            <b>1. Комп'ютерна техніка</b>
-            <ol>
-                <li>
-                    Пристрої введення
-                    <ul>
-                        <li>Клавіатура</li>
-                        <li>Миша</li>
-                        <li>Сканер</li>
-                    </ul>
-                </li>
-                <li>
-                    Пристрої виведення
-                    <ul>
-                        <li>Монітор</li>
-                        <li>Принтер</li>
-                        <li>Колонки</li>
-                    </ul>
-                </li>
-                <li>
-                    Пристрої зберігання
-                    <ul>
-                        <li>Флешнакопичувач</li>
-                        <li>Жорсткий диск</li>
-                    </ul>
-                </li>
-            </ol>
+        <div class="warning">
+            Дія клавіш Tab і Shift + Tab може залежати від положення курсора
+            та налаштувань документа. Якщо Tab не змінює рівень списку,
+            скористайтеся кнопками зміни відступу.
         </div>
-    </div>
+    </section>
 
-    <p>
-        У багаторівневому списку кожен наступний рівень має більший
-        відступ від лівого краю. Завдяки цьому легко зрозуміти,
-        які пункти належать до основного пункту.
-    </p>
+    <!-- 13 -->
+    <section class="section">
+        <h2>13. Інтерактивний конструктор списків</h2>
 
-    <div class="success">
-        <b>Приклад використання:</b> план доповіді, зміст документа,
-        структура навчального предмета, класифікація пристроїв,
-        розділи та підрозділи.
-    </div>
-</section>
+        <p>
+            Спробуйте самостійно створити список, змінити його тип та
+            переглянути результат. Введіть власні пункти або скористайтеся
+            запропонованими прикладами.
+        </p>
 
-<!-- РОЗДІЛ 6 -->
-<section class="section">
-    <h2>6. Як створити список у Microsoft Word?</h2>
+        <div class="interactive">
+            <h3>Створи власний список</h3>
 
-    <p>
-        Створити список можна за допомогою інструментів на вкладці
-        <b>Основне</b> (Home).
-    </p>
-
-    <div class="visual">
-        <div class="visual-title">Основні інструменти списків</div>
-
-        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-            <div style="background:white;border:1px solid #ccd8e5;padding:16px 22px;border-radius:9px;text-align:center;min-width:125px;">
-                <div style="font-size:25px;color:#246db0;">• ≡</div>
-                <b>Маркери</b>
+            <div class="control-group">
+                <label for="listType">Тип списку:</label>
+                <select id="listType">
+                    <option value="ul">Маркований список</option>
+                    <option value="ol">Нумерований список</option>
+                    <option value="alpha">Нумерація літерами (А, Б, В)</option>
+                    <option value="roman">Римська нумерація</option>
+                </select>
             </div>
 
-            <div style="background:white;border:1px solid #ccd8e5;padding:16px 22px;border-radius:9px;text-align:center;min-width:125px;">
-                <div style="font-size:25px;color:#246db0;">1. ≡</div>
-                <b>Нумерація</b>
+            <div class="control-group">
+                <label for="listItems">Пункти списку (кожен з нового рядка):</label>
+                <textarea id="listItems" rows="6" style="width:100%; max-width:650px; padding:12px; border:1px solid #cbd5e1; border-radius:9px; font-family:Arial; font-size:15px;">Комп'ютер
+Монітор
+Клавіатура
+Миша
+Принтер</textarea>
             </div>
 
-            <div style="background:white;border:1px solid #ccd8e5;padding:16px 22px;border-radius:9px;text-align:center;min-width:125px;">
-                <div style="font-size:25px;color:#246db0;">1.1 ≡</div>
-                <b>Багаторівневий</b>
-            </div>
-        </div>
-    </div>
+            <button onclick="createList()">Створити список</button>
+            <button class="secondary" onclick="loadExample()">Завантажити приклад</button>
+            <button class="secondary" onclick="clearList()">Очистити</button>
 
-    <h3>Створення маркованого списку</h3>
-
-    <ol class="steps">
-        <li>Встановити курсор у місце документа, де потрібно створити список.</li>
-        <li>Відкрити вкладку <b>Основне</b>.</li>
-        <li>У групі <b>Абзац</b> натиснути кнопку <b>Маркери</b>.</li>
-        <li>Вибрати потрібний вигляд маркера.</li>
-        <li>Ввести текст першого пункту.</li>
-        <li>Натиснути Enter для переходу до наступного пункту.</li>
-        <li>Для завершення списку двічі натиснути Enter або натиснути Enter у порожньому пункті.</li>
-    </ol>
-
-    <h3>Створення нумерованого списку</h3>
-
-    <ol class="steps">
-        <li>Встановити курсор у потрібне місце документа.</li>
-        <li>На вкладці <b>Основне</b> знайти групу <b>Абзац</b>.</li>
-        <li>Натиснути кнопку <b>Нумерація</b>.</li>
-        <li>Вибрати формат нумерації.</li>
-        <li>Ввести текст пунктів, натискаючи Enter після кожного.</li>
-        <li>Завершити список подвійним натисканням Enter.</li>
-    </ol>
-
-    <div class="note">
-        <b>Порада.</b> Список можна створити і швидше: введіть
-        символ маркера або номер на початку нового абзацу,
-        поставте пробіл і почніть вводити текст. Word може
-        автоматично перетворити його на список.
-    </div>
-</section>
-
-<!-- РОЗДІЛ 7 -->
-<section class="section">
-    <h2>7. Зміна вигляду маркерів і нумерації</h2>
-
-    <p>
-        У Microsoft Word можна змінювати не лише текст пунктів,
-        а й вигляд позначень списку.
-    </p>
-
-    <h3>Для маркованого списку можна:</h3>
-
-    <ul>
-        <li>вибрати інший символ маркера;</li>
-        <li>використати спеціальний символ;</li>
-        <li>змінити колір маркера;</li>
-        <li>змінити його розмір;</li>
-        <li>налаштувати положення маркера.</li>
-    </ul>
-
-    <h3>Для нумерованого списку можна:</h3>
-
-    <ul>
-        <li>змінити арабські цифри на літери;</li>
-        <li>вибрати римські цифри;</li>
-        <li>змінити початковий номер;</li>
-        <li>налаштувати формат номера;</li>
-        <li>змінити розташування номера.</li>
-    </ul>
-
-    <div class="example">
-        <div class="example-title">Приклад різного оформлення:</div>
-
-        <div class="columns">
-            <div>
-                <b>Звичайний варіант</b>
+            <div class="preview" id="listPreview">
+                <h4>Результат:</h4>
                 <ul>
-                    <li>Перший пункт</li>
-                    <li>Другий пункт</li>
+                    <li>Комп'ютер</li>
+                    <li>Монітор</li>
+                    <li>Клавіатура</li>
+                    <li>Миша</li>
+                    <li>Принтер</li>
                 </ul>
             </div>
 
-            <div>
-                <b>Інший маркер</b>
-                <ul style="list-style-type:square;">
-                    <li>Перший пункт</li>
-                    <li>Другий пункт</li>
-                </ul>
-            </div>
+            <div class="result-message" id="listMessage"></div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- РОЗДІЛ 8 -->
-<section class="section">
-    <h2>8. Відступи та розташування пунктів</h2>
+    <!-- 14 -->
+    <section class="section">
+        <h2>14. Мініпрактикум у Word</h2>
 
-    <p>
-        Відступи допомагають правильно розташувати маркери,
-        номери та текст пунктів. Завдяки ним список виглядає
-        охайно та має чітку структуру.
-    </p>
+        <p>
+            Виконайте завдання, використовуючи інструменти створення списків.
+        </p>
 
-    <div class="visual">
-        <div class="visual-title">Як розташовуються елементи списку</div>
-
-        <div style="background:white;border:1px solid #d5e0ea;padding:22px;border-radius:9px;">
-            <div style="margin-left:15px;border-left:2px dashed #e1a63a;padding-left:18px;">
-                <span style="color:#bd8121;font-weight:bold;">Маркер</span>
-                <div style="margin-left:45px;border-left:2px dashed #438bd0;padding-left:18px;">
-                    <span style="color:#2674b9;font-weight:bold;">Текст пункту</span>
-                    <p style="margin:5px 0 0;">Приклад тексту списку, який може займати кілька рядків.</p>
-                </div>
-            </div>
+        <div class="practice-task">
+            <strong>Завдання 1. Маркований список</strong>
+            <p>
+                Створіть список із п'яти предметів, які є у вашому навчальному
+                кабінеті. Використайте маркований список. Змініть стандартний
+                маркер на інший символ.
+            </p>
         </div>
-    </div>
 
-    <p>У Word можна налаштувати:</p>
-
-    <ul>
-        <li><b>Положення маркера</b> — відстань від лівого краю сторінки.</li>
-        <li><b>Відступ тексту</b> — відстань між маркером і текстом.</li>
-        <li><b>Відступ абзацу</b> — положення всього пункту.</li>
-        <li><b>Міжрядковий інтервал</b> — відстань між рядками тексту.</li>
-    </ul>
-
-    <div class="note">
-        Для налаштування відступів можна скористатися маркерами
-        на горизонтальній лінійці або параметрами абзацу.
-    </div>
-</section>
-
-<!-- РОЗДІЛ 9 -->
-<section class="section">
-    <h2>9. Багаторівнева нумерація та її налаштування</h2>
-
-    <p>
-        Багаторівневий список дає змогу створювати структуру
-        з кількох рівнів вкладеності.
-    </p>
-
-    <div class="visual">
-        <div class="visual-title">Приклад структури документа</div>
-
-        <div class="list-demo">
-            <b>1. Основи інформатики</b>
-            <ol>
-                <li>
-                    Інформація
-                    <ol type="a">
-                        <li>Поняття інформації</li>
-                        <li>Властивості інформації</li>
-                    </ol>
-                </li>
-                <li>
-                    Комп'ютер
-                    <ol type="a">
-                        <li>Апаратне забезпечення</li>
-                        <li>Програмне забезпечення</li>
-                    </ol>
-                </li>
-            </ol>
-            <b>2. Робота з документами</b>
-            <ol>
-                <li>Створення документа</li>
-                <li>Форматування документа</li>
-            </ol>
+        <div class="practice-task">
+            <strong>Завдання 2. Нумерований список</strong>
+            <p>
+                Створіть інструкцію «Як зберегти документ». Запишіть не менше
+                п'яти послідовних дій. Використайте нумерований список.
+            </p>
         </div>
-    </div>
 
-    <p>
-        Щоб створити підпункт, зазвичай використовують кнопку
-        <b>Збільшити відступ</b> у групі «Абзац» або клавішу Tab
-        на початку пункту списку.
-    </p>
+        <div class="practice-task">
+            <strong>Завдання 3. Багаторівневий список</strong>
+            <p>
+                Створіть список «Види програмного забезпечення».
+                Передбачте щонайменше три основні пункти та по два підпункти
+                для кожного.
+            </p>
+        </div>
 
-    <p>
-        Для повернення на попередній рівень використовують кнопку
-        <b>Зменшити відступ</b> або комбінацію Shift + Tab.
-    </p>
+        <div class="practice-task">
+            <strong>Завдання 4. Редагування</strong>
+            <p>
+                Створіть список із шести пунктів. Перемістіть два пункти
+                на нижчий рівень, змініть вигляд маркерів та налаштуйте відступи.
+            </p>
+        </div>
 
-    <div class="success">
-        <b>Важливо!</b> Рівні списку повинні відображати логічний
-        зв'язок між основними пунктами та їхніми підпунктами.
-    </div>
-</section>
+        <div class="practice-task">
+            <strong>Завдання 5. Самостійна робота</strong>
+            <p>
+                Створіть фрагмент документа «Правила безпечної роботи
+                за комп'ютером». Використайте маркований і нумерований
+                списки, а також один багаторівневий список.
+            </p>
+        </div>
+    </section>
 
-<!-- РОЗДІЛ 10 -->
-<section class="section">
-    <h2>10. Перетворення тексту на список</h2>
+    <!-- 15 -->
+    <section class="section">
+        <h2>15. Перевір себе</h2>
 
-    <p>
-        Якщо в документі вже є перелік, його можна швидко
-        перетворити на маркований або нумерований список.
-    </p>
+        <p>
+            Дайте відповіді на запитання та перевірте, наскільки добре
+            ви засвоїли матеріал.
+        </p>
 
-    <div class="example">
-        <div class="example-title">Було — звичайний текст:</div>
-        Монітор<br>
-        Клавіатура<br>
-        Миша<br>
-        Принтер
-    </div>
+        <div class="quiz-question">
+            <p>1. Який список використовують, коли порядок елементів не має значення?</p>
+            <label><input type="radio" name="q1" value="a"> Нумерований</label>
+            <label><input type="radio" name="q1" value="b"> Маркований</label>
+            <label><input type="radio" name="q1" value="c"> Багаторівневий</label>
+        </div>
 
-    <div class="example">
-        <div class="example-title">Стало — маркований список:</div>
+        <div class="quiz-question">
+            <p>2. Де розташовані основні інструменти для створення списків?</p>
+            <label><input type="radio" name="q2" value="a"> На вкладці «Вставлення»</label>
+            <label><input type="radio" name="q2" value="b"> На вкладці «Макет»</label>
+            <label><input type="radio" name="q2" value="c"> На вкладці «Основне» у групі «Абзац»</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>3. Яка клавіша зазвичай створює наступний пункт списку?</p>
+            <label><input type="radio" name="q3" value="a"> Enter</label>
+            <label><input type="radio" name="q3" value="b"> Esc</label>
+            <label><input type="radio" name="q3" value="c"> Ctrl</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>4. Для чого використовують багаторівневі списки?</p>
+            <label><input type="radio" name="q4" value="a"> Для зміни кольору тексту</label>
+            <label><input type="radio" name="q4" value="b"> Для створення вкладених пунктів і підпунктів</label>
+            <label><input type="radio" name="q4" value="c"> Для вставлення зображень</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>5. Яка комбінація клавіш дає змогу повернути пункт на вищий рівень списку?</p>
+            <label><input type="radio" name="q5" value="a"> Ctrl + Enter</label>
+            <label><input type="radio" name="q5" value="b"> Alt + Enter</label>
+            <label><input type="radio" name="q5" value="c"> Shift + Tab</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>6. Як правильно перетворити звичайні абзаци на список?</p>
+            <label><input type="radio" name="q6" value="a"> Виділити абзаци та застосувати потрібний тип списку</label>
+            <label><input type="radio" name="q6" value="b"> Додати багато пробілів</label>
+            <label><input type="radio" name="q6" value="c"> Змінити розмір сторінки</label>
+        </div>
+
+        <div class="quiz-question">
+            <p>7. Як завершити введення списку?</p>
+            <label><input type="radio" name="q7" value="a"> Натиснути Ctrl + S</label>
+            <label><input type="radio" name="q7" value="b"> Двічі натиснути Enter після останнього пункту</label>
+            <label><input type="radio" name="q7" value="c"> Натиснути клавішу Shift</label>
+        </div>
+
+        <button onclick="checkQuiz()">Перевірити відповіді</button>
+        <button class="secondary" onclick="resetQuiz()">Пройти ще раз</button>
+
+        <div class="quiz-result" id="quizResult"></div>
+    </section>
+
+    <!-- 16 -->
+    <section class="section">
+        <h2>16. Підсумок</h2>
+
+        <p>Після опрацювання теми ви повинні вміти:</p>
+
         <ul>
-            <li>Монітор</li>
-            <li>Клавіатура</li>
-            <li>Миша</li>
-            <li>Принтер</li>
+            <li>пояснювати призначення списків у текстовому документі;</li>
+            <li>розрізняти марковані, нумеровані та багаторівневі списки;</li>
+            <li>створювати списки за допомогою інструментів Word;</li>
+            <li>змінювати вигляд маркерів і нумерації;</li>
+            <li>додавати та видаляти пункти списку;</li>
+            <li>змінювати рівні вкладеності та відступи;</li>
+            <li>перетворювати звичайний текст на список.</li>
         </ul>
-    </div>
 
-    <h3>Як це зробити?</h3>
+        <div class="success">
+            **Головна думка:** правильно оформлені списки допомагають
+            структурувати інформацію, роблять документ охайним і полегшують
+            його сприйняття.
+        </div>
+    </section>
 
-    <ol class="steps">
-        <li>Кожен пункт переліку розмістити з нового абзацу.</li>
-        <li>Виділити всі абзаци, які потрібно перетворити на список.</li>
-        <li>На вкладці Основне натиснути кнопку Маркери або Нумерація.</li>
-        <li>Вибрати потрібний формат.</li>
-    </ol>
-
-    <div class="note">
-        Якщо потрібно повернути список до звичайного тексту,
-        виділіть його та повторно натисніть кнопку списку,
-        щоб вимкнути відповідне оформлення.
-    </div>
-</section>
-
-<!-- РОЗДІЛ 11 -->
-<section class="section">
-    <h2>11. Корисні клавіатурні комбінації</h2>
-
-    <p>
-        Деякі операції зі списками можна виконувати швидше
-        за допомогою клавіатури.
-    </p>
-
-    <table>
-        <tr>
-            <th>Клавіші</th>
-            <th>Дія</th>
-        </tr>
-        <tr>
-            <td><span class="code">Enter</span></td>
-            <td>Перехід до наступного пункту списку.</td>
-        </tr>
-        <tr>
-            <td><span class="code">Enter</span> двічі</td>
-            <td>Завершення списку.</td>
-        </tr>
-        <tr>
-            <td><span class="code">Tab</span></td>
-            <td>Створення вкладеного рівня списку в сумісному режимі.</td>
-        </tr>
-        <tr>
-            <td><span class="code">Shift + Tab</span></td>
-            <td>Повернення на попередній рівень списку.</td>
-        </tr>
-        <tr>
-            <td><span class="code">Ctrl + Z</span></td>
-            <td>Скасування останньої дії.</td>
-        </tr>
-        <tr>
-            <td><span class="code">Ctrl + A</span></td>
-            <td>Виділення всього документа.</td>
-        </tr>
-    </table>
-
-    <div class="note">
-        У різних версіях Word деякі команди можуть працювати
-        по-різному. Наприклад, клавіша Tab може вставляти
-        символ табуляції, якщо курсор не перебуває на початку
-        пункту списку.
-    </div>
-</section>
-
-<!-- РОЗДІЛ 12 -->
-<section class="section">
-    <h2>12. Типові помилки під час роботи зі списками</h2>
-
-    <table>
-        <tr>
-            <th>Помилка</th>
-            <th>Як правильно?</th>
-        </tr>
-        <tr>
-            <td>Набирати маркери вручну за допомогою символів.</td>
-            <td>Використовувати вбудовані інструменти списків.</td>
-        </tr>
-        <tr>
-            <td>Змінювати номери вручну.</td>
-            <td>Використовувати автоматичну нумерацію.</td>
-        </tr>
-        <tr>
-            <td>Створювати підпункти за допомогою великої кількості пробілів.</td>
-            <td>Використовувати команди збільшення та зменшення відступу.</td>
-        </tr>
-        <tr>
-            <td>Використовувати різні маркери без потреби.</td>
-            <td>Дотримуватися єдиного стилю оформлення.</td>
-        </tr>
-        <tr>
-            <td>Розміщувати всі пункти в одному абзаці.</td>
-            <td>Кожен пункт списку вводити з нового рядка.</td>
-        </tr>
-    </table>
-
-    <div class="danger">
-        <b>Зверніть увагу!</b> Не варто створювати список за допомогою
-        символів «•», «-» або цифр, набраних вручну. У такому разі
-        редактор не сприйматиме його як справжній список, і автоматичне
-        форматування буде недоступним.
-    </div>
-</section>
-
-<!-- ПІДСУМОК -->
-<section class="section">
-    <h2>13. Підсумок</h2>
-
-    <p>Після вивчення цієї теми потрібно знати:</p>
-
-    <ul>
-        <li>що таке список і для чого його використовують;</li>
-        <li>чим відрізняються марковані та нумеровані списки;</li>
-        <li>що таке багаторівневий список;</li>
-        <li>як створювати списки в Microsoft Word;</li>
-        <li>як змінювати вигляд маркерів і нумерації;</li>
-        <li>як налаштовувати відступи та рівні списку;</li>
-        <li>як перетворювати звичайний текст на список.</li>
-    </ul>
-
-    <div class="success">
-        <b>Головна думка:</b> правильно оформлені списки допомагають
-        структурувати інформацію, полегшують читання документа
-        та роблять його більш зрозумілим і професійним.
-    </div>
-</section>
-
-<div class="nav">
-    <a href="text-theory.html">← Повернутися до теоретичних матеріалів</a>
-</div>
-
-<footer>
-    Інтерактивні матеріали з інформатики
-</footer>
+    <footer class="footer">
+        Навчальні матеріали з текстового редактора
+    </footer>
 
 </div>
+
+<script>
+// ==========================================
+// ІНТЕРАКТИВНИЙ КОНСТРУКТОР СПИСКІВ
+// ==========================================
+
+function createList() {
+    const type = document.getElementById("listType").value;
+    const text = document.getElementById("listItems").value;
+    const preview = document.getElementById("listPreview");
+    const message = document.getElementById("listMessage");
+
+    const items = text.split("\n")
+        .map(item => item.trim())
+        .filter(item => item.length > 0);
+
+    if (items.length === 0) {
+        preview.innerHTML = "<h4>Результат:</h4><p>Спочатку введіть пункти списку.</p>";
+        message.textContent = "";
+        return;
+    }
+
+    let list;
+
+    if (type === "ul") {
+        list = document.createElement("ul");
+    } else {
+        list = document.createElement("ol");
+
+        if (type === "alpha") {
+            list.style.listStyleType = "upper-alpha";
+        }
+
+        if (type === "roman") {
+            list.style.listStyleType = "upper-roman";
+        }
+    }
+
+    items.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+    });
+
+    preview.innerHTML = "<h4>Результат:</h4>";
+    preview.appendChild(list);
+
+    message.textContent = "Список успішно створено! Кількість пунктів: " + items.length + ".";
+    message.style.color = "#16845b";
+}
+
+function loadExample() {
+    document.getElementById("listItems").value =
+        "Підготовка документа\nВведення тексту\nФорматування\nПеревірка\nЗбереження документа";
+
+    document.getElementById("listType").value = "ol";
+    createList();
+}
+
+function clearList() {
+    document.getElementById("listItems").value = "";
+    document.getElementById("listPreview").innerHTML =
+        "<h4>Результат:</h4><p>Тут з'явиться ваш список.</p>";
+    document.getElementById("listMessage").textContent = "";
+}
+
+
+// ==========================================
+// ПЕРЕВІРКА ТЕСТУ
+// ==========================================
+
+function checkQuiz() {
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "b",
+        q5: "c",
+        q6: "a",
+        q7: "b"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (let q in answers) {
+        const selected = document.querySelector(
+            'input[name="' + q + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "block";
+
+    if (unanswered > 0) {
+        result.style.background = "#fff5e5";
+        result.style.color = "#9a5a0a";
+        result.textContent =
+            "Ви відповіли не на всі запитання. Залишилося: " + unanswered + ".";
+        return;
+    }
+
+    let grade = "";
+
+    if (score === 7) {
+        grade = "Чудовий результат! Ви відмінно засвоїли тему.";
+    } else if (score >= 5) {
+        grade = "Гарний результат! Основні поняття засвоєно.";
+    } else if (score >= 3) {
+        grade = "Непогано, але варто повторити матеріал.";
+    } else {
+        grade = "Рекомендуємо ще раз опрацювати теоретичний матеріал.";
+    }
+
+    result.style.background = score >= 5 ? "#e8f7f0" : "#fff5e5";
+    result.style.color = score >= 5 ? "#16845b" : "#9a5a0a";
+
+    result.innerHTML =
+        "Ваш результат: " + score + " із 7.<br>" + grade;
+}
+
+function resetQuiz() {
+    document.querySelectorAll('.quiz-question input').forEach(input => {
+        input.checked = false;
+    });
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "none";
+    result.textContent = "";
+}
+</script>
+
 </body>
 </html>
-
