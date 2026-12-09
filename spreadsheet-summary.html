@@ -1,1 +1,1407 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Підсумковий тест — Електронні таблиці</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: #e8eef7;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+h1, h2, h3 {
+    color: #ffffff;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #a9bad0;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #10233d;
+    border: 1px solid #263e5d;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0 15px;
+    border: 1px solid #49617f;
+    border-radius: 8px;
+    background: #071426;
+    color: white;
+    font-size: 16px;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    background: #3182ce;
+    color: white;
+    margin: 5px 4px 5px 0;
+}
+
+button:hover {
+    background: #2563a5;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.secondary {
+    background: #334b68;
+}
+
+.question {
+    background: #142b47;
+    border: 1px solid #304966;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.question h3 {
+    margin-top: 0;
+    font-size: 17px;
+}
+
+.qtype {
+    display: inline-block;
+    background: #24486e;
+    color: #d8eaff;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    margin: 7px 0;
+    background: #0b1d33;
+    border: 1px solid #29425e;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: normal;
+}
+
+.option:hover {
+    border-color: #5a9de0;
+}
+
+.option input {
+    width: auto;
+    margin: 3px 0 0;
+    flex-shrink: 0;
+}
+
+.visual {
+    background: #eaf0f8;
+    color: #17263a;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 12px 0;
+    overflow: hidden;
+}
+
+.visual-slide {
+    background: white;
+    color: #1b2b45;
+    min-height: 145px;
+    padding: 18px;
+    border-radius: 6px;
+    text-align: center;
+    border: 1px solid #cbd5e1;
+}
+
+.visual-slide h2 {
+    color: #174c83;
+    margin: 8px 0;
+}
+
+.visual-slide p {
+    color: #334155;
+}
+
+.visual-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.visual-box {
+    flex: 1;
+    min-height: 55px;
+    padding: 10px;
+    background: #dbeafe;
+    color: #17365d;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 13px;
+}
+
+.visual-dark {
+    background: #14233c;
+    color: white;
+}
+
+.visual-dark h2,
+.visual-dark p {
+    color: white;
+}
+
+.visual-dark .visual-box {
+    background: #29496d;
+    color: white;
+}
+
+.progress-wrap {
+    background: #263e5d;
+    height: 12px;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress {
+    height: 100%;
+    width: 0;
+    background: #38a169;
+    transition: width .2s;
+}
+
+.top-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: #b8c8dc;
+}
+
+.hidden {
+    display: none;
+}
+
+.small {
+    color: #a9bad0;
+    font-size: 13px;
+}
+
+.status {
+    margin-top: 15px;
+    color: #9ed6ff;
+    font-weight: bold;
+}
+
+.completion {
+    text-align: center;
+    padding: 25px;
+}
+
+.completion h2 {
+    color: #68d391;
+}
+
+footer {
+    text-align: center;
+    color: #8297b1;
+    font-size: 13px;
+    margin: 25px 0 10px;
+}
+
+@media(max-width: 650px) {
+    body {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    .visual-row {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>Підсумковий тест</h1>
+<div class="subtitle">
+Тема: Електронні таблиці · 48 запитань
+</div>
+
+<!-- РЕЄСТРАЦІЯ -->
+
+<div class="card" id="registration">
+
+    <h2>Дані учня</h2>
+
+    <label for="surname">Прізвище</label>
+    <input id="surname" type="text" placeholder="Введіть прізвище">
+
+    <label for="firstname">Ім’я</label>
+    <input id="firstname" type="text" placeholder="Введіть ім’я">
+
+    <label for="className">Клас</label>
+    <select id="className">
+        <option value="">Оберіть клас</option>
+        <option>9-Б</option>
+        <option>10-У</option>
+        <option>10-К</option>
+        <option>10-А/П</option>
+        <option>10-П/П</option>
+        <option>10-Т/П</option>
+        <option>11-А</option>
+        <option>11-І</option>
+        <option>11-К</option>
+        <option>11-У</option>
+        <option>11-П</option>
+        <option>11-М</option>
+        <option>11-Х</option>
+        <option>10-Технології</option>
+    </select>
+
+    <button onclick="startTest()">Розпочати тест</button>
+
+    <button class="secondary" onclick="resumeTest()" id="resumeBtn">
+        Продовжити спробу
+    </button>
+
+    <p class="small">
+        Якщо ви вже починали тест на цьому пристрої,
+        можна продовжити збережену спробу.
+    </p>
+
+</div>
+
+<!-- ТЕСТ -->
+
+<div id="testArea" class="hidden">
+
+    <div class="card">
+
+        <div class="top-info">
+            <span id="studentInfo"></span>
+            <span id="progressText">Виконано: 0 / 48</span>
+        </div>
+
+        <div class="progress-wrap">
+            <div class="progress" id="progressBar"></div>
+        </div>
+
+        <p class="small">
+            Оберіть відповідь. У завданнях із кількома відповідями
+            позначте всі правильні варіанти.
+        </p>
+
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="card">
+        <button onclick="finishTest()">Завершити тест</button>
+        <button class="secondary" onclick="saveProgress()">
+            Зберегти відповіді
+        </button>
+    </div>
+
+</div>
+
+<!-- ПОВІДОМЛЕННЯ ПРО ЗАВЕРШЕННЯ -->
+
+<div id="completionArea" class="hidden">
+
+    <div class="card completion">
+        <h2>Тест завершено!</h2>
+        <p>Дякуємо за виконання завдань.</p>
+        <p class="status" id="sendStatus">
+            Надсилаємо результат учителю...
+        </p>
+    </div>
+
+</div>
+
+<footer>Інтерактивні матеріали</footer>
+
+</div>
+
+<script>
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+
+const STORAGE_KEY = "spreadsheetSummary_v1";
+
+const TOTAL = 48;
+const MAX_POINTS = 12;
+const POINTS_PER_QUESTION = 0.25;
+
+let student = {};
+let answers = {};
+let attemptId = "";
+let startedAt = null;
+let finished = false;
+
+/*
+Формати:
+single — одна правильна відповідь
+multi — декілька правильних відповідей
+tf — так / ні
+analysis — аналіз ситуації
+*/
+
+const questions = [
+
+{
+type:"single",
+q:"Що таке електронна таблиця?",
+o:[
+"Документ для зберігання та опрацювання даних у вигляді таблиці",
+"Програма для створення презентацій",
+"Текстовий документ із зображеннями",
+"Засіб для створення вебсторінок"
+],
+a:[0]
+},
+
+{
+type:"single",
+q:"Який об’єкт є основним елементом електронної таблиці?",
+o:["Клітинка","Слайд","Абзац","Сторінка"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Як називається файл сучасної електронної таблиці Microsoft Excel?",
+o:["Книга","Презентація","Проєкт","Слайд"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Яке розширення має файл книги Microsoft Excel за замовчуванням?",
+o:[".xlsx",".docx",".pptx",".txt"],
+a:[0]
+},
+
+{
+type:"multi",
+q:"Які типи даних можна вводити в клітинки електронної таблиці?",
+o:[
+"Текст",
+"Числа",
+"Дати",
+"Лише зображення"
+],
+a:[0,1,2]
+},
+
+{
+type:"single",
+q:"Як називається вертикальна сукупність клітинок електронної таблиці?",
+o:["Стовпець","Рядок","Аркуш","Діапазон"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Як позначаються стовпці в електронній таблиці?",
+o:["Літерами","Лише числами","Римськими цифрами","Спеціальними символами"],
+a:[0]
+},
+
+{
+type:"tf",
+q:"Рядки електронної таблиці позначаються числами.",
+o:["Так","Ні"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Що означає адреса клітинки B5?",
+o:[
+"Клітинка на перетині стовпця B і рядка 5",
+"П'ятий стовпець і другий рядок",
+"Діапазон із п'яти клітинок",
+"Назва аркуша B5"
+],
+a:[0]
+},
+
+{
+type:"single",
+q:"Що таке діапазон клітинок?",
+o:[
+"Сукупність кількох клітинок",
+"Одна назва файла",
+"Назва формули",
+"Окремий стовпець заголовків"
+],
+a:[0]
+},
+
+{
+type:"multi",
+q:"Які дії можна виконувати з клітинками електронної таблиці?",
+o:[
+"Копіювати",
+"Переміщувати",
+"Видаляти вміст",
+"Запускати показ слайдів"
+],
+a:[0,1,2]
+},
+
+{
+type:"single",
+q:"Яким символом зазвичай починається формула в Excel?",
+o:["=","+","#","@"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Який запис є правильною формулою для додавання значень клітинок A1 і B1?",
+o:[
+"=A1+B1",
+"A1+B1",
+"=A1:B1",
+"SUM A1 B1"
+],
+a:[0]
+},
+
+{
+type:"tf",
+q:"Після зміни значення клітинки, на яку посилається формула, результат формули автоматично перераховується.",
+o:["Так","Ні"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Яка функція використовується для обчислення суми чисел?",
+o:["SUM","MAX","MIN","COUNT"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Яка функція знаходить середнє арифметичне значень?",
+o:["AVERAGE","SUM","MIN","MAX"],
+a:[0]
+},
+
+{
+type:"multi",
+q:"Які функції належать до стандартних функцій опрацювання числових даних?",
+o:[
+"SUM",
+"AVERAGE",
+"MAX",
+"PASTE"
+],
+a:[0,1,2]
+},
+
+{
+type:"single",
+q:"Що обчислює функція MAX?",
+o:[
+"Найбільше значення серед аргументів",
+"Найменше значення серед аргументів",
+"Суму всіх значень",
+"Кількість порожніх клітинок"
+],
+a:[0]
+},
+
+{
+type:"single",
+q:"Що обчислює функція MIN?",
+o:[
+"Найменше значення серед аргументів",
+"Найбільше значення серед аргументів",
+"Середнє арифметичне",
+"Кількість символів у тексті"
+],
+a:[0]
+},
+
+{
+type:"single",
+q:"Яка функція використовується для підрахунку кількості клітинок із числовими значеннями?",
+o:["COUNT","SUM","MAX","AVERAGE"],
+a:[0]
+},
+
+{
+type:"tf",
+q:"Формула =SUM(A1:A5) обчислює суму значень у клітинках від A1 до A5 включно.",
+o:["Так","Ні"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Що означає запис A1:A10 у формулі?",
+o:[
+"Діапазон клітинок від A1 до A10",
+"Додавання значень A1 і A10",
+"Ділення A1 на A10",
+"Посилання лише на клітинку A10"
+],
+a:[0]
+},
+
+{
+type:"single",
+q:"Яка адреса є абсолютним посиланням на клітинку A1?",
+o:["$A$1","A1","$A1","A$1"],
+a:[0]
+},
+
+{
+type:"multi",
+q:"Які види адресації клітинок використовують у формулах електронних таблиць?",
+o:[
+"Відносна",
+"Абсолютна",
+"Мішана",
+"Графічна"
+],
+a:[0,1,2]
+},
+
+{
+type:"single",
+q:"Що відбувається з відносним посиланням під час копіювання формули в іншу клітинку?",
+o:[
+"Воно змінюється відповідно до нового розташування формули",
+"Воно завжди залишається незмінним",
+"Воно автоматично видаляється",
+"Воно перетворюється на текст"
+],
+a:[0]
+},
+
+{
+type:"tf",
+q:"У посиланні $A$1 зафіксовано і стовпець, і рядок.",
+o:["Так","Ні"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Що означає посилання A$1?",
+o:[
+"Зафіксовано рядок 1, а стовпець може змінюватися",
+"Зафіксовано стовпець A, а рядок може змінюватися",
+"Зафіксовано і стовпець, і рядок",
+"Це звичайне відносне посилання"
+],
+a:[0]
+},
+
+{
+type:"single",
+q:"Який результат матиме формула =2+3*4?",
+o:["14","20","24","9"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Який результат матиме формула =(2+3)*4?",
+o:["20","14","24","9"],
+a:[0]
+},
+
+{
+type:"multi",
+q:"Які операції можна використовувати у формулах електронних таблиць?",
+o:[
+"Додавання",
+"Віднімання",
+"Множення",
+"Ділення"
+],
+a:[0,1,2,3]
+},
+
+{
+type:"single",
+q:"Для чого використовують форматування клітинок?",
+o:[
+"Для зміни вигляду та способу відображення даних",
+"Для автоматичного видалення формул",
+"Для створення нової книги",
+"Для запуску операційної системи"
+],
+a:[0]
+},
+
+{
+type:"single",
+q:"Який формат клітинки доцільно використати для відображення грошових сум?",
+o:["Грошовий","Відсотковий","Текстовий","Дата"],
+a:[0]
+},
+
+{
+type:"tf",
+q:"Відсотковий формат дає змогу відображати числові значення у вигляді відсотків.",
+o:["Так","Ні"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Для чого призначене умовне форматування?",
+o:[
+"Для автоматичної зміни оформлення клітинок залежно від їх значень",
+"Для створення резервної копії файла",
+"Для видалення аркушів",
+"Для зміни мови програми"
+],
+a:[0]
+},
+
+{
+type:"single",
+q:"Яке призначення сортування даних?",
+o:[
+"Упорядкування даних за певною ознакою",
+"Видалення всіх формул",
+"Зміна кольору всіх клітинок",
+"Об'єднання кількох книг"
+],
+a:[0]
+},
+
+{
+type:"single",
+q:"Для чого використовують фільтрування даних?",
+o:[
+"Для відображення лише записів, що відповідають заданим умовам",
+"Для автоматичного створення діаграм",
+"Для зміни назв стовпців",
+"Для видалення всіх повторюваних значень"
+],
+a:[0]
+},
+
+{
+type:"multi",
+q:"Які можливості надає робота з діаграмами?",
+o:[
+"Наочне подання числових даних",
+"Порівняння значень",
+"Відображення тенденцій",
+"Автоматичне виправлення текстових помилок"
+],
+a:[0,1,2]
+},
+
+{
+type:"single",
+q:"Який тип діаграми найкраще підходить для відображення частин цілого?",
+o:["Кругова","Стовпчаста","Лінійна","Точкова"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Який тип діаграми зручно використовувати для відображення зміни показника з часом?",
+o:["Лінійна","Кругова","Кільцева","Пелюсткова"],
+a:[0]
+},
+
+{
+type:"tf",
+q:"Діаграма може автоматично оновлюватися після зміни даних у пов'язаній таблиці.",
+o:["Так","Ні"],
+a:[0]
+},
+
+{
+type:"single",
+q:"Для чого використовують об'єднання клітинок?",
+o:[
+"Для створення однієї клітинки з кількох суміжних клітинок",
+"Для обчислення суми значень",
+"Для сортування таблиці",
+"Для створення нового аркуша"
+],
+a:[0]
+},
+
+{
+type:"multi",
+q:"Які дії можна виконувати з аркушами книги?",
+o:[
+"Додавати нові аркуші",
+"Перейменовувати аркуші",
+"Видаляти аркуші",
+"Змінювати порядок розташування аркушів"
+],
+a:[0,1,2,3]
+},
+
+{
+type:"single",
+q:"Що потрібно зробити, щоб перейменувати аркуш електронної таблиці?",
+o:[
+"Викликати команду перейменування аркуша",
+"Змінити формулу в клітинці A1",
+"Відкрити панель діаграм",
+"Змінити формат усіх чисел"
+],
+a:[0]
+},
+
+{
+type:"tf",
+q:"Книга електронних таблиць може містити кілька аркушів.",
+o:["Так","Ні"],
+a:[0]
+},
+
+{
+type:"analysis",
+q:"У клітинці A1 записано число 150, а в клітинці B1 — число 50. Яку формулу потрібно записати в C1, щоб знайти суму цих чисел?",
+o:[
+"=A1+B1",
+"=A1-B1",
+"=A1*B1",
+"=A1/B1"
+],
+a:[0]
+},
+
+{
+type:"analysis",
+q:"У клітинках B2, B3, B4 і B5 записані оцінки учня. Яку формулу потрібно використати, щоб знайти середній бал?",
+o:[
+"=AVERAGE(B2:B5)",
+"=SUM(B2:B5)",
+"=MAX(B2:B5)",
+"=COUNT(B2:B5)"
+],
+a:[0]
+},
+
+{
+type:"analysis",
+q:"У таблиці наведено ціни товарів. Потрібно знайти найдорожчий товар. Яку функцію слід використати?",
+o:[
+"MAX",
+"MIN",
+"AVERAGE",
+"COUNT"
+],
+a:[0]
+},
+
+{
+type:"analysis",
+q:"У клітинці C2 записано формулу =A2*$B$1. Її копіюють у клітинку C3. Якою стане формула?",
+o:[
+"=A3*$B$1",
+"=A2*$B$2",
+"=A3*$B$2",
+"=A2*$B$1"
+],
+a:[0]
+},
+
+{
+type:"analysis",
+q:"У таблиці є список учнів із зазначенням класів. Потрібно показати лише учнів 10-А. Який інструмент доцільно використати?",
+o:[
+"Фільтр",
+"Сортування за зростанням",
+"Умовне форматування",
+"Об'єднання клітинок"
+],
+a:[0]
+},
+
+{
+type:"analysis",
+q:"Учень створив таблицю щомісячних витрат і хоче порівняти витрати за різні місяці. Який тип діаграми буде доречним?",
+o:[
+"Стовпчаста діаграма",
+"Кругова діаграма з одним сектором",
+"Декоративна фігура",
+"Текстовий напис"
+],
+a:[0]
+},
+
+{
+type:"analysis",
+q:"У таблиці потрібно виділити всі значення, що перевищують 100. Який інструмент допоможе зробити це автоматично?",
+o:[
+"Умовне форматування",
+"Звичайне сортування",
+"Об'єднання клітинок",
+"Зміна назви аркуша"
+],
+a:[0]
+},
+
+{
+type:"analysis",
+q:"Під час копіювання формули посилання на клітинку з постійним коефіцієнтом змінюється. Як цього уникнути?",
+o:[
+"Використати абсолютне посилання",
+"Видалити формулу",
+"Замінити число текстом",
+"Застосувати сортування"
+],
+a:[0]
+},
+
+{
+type:"analysis",
+q:"У таблиці потрібно підрахувати загальну вартість товарів: кількість товару помножити на ціну за одиницю. Яку формулу доцільно використати, якщо кількість у B2, а ціна в C2?",
+o:[
+"=B2*C2",
+"=B2+C2",
+"=B2-C2",
+"=B2/C2"
+],
+a:[0]
+},
+
+{
+type:"analysis",
+q:"У книзі є кілька аркушів із даними за різні роки. Як найкраще організувати роботу з цими даними?",
+o:[
+"Розмістити дані кожного року на окремому аркуші та надати їм зрозумілі назви",
+"Зберігати всі дані в одній клітинці",
+"Створити окремий файл для кожного рядка",
+"Видалити назви аркушів"
+],
+a:[0]
+}
+
+];
+
+// ПЕРЕВІРКА КІЛЬКОСТІ ЗАПИТАНЬ
+
+if (questions.length !== TOTAL) {
+    console.error("Кількість запитань не дорівнює 48:", questions.length);
+}
+
+// ВІДОБРАЖЕННЯ ЗАПИТАНЬ
+
+function renderQuestions() {
+
+    const box = document.getElementById("questions");
+    box.innerHTML = "";
+
+    questions.forEach((q, i) => {
+
+        const div = document.createElement("div");
+        div.className = "question";
+
+        let typeName = "Одна правильна відповідь";
+        let inputType = "radio";
+
+        if (q.type === "multi") {
+            typeName = "Кілька правильних відповідей";
+            inputType = "checkbox";
+        }
+
+        if (q.type === "tf") {
+            typeName = "Так / Ні";
+        }
+
+        if (q.type === "analysis") {
+            typeName = "Аналіз ситуації";
+        }
+
+        div.innerHTML = `
+            <span class="qtype">${typeName}</span>
+            <h3>${i + 1}. ${q.q}</h3>
+            <div id="options${i}"></div>
+        `;
+
+        const optionsBox = div.querySelector(`#options${i}`);
+
+        q.o.forEach((option, j) => {
+
+            const label = document.createElement("label");
+            label.className = "option";
+
+            const input = document.createElement("input");
+            input.type = inputType;
+            input.name = "q" + i;
+            input.value = j;
+
+            if (q.type === "multi") {
+                input.checked =
+                    Array.isArray(answers[i]) &&
+                    answers[i].includes(j);
+            } else {
+                input.checked = answers[i] === j;
+            }
+
+            input.addEventListener("change", () => {
+
+                if (q.type === "multi") {
+
+                    const selected = [
+                        ...document.querySelectorAll(
+                            `input[name="q${i}"]:checked`
+                        )
+                    ].map(el => Number(el.value));
+
+                    answers[i] = selected;
+
+                } else {
+                    answers[i] = j;
+                }
+
+                updateProgress();
+                saveProgress(false);
+
+            });
+
+            const span = document.createElement("span");
+            span.textContent = option;
+
+            label.appendChild(input);
+            label.appendChild(span);
+
+            optionsBox.appendChild(label);
+
+        });
+
+        box.appendChild(div);
+
+    });
+
+    updateProgress();
+
+}
+
+// РЕЄСТРАЦІЯ ТА СТАРТ
+
+function startTest() {
+
+    const surname =
+        document.getElementById("surname").value.trim();
+
+    const firstname =
+        document.getElementById("firstname").value.trim();
+
+    const className =
+        document.getElementById("className").value;
+
+    if (!surname || !firstname || !className) {
+        alert("Заповніть прізвище, ім’я та оберіть клас.");
+        return;
+    }
+
+    student = {
+        surname,
+        firstname,
+        className
+    };
+
+    answers = {};
+
+    attemptId =
+        "SHEET-" + Date.now() +
+        Math.random().toString(36).slice(2, 7);
+
+    startedAt = Date.now();
+    finished = false;
+
+    openTest();
+    saveProgress(false);
+
+}
+
+// ВІДКРИТТЯ ТЕСТУ
+
+function openTest() {
+
+    document.getElementById("registration")
+        .classList.add("hidden");
+
+    document.getElementById("testArea")
+        .classList.remove("hidden");
+
+    document.getElementById("studentInfo").textContent =
+        student.surname + " " +
+        student.firstname + " · " +
+        student.className;
+
+    renderQuestions();
+
+    window.scrollTo(0, 0);
+
+}
+
+// ПРОДОВЖЕННЯ СПРОБИ
+
+function resumeTest() {
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) {
+        alert("Збереженої спроби не знайдено.");
+        return;
+    }
+
+    try {
+
+        const data = JSON.parse(saved);
+
+        if (!data.student || !data.answers || data.finished) {
+            alert("Немає незавершеної спроби.");
+            return;
+        }
+
+        student = data.student;
+        answers = data.answers || {};
+        attemptId = data.attemptId || "";
+        startedAt = data.startedAt || Date.now();
+        finished = false;
+
+        openTest();
+
+    } catch (e) {
+
+        alert("Не вдалося відновити спробу.");
+
+    }
+
+}
+
+// ЗБЕРЕЖЕННЯ
+
+function saveProgress(showMessage = true) {
+
+    if (!student.surname) return;
+
+    const data = {
+        student,
+        answers,
+        attemptId,
+        startedAt,
+        finished
+    };
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(data)
+    );
+
+    if (showMessage) {
+        alert("Відповіді збережено.");
+    }
+
+}
+
+// КІЛЬКІСТЬ ВІДПОВІДЕЙ
+
+function isAnswered(i) {
+
+    const a = answers[i];
+
+    if (Array.isArray(a)) {
+        return a.length > 0;
+    }
+
+    return a !== undefined && a !== null;
+
+}
+
+// ПРОГРЕС
+
+function updateProgress() {
+
+    const count = questions.filter(
+        (q, i) => isAnswered(i)
+    ).length;
+
+    const percent = count / TOTAL * 100;
+
+    document.getElementById("progressText").textContent =
+        `Виконано: ${count} / ${TOTAL}`;
+
+    document.getElementById("progressBar").style.width =
+        percent + "%";
+
+}
+
+// ПЕРЕВІРКА ВІДПОВІДІ
+
+function isCorrect(q, answer) {
+
+    if (answer === undefined || answer === null) {
+        return false;
+    }
+
+    const selected = Array.isArray(answer)
+        ? [...answer].sort((a,b) => a-b)
+        : [answer];
+
+    const correct = [...q.a].sort((a,b) => a-b);
+
+    if (selected.length !== correct.length) {
+        return false;
+    }
+
+    return selected.every((v, i) => v === correct[i]);
+
+}
+
+// ПІДРАХУНОК БАЛІВ ДЛЯ ЖУРНАЛУ
+
+function calculateScore() {
+
+    let correct = 0;
+
+    questions.forEach((q, i) => {
+
+        if (isCorrect(q, answers[i])) {
+            correct++;
+        }
+
+    });
+
+    return {
+        correct,
+        score: correct * POINTS_PER_QUESTION
+    };
+
+}
+
+// ЗАВЕРШЕННЯ ТЕСТУ
+
+function finishTest() {
+
+    if (finished) return;
+
+    const unanswered = questions.filter(
+        (q, i) => !isAnswered(i)
+    ).length;
+
+    if (unanswered > 0) {
+
+        const confirmFinish = confirm(
+            `Ви не відповіли на ${unanswered} запитань. Завершити тест?`
+        );
+
+        if (!confirmFinish) return;
+
+    }
+
+    finished = true;
+
+    const result = calculateScore();
+
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+            student,
+            answers,
+            attemptId,
+            startedAt,
+            finished: true
+        })
+    );
+
+    // ПРИХОВУЄМО ТЕСТ
+
+    document.getElementById("testArea")
+        .classList.add("hidden");
+
+    // ПОКАЗУЄМО ЛИШЕ ПОВІДОМЛЕННЯ ПРО ЗАВЕРШЕННЯ
+
+    document.getElementById("completionArea")
+        .classList.remove("hidden");
+
+    window.scrollTo(0, 0);
+
+    // НАДСИЛАЄМО РЕЗУЛЬТАТ
+
+    sendResult(result);
+
+}
+
+// НАДСИЛАННЯ РЕЗУЛЬТАТУ
+
+function sendResult(result) {
+
+    const duration = startedAt
+        ? Math.floor((Date.now() - startedAt) / 1000)
+        : "";
+
+    const data = {
+
+        surname: student.surname,
+        firstName: student.firstname,
+        studentClass: student.className,
+
+        exercise: "Підсумковий тест — Електронні таблиці",
+
+        completed: questions.filter(
+            (q, i) => isAnswered(i)
+        ).length,
+
+        total: TOTAL,
+
+        points: result.score,
+        maxPoints: MAX_POINTS,
+
+        score: result.score,
+        maxScore: MAX_POINTS,
+
+        duration: duration,
+        attemptId: attemptId,
+        status: "Завершено",
+
+        answers: answers
+
+    };
+
+    const body = new URLSearchParams();
+
+    body.append("data", JSON.stringify(data));
+
+    const status = document.getElementById("sendStatus");
+
+    status.textContent =
+        "Надсилаємо результат у Google Таблиці...";
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: body
+    })
+
+    .then(() => {
+
+        status.textContent =
+            "Результат надіслано вчителю";
+
+        console.log("Результат надіслано вчителю");
+
+    })
+
+    .catch(error => {
+
+        console.error("Помилка передавання:", error);
+
+        status.textContent =
+            "Не вдалося надіслати запит. Спробуй повідомити вчителя.";
+
+    });
+
+}
+
+// ПЕРЕВІРКА ЗБЕРЕЖЕНОЇ СПРОБИ
+
+window.addEventListener("load", () => {
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (saved) {
+
+        try {
+
+            const data = JSON.parse(saved);
+
+            if (data.student && !data.finished) {
+
+                document.getElementById("resumeBtn")
+                    .style.display = "inline-block";
+
+            } else {
+
+                document.getElementById("resumeBtn")
+                    .style.display = "none";
+
+            }
+
+        } catch (e) {
+
+            document.getElementById("resumeBtn")
+                .style.display = "none";
+
+        }
+
+    } else {
+
+        document.getElementById("resumeBtn")
+            .style.display = "none";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+
