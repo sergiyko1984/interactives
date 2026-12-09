@@ -1,1 +1,1022 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Зображення та графічні об'єкти — Word 2021</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 16px;
+    font-family: Arial, sans-serif;
+    background: #f2f5fa;
+    color: #263445;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    background: linear-gradient(135deg, #1769aa, #3b91d4);
+    color: white;
+    padding: 35px 25px;
+    border-radius: 18px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+}
+
+.header h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+}
+
+.header p {
+    margin: 0;
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.nav a {
+    display: inline-block;
+    text-decoration: none;
+    color: #1769aa;
+    background: white;
+    border: 1px solid #d8e3ef;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.nav a:hover {
+    background: #1769aa;
+    color: white;
+}
+
+.section {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.045);
+}
+
+.section h2 {
+    color: #1769aa;
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e5edf5;
+    font-size: 23px;
+}
+
+.section h3 {
+    color: #245d89;
+    margin-top: 23px;
+}
+
+.note {
+    background: #eaf4ff;
+    border-left: 5px solid #2384cf;
+    padding: 14px 17px;
+    border-radius: 8px;
+    margin: 17px 0;
+}
+
+.warning {
+    background: #fff5df;
+    border-left: 5px solid #e6a12b;
+    padding: 14px 17px;
+    border-radius: 8px;
+    margin: 17px 0;
+}
+
+.success {
+    background: #e9f8ef;
+    border-left: 5px solid #32a66a;
+    padding: 14px 17px;
+    border-radius: 8px;
+    margin: 17px 0;
+}
+
+.path {
+    display: inline-block;
+    background: #e9f1fa;
+    color: #155b91;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin: 3px 2px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin: 18px 0;
+}
+
+.card {
+    background: #f5f8fc;
+    border: 1px solid #dce6f0;
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.card strong {
+    display: block;
+    color: #1769aa;
+    margin-bottom: 7px;
+}
+
+.illustration {
+    background: #f7f9fc;
+    border: 1px solid #dce5ef;
+    border-radius: 13px;
+    padding: 20px;
+    margin: 18px 0;
+    text-align: center;
+}
+
+.fake-ribbon {
+    background: #e9edf3;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.fake-ribbon span {
+    display: inline-block;
+    background: white;
+    padding: 7px 10px;
+    border-radius: 5px;
+    margin: 3px;
+    border: 1px solid #d4dce6;
+}
+
+.fake-page {
+    background: white;
+    border: 1px solid #cbd5e1;
+    width: 230px;
+    min-height: 190px;
+    margin: 12px auto;
+    padding: 17px;
+    box-shadow: 0 3px 9px rgba(0,0,0,0.08);
+    text-align: left;
+}
+
+.fake-picture {
+    width: 115px;
+    height: 75px;
+    background: linear-gradient(145deg, #7dc9e8, #2878b9);
+    border: 3px solid #ffffff;
+    outline: 1px solid #a8b8c8;
+    float: right;
+    margin: 5px;
+    position: relative;
+}
+
+.fake-picture::before {
+    content: "☀";
+    color: #fff5a5;
+    font-size: 23px;
+    position: absolute;
+    right: 12px;
+    top: 3px;
+}
+
+.fake-picture::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    background: #39865a;
+    clip-path: polygon(0 100%, 45% 0, 100% 100%);
+}
+
+.text-lines {
+    height: 7px;
+    background: #d8e0e9;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+.text-lines.short {
+    width: 65%;
+}
+
+.steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+}
+
+.steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 10px 10px 10px 48px;
+    margin: 10px 0;
+    background: #f5f8fc;
+    border-radius: 9px;
+}
+
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 12px;
+    top: 9px;
+    width: 26px;
+    height: 26px;
+    background: #247fc1;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-weight: bold;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    min-width: 520px;
+}
+
+th, td {
+    border: 1px solid #d6e0ea;
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: #eaf3fb;
+    color: #195e91;
+}
+
+.demo-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 15px 0;
+}
+
+button {
+    border: none;
+    background: #247fc1;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #155b91;
+}
+
+.demo-text {
+    max-width: 500px;
+    margin: auto;
+    text-align: left;
+    background: white;
+    padding: 15px;
+    border: 1px solid #dce5ef;
+    border-radius: 9px;
+    min-height: 170px;
+}
+
+.demo-text img {
+    width: 125px;
+    height: 90px;
+    object-fit: cover;
+    border: 3px solid #d5e3f1;
+    margin: 5px 12px 8px 0;
+    float: left;
+}
+
+.demo-text::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+.quiz-question {
+    background: #f6f9fc;
+    padding: 17px;
+    border-radius: 10px;
+    margin: 15px 0;
+    border: 1px solid #dce5ef;
+}
+
+.quiz-question label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+#result {
+    font-weight: bold;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.footer {
+    text-align: center;
+    color: #718096;
+    padding: 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px 9px;
+    }
+
+    .header {
+        padding: 25px 15px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .section h2 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+    <h1>🖼️ Зображення та графічні об'єкти</h1>
+    <p>Теоретичний матеріал з інформатики</p>
+    <p><strong>Microsoft Word 2021</strong></p>
+</header>
+
+<nav class="nav">
+    <a href="text-theory.html">← До всіх тем</a>
+    <a href="text-editor.html">На головну розділу</a>
+</nav>
+
+<!-- 1 -->
+<section class="section">
+<h2>1. Для чого потрібні зображення в текстовому документі?</h2>
+
+<p>Текстовий документ може містити не лише текст, а й різноманітні графічні об'єкти. Вони допомагають зробити інформацію зрозумілішою, наочнішою та цікавішою.</p>
+
+<div class="grid">
+    <div class="card">
+        <strong>📷 Фотографії</strong>
+        Зображення природи, людей, предметів, подій.
+    </div>
+    <div class="card">
+        <strong>🔷 Фігури</strong>
+        Прямокутники, кола, стрілки, лінії та інші об'єкти.
+    </div>
+    <div class="card">
+        <strong>📝 Текстові поля</strong>
+        Окремі блоки тексту, які можна розміщувати в різних місцях сторінки.
+    </div>
+    <div class="card">
+        <strong>📊 Схеми та діаграми</strong>
+        Графічне подання процесів, зв'язків та інформації.
+    </div>
+</div>
+
+<div class="note">
+<strong>Запам'ятай!</strong> У Word 2021 графічні об'єкти можна вставляти, переміщувати, змінювати їхні розміри, оформлення та розташування відносно тексту.
+</div>
+</section>
+
+<!-- 2 -->
+<section class="section">
+<h2>2. Вставлення зображення з комп'ютера</h2>
+
+<p>У Word 2021 можна вставити фотографію або малюнок, збережений на комп'ютері.</p>
+
+<h3>Послідовність дій</h3>
+
+<ol class="steps">
+    <li>Відкрий документ Word 2021.</li>
+    <li>Установи курсор у тому місці документа, де потрібно розмістити зображення.</li>
+    <li>Відкрий вкладку <span class="path">Вставлення</span>.</li>
+    <li>У групі «Ілюстрації» натисни кнопку <span class="path">Зображення</span>.</li>
+    <li>Вибери команду <span class="path">Цей пристрій</span>.</li>
+    <li>Знайди потрібний файл на комп'ютері та натисни «Вставити».</li>
+</ol>
+
+<div class="illustration">
+    <div class="fake-ribbon">
+        <strong>Вкладка Вставлення</strong><br>
+        <span>Титульна сторінка</span>
+        <span>Таблиця</span>
+        <span style="background:#d7ebff;border-color:#3987c2;">🖼 Зображення</span>
+        <span>Фігури</span>
+        <span>Діаграма</span>
+    </div>
+    <p><strong>Приклад розташування команди на стрічці Word</strong></p>
+</div>
+
+<div class="warning">
+У різних мовних версіях Word назви окремих команд можуть трохи відрізнятися. У Word 2021 українською шукай вкладку «Вставлення» та команду «Зображення».
+</div>
+</section>
+
+<!-- 3 -->
+<section class="section">
+<h2>3. Зміна розмірів зображення</h2>
+
+<p>Після вставлення зображення його можна збільшити або зменшити.</p>
+
+<ol class="steps">
+    <li>Клацни лівою кнопкою миші на зображенні.</li>
+    <li>Навколо нього з'являться маркери зміни розміру.</li>
+    <li>Перетягни кутовий маркер, щоб змінити розмір зображення зі збереженням пропорцій.</li>
+    <li>За потреби відкрий вкладку <span class="path">Формат рисунка</span>.</li>
+    <li>У групі «Розмір» можна вказати точну висоту та ширину.</li>
+</ol>
+
+<div class="note">
+<strong>Порада:</strong> Для збереження пропорцій краще використовувати саме кутові маркери, а не маркери посередині сторін зображення.
+</div>
+
+<div class="illustration">
+    <div style="display:flex;justify-content:center;align-items:center;gap:35px;flex-wrap:wrap;">
+        <div style="width:100px;height:75px;border:3px solid #2786c6;background:#d9edfb;display:flex;align-items:center;justify-content:center;">Малий</div>
+        <div style="width:165px;height:125px;border:3px solid #2786c6;background:#d9edfb;display:flex;align-items:center;justify-content:center;">Великий</div>
+    </div>
+    <p>Приклад зміни розміру зображення</p>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="section">
+<h2>4. Обрізання зображення</h2>
+
+<p>Іноді потрібно залишити лише частину фотографії, прибравши зайві ділянки. Для цього використовують інструмент «Обітнути».</p>
+
+<h3>Як обрізати зображення?</h3>
+
+<ol class="steps">
+    <li>Виділи зображення.</li>
+    <li>Відкрий вкладку <span class="path">Формат рисунка</span>.</li>
+    <li>У групі «Розмір» натисни кнопку <span class="path">Обітнути</span>.</li>
+    <li>Перетягни чорні маркери, щоб визначити потрібну область.</li>
+    <li>Натисни клавішу Enter або клацни поза зображенням.</li>
+</ol>
+
+<div class="note">
+Обрізання не обов'язково видаляє початкові частини зображення назавжди. За потреби можна знову скористатися інструментом «Обітнути» та змінити межі обрізання.
+</div>
+</section>
+
+<!-- 5 -->
+<section class="section">
+<h2>5. Обтікання зображення текстом</h2>
+
+<p>За замовчуванням зображення може розташовуватися як окремий об'єкт у тексті. Але Word дозволяє змінювати спосіб взаємодії зображення з текстом.</p>
+
+<p>Для цього потрібно виділити зображення та відкрити вкладку <span class="path">Формат рисунка</span> → <span class="path">Обтікання текстом</span>.</p>
+
+<div class="table-wrap">
+<table>
+<tr>
+<th>Режим</th>
+<th>Особливість</th>
+</tr>
+<tr>
+<td>У тексті</td>
+<td>Зображення поводиться як символ у рядку тексту.</td>
+</tr>
+<tr>
+<td>Навколо рамки</td>
+<td>Текст розташовується навколо прямокутної межі зображення.</td>
+</tr>
+<tr>
+<td>За контуром</td>
+<td>Текст обтікає зображення ближче до його форми.</td>
+</tr>
+<tr>
+<td>Крізь</td>
+<td>Текст може розміщуватися ближче до окремих частин об'єкта.</td>
+</tr>
+<tr>
+<td>Зверху і знизу</td>
+<td>Текст розташовується лише над і під зображенням.</td>
+</tr>
+<tr>
+<td>За текстом</td>
+<td>Зображення розміщується позаду тексту.</td>
+</tr>
+<tr>
+<td>Перед текстом</td>
+<td>Зображення розміщується поверх тексту.</td>
+</tr>
+</table>
+</div>
+
+<h3>Інтерактивна демонстрація</h3>
+<p>Натискай кнопки та спостерігай, як змінюється розташування зображення відносно тексту.</p>
+
+<div class="demo-buttons">
+    <button onclick="setWrap('left')">Зліва</button>
+    <button onclick="setWrap('right')">Справа</button>
+    <button onclick="setWrap('center')">Окремо</button>
+</div>
+
+<div class="demo-text" id="wrapDemo">
+    <img id="demoImage" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=400" alt="Пейзаж із горами">
+    <p>Зображення в текстовому документі допомагають краще сприймати інформацію. За допомогою обтікання можна розташувати фотографію поруч із текстом, щоб створити охайну та зручну для читання сторінку.</p>
+    <p>Такий спосіб оформлення часто використовують у статтях, буклетах, інформаційних листівках та інших документах.</p>
+</div>
+
+<div class="warning">
+Ця демонстрація показує загальний принцип обтікання. У Word 2021 потрібно самостійно вибрати відповідний режим у меню «Обтікання текстом».
+</div>
+</section>
+
+<!-- 6 -->
+<section class="section">
+<h2>6. Переміщення зображення</h2>
+
+<p>Щоб змінити розташування зображення на сторінці, спочатку потрібно вибрати відповідний режим обтікання.</p>
+
+<ol class="steps">
+    <li>Клацни на зображенні.</li>
+    <li>Відкрий вкладку «Формат рисунка».</li>
+    <li>Натисни «Обтікання текстом».</li>
+    <li>Вибери, наприклад, «Навколо рамки» або «Перед текстом».</li>
+    <li>Перетягни зображення мишею в потрібне місце.</li>
+</ol>
+
+<div class="note">
+Якщо вибрано режим «У тексті», переміщення зображення відбувається разом із текстом, як звичайного символу.
+</div>
+</section>
+
+<!-- 7 -->
+<section class="section">
+<h2>7. Художнє оформлення зображень</h2>
+
+<p>У Word 2021 є інструменти для зміни зовнішнього вигляду фотографій.</p>
+
+<p>Після виділення зображення відкрий вкладку <span class="path">Формат рисунка</span>.</p>
+
+<div class="grid">
+    <div class="card">
+        <strong>Стилі рисунків</strong>
+        Готові варіанти рамок, тіней та оформлення.
+    </div>
+    <div class="card">
+        <strong>Межа рисунка</strong>
+        Дозволяє вибрати колір, товщину та тип контуру.
+    </div>
+    <div class="card">
+        <strong>Ефекти рисунка</strong>
+        Додавання тіні, відбиття та інших ефектів.
+    </div>
+    <div class="card">
+        <strong>Колір</strong>
+        Зміна насиченості, тону та кольорового оформлення.
+    </div>
+</div>
+
+<div class="note">
+Не варто використовувати надто багато ефектів одночасно. Оформлення має допомагати сприймати інформацію, а не відволікати від неї.
+</div>
+</section>
+
+<!-- 8 -->
+<section class="section">
+<h2>8. Вставлення фігур</h2>
+
+<p>Фігури використовують для створення схем, блок-схем, позначок, стрілок та інших графічних елементів.</p>
+
+<h3>Як вставити фігуру?</h3>
+
+<ol class="steps">
+    <li>Відкрий вкладку <span class="path">Вставлення</span>.</li>
+    <li>Натисни кнопку <span class="path">Фігури</span>.</li>
+    <li>Вибери потрібну фігуру зі списку.</li>
+    <li>Натисни ліву кнопку миші та протягни курсор по сторінці.</li>
+    <li>Відпусти кнопку миші — фігуру буде створено.</li>
+</ol>
+
+<div class="illustration">
+    <div style="display:flex;justify-content:center;gap:25px;flex-wrap:wrap;align-items:center;">
+        <div style="width:80px;height:55px;background:#a8d7f5;border:2px solid #2878b9;"></div>
+        <div style="width:60px;height:60px;border-radius:50%;background:#b8e6c6;border:2px solid #29945b;"></div>
+        <div style="width:85px;height:55px;background:#f8d59b;border:2px solid #d18a22;clip-path:polygon(50% 0,100% 100%,0 100%);"></div>
+        <div style="font-size:40px;color:#2878b9;">➜</div>
+    </div>
+    <p>Приклади графічних фігур</p>
+</div>
+
+<p>У Word доступні лінії, прямокутники, овали, стрілки, фігурні дужки, виноски та багато інших елементів.</p>
+</section>
+
+<!-- 9 -->
+<section class="section">
+<h2>9. Форматування фігур</h2>
+
+<p>Після вставлення фігури можна змінити її вигляд.</p>
+
+<p>Для цього виділи фігуру та відкрий вкладку <span class="path">Формат фігури</span>.</p>
+
+<div class="grid">
+    <div class="card">
+        <strong>Заливка фігури</strong>
+        Зміна кольору внутрішньої частини фігури.
+    </div>
+    <div class="card">
+        <strong>Контур фігури</strong>
+        Зміна кольору, товщини та типу лінії.
+    </div>
+    <div class="card">
+        <strong>Ефекти фігури</strong>
+        Додавання тіні, світіння та інших ефектів.
+    </div>
+    <div class="card">
+        <strong>Розмір</strong>
+        Установлення точної висоти та ширини.
+    </div>
+</div>
+
+<div class="note">
+Важливо: вкладка «Формат фігури» з'являється тоді, коли виділено саме фігуру. Для фотографій використовується вкладка «Формат рисунка».
+</div>
+</section>
+
+<!-- 10 -->
+<section class="section">
+<h2>10. Додавання тексту до фігури</h2>
+
+<p>У Word 2021 можна розмістити текст безпосередньо всередині фігури.</p>
+
+<ol class="steps">
+    <li>Встав потрібну фігуру через «Вставлення» → «Фігури».</li>
+    <li>Клацни правою кнопкою миші на фігурі.</li>
+    <li>Вибери команду «Додати текст».</li>
+    <li>Введи потрібний текст.</li>
+    <li>За потреби зміни шрифт, розмір, колір та вирівнювання.</li>
+</ol>
+
+<div class="illustration">
+    <div style="display:inline-flex;align-items:center;justify-content:center;background:#d9ecfb;border:2px solid #247fc1;border-radius:12px;padding:18px 35px;font-weight:bold;color:#155b91;">
+        МОЯ СХЕМА
+    </div>
+    <p>Приклад тексту всередині фігури</p>
+</div>
+</section>
+
+<!-- 11 -->
+<section class="section">
+<h2>11. Текстові поля</h2>
+
+<p>Текстове поле — це окремий блок, у який можна вводити текст і розміщувати його в різних місцях сторінки незалежно від основного тексту.</p>
+
+<h3>Як вставити текстове поле?</h3>
+
+<ol class="steps">
+    <li>Відкрий вкладку «Вставлення».</li>
+    <li>Натисни кнопку «Текстове поле».</li>
+    <li>Вибери готовий варіант або команду «Накреслити текстове поле».</li>
+    <li>Якщо обрано малювання, протягни курсор по сторінці.</li>
+    <li>Введи текст у створене поле.</li>
+</ol>
+
+<div class="illustration">
+    <div style="border:2px dashed #2786c6;background:#eaf5ff;padding:18px;max-width:330px;margin:auto;border-radius:8px;">
+        <strong style="color:#1769aa;">ВАЖЛИВА ІНФОРМАЦІЯ</strong>
+        <p style="margin-bottom:0;">Текст у цьому блоці можна переміщувати незалежно від основного тексту документа.</p>
+    </div>
+    <p>Приклад текстового поля</p>
+</div>
+</section>
+
+<!-- 12 -->
+<section class="section">
+<h2>12. Групування графічних об'єктів</h2>
+
+<p>Якщо документ містить декілька фігур або зображень, їх можна об'єднати в одну групу. Це дає змогу переміщувати та змінювати розміри кількох об'єктів одночасно.</p>
+
+<h3>Як згрупувати об'єкти?</h3>
+
+<ol class="steps">
+    <li>Виділи перший об'єкт.</li>
+    <li>Утримуючи клавішу Ctrl, клацни на інших об'єктах.</li>
+    <li>Відкрий вкладку «Формат фігури» або «Формат рисунка».</li>
+    <li>Знайди команду «Групувати».</li>
+    <li>Вибери «Групувати» ще раз у списку команд.</li>
+</ol>
+
+<div class="warning">
+Не всі об'єкти можна згрупувати. Наприклад, зображення, розташовані в режимі «У тексті», потрібно спочатку перевести в режим обтікання, відмінний від «У тексті».
+</div>
+
+<div class="success">
+Після групування всі об'єкти переміщуються як єдиний елемент. За потреби групу можна розгрупувати.
+</div>
+</section>
+
+<!-- 13 -->
+<section class="section">
+<h2>13. Порядок розташування об'єктів</h2>
+
+<p>Коли на сторінці є кілька графічних об'єктів, вони можуть перекривати один одного. У Word можна змінювати порядок їх розташування.</p>
+
+<ul>
+    <li><strong>На передній план</strong> — об'єкт розташовується поверх інших.</li>
+    <li><strong>На задній план</strong> — об'єкт переміщується позаду інших.</li>
+    <li><strong>Перемістити вперед</strong> — об'єкт піднімається на один рівень.</li>
+    <li><strong>Перемістити назад</strong> — об'єкт опускається на один рівень.</li>
+</ul>
+
+<p>Ці команди можна знайти на вкладках форматування виділених графічних об'єктів у групі «Упорядкування».</p>
+
+<div class="illustration">
+    <div style="position:relative;width:230px;height:145px;margin:auto;">
+        <div style="position:absolute;left:15px;top:15px;width:130px;height:85px;background:#f5c77d;border:2px solid #c88a2b;"></div>
+        <div style="position:absolute;left:85px;top:45px;width:125px;height:85px;background:#9dd5f4;border:2px solid #247fc1;"></div>
+        <div style="position:absolute;left:65px;top:75px;width:70px;height:45px;background:#a9dfbd;border:2px solid #31965b;"></div>
+    </div>
+    <p>Приклад накладання графічних об'єктів</p>
+</div>
+</section>
+
+<!-- 14 -->
+<section class="section">
+<h2>14. Корисні команди та клавіатурні комбінації</h2>
+
+<div class="table-wrap">
+<table>
+<tr>
+<th>Дія</th>
+<th>Комбінація або команда</th>
+</tr>
+<tr>
+<td>Скопіювати об'єкт</td>
+<td>Ctrl + C</td>
+</tr>
+<tr>
+<td>Вставити об'єкт</td>
+<td>Ctrl + V</td>
+</tr>
+<tr>
+<td>Вирізати об'єкт</td>
+<td>Ctrl + X</td>
+</tr>
+<tr>
+<td>Скасувати останню дію</td>
+<td>Ctrl + Z</td>
+</tr>
+<tr>
+<td>Повторити скасовану дію</td>
+<td>Ctrl + Y</td>
+</tr>
+<tr>
+<td>Виділити об'єкт</td>
+<td>Клацнути на ньому мишею</td>
+</tr>
+<tr>
+<td>Виділити кілька об'єктів</td>
+<td>Утримувати Ctrl під час клацання</td>
+</tr>
+<tr>
+<td>Відкрити параметри об'єкта</td>
+<td>Клацнути правою кнопкою миші</td>
+</tr>
+</table>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="section">
+<h2>15. Типові помилки під час роботи із зображеннями</h2>
+
+<div class="grid">
+    <div class="card">
+        <strong>❌ Спотворення фотографії</strong>
+        Зображення змінюють розмір за бічні маркери, через що порушуються пропорції.
+    </div>
+    <div class="card">
+        <strong>❌ Зображення не переміщується</strong>
+        Не змінено режим обтікання текстом.
+    </div>
+    <div class="card">
+        <strong>❌ Текст перекриває зображення</strong>
+        Неправильно вибрано порядок розташування об'єктів.
+    </div>
+    <div class="card">
+        <strong>❌ Об'єкти не групуються</strong>
+        Один або кілька об'єктів мають режим «У тексті».
+    </div>
+</div>
+
+<div class="success">
+<strong>Головне правило:</strong> перед форматуванням або переміщенням графічного об'єкта спочатку виділи його. Тоді Word відобразить відповідну вкладку з інструментами.
+</div>
+</section>
+
+<!-- ПІДСУМОК -->
+<section class="section">
+<h2>Підсумуємо</h2>
+
+<p>У Microsoft Word 2021 можна:</p>
+
+<ul>
+    <li>вставляти зображення з комп'ютера;</li>
+    <li>змінювати розміри та обрізати фотографії;</li>
+    <li>налаштовувати обтікання текстом;</li>
+    <li>змінювати оформлення зображень;</li>
+    <li>створювати та форматувати фігури;</li>
+    <li>додавати текстові поля;</li>
+    <li>групувати графічні об'єкти;</li>
+    <li>змінювати порядок розташування об'єктів.</li>
+</ul>
+</section>
+
+<!-- МІНІПРАКТИКУМ -->
+<section class="section">
+<h2>🛠 Мініпрактикум у Word 2021</h2>
+
+<p>Виконай невелике завдання в установленому на комп'ютері Microsoft Word 2021.</p>
+
+<h3>Створи інформаційну листівку «Моє захоплення»</h3>
+
+<ol class="steps">
+    <li>Створи новий документ Word.</li>
+    <li>Уведи заголовок «Моє захоплення» та відформатуй його.</li>
+    <li>Додай фотографію або зображення з комп'ютера.</li>
+    <li>Зміни розмір зображення та обріж його за потреби.</li>
+    <li>Налаштуй обтікання текстом.</li>
+    <li>Додай фігуру з коротким написом.</li>
+    <li>Створи текстове поле з цікавою інформацією.</li>
+    <li>Застосуй оформлення до графічних об'єктів.</li>
+    <li>Збережи документ під назвою «Моє захоплення».</li>
+</ol>
+
+<div class="note">
+<strong>Результат:</strong> охайна інформаційна листівка, яка містить текст, зображення та графічні об'єкти.
+</div>
+</section>
+
+<!-- ТЕСТ -->
+<section class="section">
+<h2>🧠 Перевір себе</h2>
+
+<p>Обери правильну відповідь у кожному запитанні та натисни кнопку «Перевірити».</p>
+
+<form id="quiz">
+
+<div class="quiz-question">
+<strong>1. На якій вкладці Word 2021 можна вставити зображення з комп'ютера?</strong>
+<label><input type="radio" name="q1" value="a"> Основне</label>
+<label><input type="radio" name="q1" value="b"> Вставлення</label>
+<label><input type="radio" name="q1" value="c"> Рецензування</label>
+</div>
+
+<div class="quiz-question">
+<strong>2. Який інструмент використовують для видалення зайвих частин фотографії?</strong>
+<label><input type="radio" name="q2" value="a"> Обітнути</label>
+<label><input type="radio" name="q2" value="b"> Групувати</label>
+<label><input type="radio" name="q2" value="c"> Контур фігури</label>
+</div>
+
+<div class="quiz-question">
+<strong>3. Яка команда дає змогу розташувати текст навколо зображення?</strong>
+<label><input type="radio" name="q3" value="a"> Колір сторінки</label>
+<label><input type="radio" name="q3" value="b"> Обтікання текстом</label>
+<label><input type="radio" name="q3" value="c"> Номер сторінки</label>
+</div>
+
+<div class="quiz-question">
+<strong>4. Для чого використовують групування графічних об'єктів?</strong>
+<label><input type="radio" name="q4" value="a"> Для видалення зображень</label>
+<label><input type="radio" name="q4" value="b"> Для перетворення зображення на текст</label>
+<label><input type="radio" name="q4" value="c"> Для спільного переміщення кількох об'єктів</label>
+</div>
+
+<div class="quiz-question">
+<strong>5. Яку вкладку потрібно відкрити, щоб змінити заливку фігури?</strong>
+<label><input type="radio" name="q5" value="a"> Формат фігури</label>
+<label><input type="radio" name="q5" value="b"> Файл</label>
+<label><input type="radio" name="q5" value="c"> Розсилки</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Перевірити відповіді</button>
+<button type="reset" onclick="document.getElementById('result').innerHTML=''">Очистити</button>
+
+<div id="result"></div>
+
+</form>
+</section>
+
+<footer class="footer">
+    Навчальні матеріали з інформатики | Microsoft Word 2021
+</footer>
+
+</div>
+
+<script>
+function setWrap(position) {
+    const img = document.getElementById("demoImage");
+
+    img.style.float = "none";
+    img.style.display = "block";
+    img.style.margin = "10px auto";
+
+    if (position === "left") {
+        img.style.float = "left";
+        img.style.display = "inline";
+        img.style.margin = "5px 12px 8px 0";
+    }
+
+    if (position === "right") {
+        img.style.float = "right";
+        img.style.display = "inline";
+        img.style.margin = "5px 0 8px 12px";
+    }
+
+    if (position === "center") {
+        img.style.float = "none";
+        img.style.display = "block";
+        img.style.margin = "10px auto";
+    }
+}
+
+function checkQuiz() {
+    const answers = {
+        q1: "b",
+        q2: "a",
+        q3: "b",
+        q4: "c",
+        q5: "a"
+    };
+
+    let score = 0;
+    let total = Object.keys(answers).length;
+
+    for (let q in answers) {
+        let selected = document.querySelector('input[name="' + q + '"]:checked');
+
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("result");
+
+    if (score === total) {
+        result.style.background = "#e5f7eb";
+        result.style.color = "#176b3a";
+        result.innerHTML = "Чудово! Усі відповіді правильні. Результат: " + score + " із " + total + ".";
+    } else {
+        result.style.background = "#fff3df";
+        result.style.color = "#8a5a12";
+        result.innerHTML = "Твій результат: " + score + " із " + total + ". Переглянь матеріал і спробуй ще раз.";
+    }
+}
+</script>
+
+</body>
+</html>
+
