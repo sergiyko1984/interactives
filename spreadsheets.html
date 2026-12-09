@@ -1,1 +1,259 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+
+<title>Електронні таблиці — Інтерактивні матеріали</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 20px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.header h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+    color: #172554;
+}
+
+.header p {
+    font-size: 16px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 230px;
+    padding: 30px;
+    border-radius: 20px;
+    text-decoration: none;
+    color: #1e293b;
+    background: white;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.05);
+    transition: 0.25s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.10);
+}
+
+.icon {
+    font-size: 42px;
+    margin-bottom: 18px;
+}
+
+.card h2 {
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #64748b;
+    margin: 0;
+}
+
+.link {
+    display: inline-block;
+    margin-top: 22px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.theory {
+    border-top: 5px solid #3b82f6;
+}
+
+.theory .link {
+    color: #2563eb;
+}
+
+.practice {
+    border-top: 5px solid #22c55e;
+}
+
+.practice .link {
+    color: #16a34a;
+}
+
+.projects {
+    border-top: 5px solid #f59e0b;
+}
+
+.projects .link {
+    color: #d97706;
+}
+
+.summary {
+    border-top: 5px solid #a855f7;
+}
+
+.summary .link {
+    color: #9333ea;
+}
+
+.back {
+    display: block;
+    width: fit-content;
+    margin: 35px auto 0;
+    padding: 13px 25px;
+    background: #1e293b;
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.back:hover {
+    background: #334155;
+}
+
+.footer {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 20px 14px;
+    }
+
+    .header h1 {
+        font-size: 27px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .card {
+        min-height: 200px;
+        padding: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>📊 Електронні таблиці</h1>
+        <p>
+            Навчальні матеріали, практичні завдання
+            та творчі проєкти для вивчення
+            електронних таблиць
+        </p>
+    </header>
+
+    <main class="cards">
+
+        <!-- ТЕОРІЯ -->
+        <a href="spreadsheet-theory.html" class="card theory">
+            <div>
+                <div class="icon">📚</div>
+                <h2>Теоретичний матеріал</h2>
+                <p>
+                    Основні поняття, структура електронних
+                    таблиць, адресація комірок, формули,
+                    функції та діаграми.
+                </p>
+            </div>
+            <span class="link">Перейти до матеріалів →</span>
+        </a>
+
+        <!-- ПРАКТИКА -->
+        <a href="spreadsheet-practice.html" class="card practice">
+            <div>
+                <div class="icon">💻</div>
+                <h2>Практичні роботи</h2>
+                <p>
+                    Практичні завдання з опрацювання
+                    даних, використання формул і функцій,
+                    форматування таблиць та побудови діаграм.
+                </p>
+            </div>
+            <span class="link">Перейти до завдань →</span>
+        </a>
+
+        <!-- ПРОЄКТИ -->
+        <a href="spreadsheet-projects.html" class="card projects">
+            <div>
+                <div class="icon">💡</div>
+                <h2>Проєкти</h2>
+                <p>
+                    Створення власних електронних таблиць,
+                    обчислювальних моделей, бюджетів,
+                    звітів та інформаційних проєктів.
+                </p>
+            </div>
+            <span class="link">Перейти до проєктів →</span>
+        </a>
+
+        <!-- ПІДСУМОК -->
+        <a href="spreadsheet-summary.html" class="card summary">
+            <div>
+                <div class="icon">🎯</div>
+                <h2>Підсумок</h2>
+                <p>
+                    Перевірка знань, інтерактивні тести,
+                    завдання на формули, функції
+                    та повторення вивченого матеріалу.
+                </p>
+            </div>
+            <span class="link">Перевірити знання →</span>
+        </a>
+
+    </main>
+
+    <a href="index.html" class="back">
+        ← На головну сторінку
+    </a>
+
+    <div class="footer">
+        Інтерактивні матеріали · Інформатика
+    </div>
+
+</div>
+
+</body>
+</html>
+
