@@ -220,7 +220,7 @@ footer{text-align:center;color:#7288a2;font-size:13px;margin-top:25px}
     <div id="resultMessage"></div>
 
     <div class="info" id="sendStatus">
-        Надсилання результату...
+        Підготовка результату до передавання...
     </div>
 
     <div class="buttons">
@@ -238,10 +238,12 @@ footer{text-align:center;color:#7288a2;font-size:13px;margin-top:25px}
    НАЛАШТУВАННЯ
 ========================================= */
 
-const STORAGE_KEY = "textSummary_word_v3";
+// Адреса з робочого тесту Python
 
 const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbyND1Q1GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+"https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+
+const STORAGE_KEY = "textSummary_word_v3";
 
 const TOTAL = 48;
 const MAX_POINTS = 12;
@@ -730,6 +732,19 @@ function startTest() {
                     return;
                 }
             }
+
+            if (
+                data.student &&
+                data.student.surname === surname &&
+                data.student.firstname === firstname &&
+                data.student.className === className &&
+                data.finished
+            ) {
+                if (!confirm("Попередню спробу вже завершено. Розпочати нову?")) {
+                    return;
+                }
+            }
+
         } catch(e) {
             console.log("Не вдалося прочитати збережену спробу.");
         }
@@ -873,6 +888,18 @@ function updateSavedInfo() {
     try {
         const data = JSON.parse(saved);
 
+        if (data.student) {
+
+            document.getElementById("surname").value =
+                data.student.surname || "";
+
+            document.getElementById("firstname").value =
+                data.student.firstname || "";
+
+            document.getElementById("className").value =
+                data.student.className || "";
+        }
+
         if (data.student && !data.finished) {
 
             document.getElementById("savedInfo").textContent =
@@ -882,6 +909,14 @@ function updateSavedInfo() {
                 data.student.className + ").";
 
             document.getElementById("resumeBtn").classList.remove("hidden");
+            document.getElementById("newAttemptBtn").classList.remove("hidden");
+        }
+
+        if (data.student && data.finished) {
+
+            document.getElementById("savedInfo").textContent =
+                "Попередню спробу завершено. Можна розпочати нову.";
+
             document.getElementById("newAttemptBtn").classList.remove("hidden");
         }
 
@@ -1034,13 +1069,27 @@ document.getElementById("questionArea").addEventListener("change", function(even
 
 function updateProgress() {
 
-    const answeredCount = Object.keys(answers).length;
+    const answeredCount = Object.keys(answers).filter(index => {
+        return Array.isArray(answers[index]) && answers[index].length > 0;
+    }).length;
 
     document.getElementById("answeredLabel").textContent =
         "Відповіді: " + answeredCount + " із " + TOTAL;
 
     document.getElementById("progressBar").style.width =
         (answeredCount / TOTAL * 100) + "%";
+}
+
+
+/* =========================================
+   ПЕРЕВІРКА ЗАПОВНЕННЯ ВІДПОВІДІ
+========================================= */
+
+function isAnswered(index) {
+
+    const answer = answers[index];
+
+    return Array.isArray(answer) && answer.length > 0;
 }
 
 
@@ -1086,9 +1135,7 @@ function sendResult(result) {
 
     const duration = startedAt
         ? Math.floor((Date.now() - startedAt) / 1000)
-        : 0;
-
-    const completed = Object.keys(answers).length;
+        : "";
 
     const data = {
 
@@ -1100,13 +1147,19 @@ function sendResult(result) {
 
         exercise: "Підсумковий тест — Текстовий редактор",
 
-        completed: completed,
+        completed: questions.filter((q, i) => isAnswered(i)).length,
 
         total: TOTAL,
 
+        // Основні поля для таблиці
         points: result.score,
 
         maxPoints: MAX_POINTS,
+
+        // Додаткові поля для сумісності
+        score: result.score,
+
+        maxScore: MAX_POINTS,
 
         duration: duration,
 
@@ -1114,7 +1167,8 @@ function sendResult(result) {
 
         status: "Завершено",
 
-        answers: JSON.stringify(answers)
+        // Передаємо об'єкт відповідей, як у робочому тесті
+        answers: answers
 
     };
 
@@ -1125,7 +1179,7 @@ function sendResult(result) {
     const status = document.getElementById("sendStatus");
 
     status.textContent =
-        "Запит на передавання результату надіслано. Перевір запис у журналі Google Таблиць.";
+        "Надсилаємо результат у Google Таблиці...";
 
     fetch(SCRIPT_URL, {
         method: "POST",
@@ -1133,6 +1187,9 @@ function sendResult(result) {
         body: body
     })
     .then(() => {
+
+        // У режимі no-cors неможливо прочитати відповідь сервера.
+        // Тому це повідомлення означає лише відправлення запиту.
 
         status.textContent =
             "Запит на передавання результату надіслано. Сторінка не може підтвердити запис у таблиці через режим no-cors.";
@@ -1145,11 +1202,12 @@ function sendResult(result) {
         console.error("Помилка передавання:", error);
 
         status.textContent =
-            "Не вдалося надіслати запит. Повідом учителя.";
+            "Не вдалося надіслати запит. Спробуй повідомити вчителя.";
 
     });
 
-    localStorage.removeItem(STORAGE_KEY);
+    // Локальні дані НЕ видаляємо автоматично.
+    // Вони залишаються в браузері учня.
 }
 
 
@@ -1161,7 +1219,9 @@ function finishTest() {
 
     if (finished) return;
 
-    const unanswered = TOTAL - Object.keys(answers).length;
+    const unanswered = questions.filter(
+        (q, i) => !isAnswered(i)
+    ).length;
 
     if (unanswered > 0) {
 
@@ -1183,6 +1243,8 @@ function finishTest() {
     const result = calculateScore();
 
     finished = true;
+
+    // Зберігаємо завершену спробу
     saveProgress();
 
     document.getElementById("testSection").classList.add("hidden");
@@ -1198,7 +1260,7 @@ function finishTest() {
         </p>
 
         <p style="text-align:center">
-            Вашу роботу передано вчителю для перегляду результатів.
+            Ваш результат підготовлено для передавання вчителю.
         </p>
     `;
 
