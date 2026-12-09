@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -8,382 +7,110 @@
 <title>Підсумковий тест — Текстовий редактор</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+    margin:0;padding:20px;font-family:Arial,sans-serif;
+    background:#071426;color:#e8eef7
 }
-
-body {
-    margin: 0;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    background: #071426;
-    color: #e8eef7;
+.container{max-width:1100px;margin:auto}
+header{text-align:center;margin-bottom:25px}
+header h1{color:white;font-size:28px}
+header p{color:#a9bad0;line-height:1.5}
+.card{
+    background:#10243d;border:1px solid #29415e;
+    border-radius:16px;padding:25px;margin-bottom:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,.18)
 }
-
-.container {
-    max-width: 1100px;
-    margin: 0 auto;
+h2{margin-top:0;color:white}
+label{display:block;margin:14px 0 7px;color:#d9e6f5;font-weight:bold}
+input,select{
+    width:100%;padding:13px;border:1px solid #49627f;
+    border-radius:9px;background:#071a30;color:white;font-size:16px
 }
-
-header {
-    text-align: center;
-    margin-bottom: 25px;
+button{
+    border:0;border-radius:9px;padding:13px 22px;
+    font-size:16px;font-weight:bold;cursor:pointer
 }
-
-header h1 {
-    color: #ffffff;
-    margin-bottom: 8px;
-    font-size: 28px;
+button:hover{filter:brightness(1.12)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btn-main{background:#2684e8;color:white}
+.btn-secondary{background:#294563;color:white}
+.btn-danger{background:#a83b48;color:white}
+.btn-success{background:#16865b;color:white}
+.buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hidden{display:none!important}
+.info{
+    background:#0a1c31;border-left:4px solid #2684e8;
+    padding:14px;border-radius:7px;color:#c9d8eb;
+    line-height:1.6;margin:18px 0
 }
-
-header p {
-    color: #a9bad0;
-    line-height: 1.5;
+.progress-wrap{
+    background:#071a30;height:12px;border-radius:20px;
+    overflow:hidden;margin:12px 0
 }
-
-.card {
-    background: #10243d;
-    border: 1px solid #29415e;
-    border-radius: 16px;
-    padding: 25px;
-    margin-bottom: 20px;
-    box-shadow: 0 8px 25px rgba(0,0,0,.18);
+.progress-bar{height:100%;width:0;background:#2c9aef;transition:width .3s}
+.progress-text{
+    display:flex;justify-content:space-between;
+    color:#b6c8dc;font-size:14px;gap:10px
 }
-
-h2 {
-    margin-top: 0;
-    color: #ffffff;
+.question-number{color:#70b9ff;font-weight:bold;margin-bottom:12px}
+.question-text{font-size:20px;line-height:1.5;margin:12px 0 20px;color:white}
+.option{
+    display:flex;align-items:flex-start;gap:12px;padding:14px;
+    margin:10px 0;background:#0a1c31;border:1px solid #304a68;
+    border-radius:10px;cursor:pointer;line-height:1.45;font-weight:normal
 }
-
-h3 {
-    color: #dceaff;
+.option:hover{border-color:#4b9ce8;background:#122d4a}
+.option input{
+    width:19px;height:19px;margin:1px 0 0;
+    flex-shrink:0;accent-color:#2684e8
 }
-
-label {
-    display: block;
-    margin: 14px 0 7px;
-    color: #d9e6f5;
-    font-weight: bold;
+.hint{color:#9eb5ce;font-size:14px;margin:12px 0}
+.visual{
+    background:#e9edf2;color:#1b2634;border-radius:10px;
+    padding:16px;margin:18px 0;overflow:hidden
 }
-
-input, select {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #49627f;
-    border-radius: 9px;
-    background: #071a30;
-    color: white;
-    font-size: 16px;
+.visual-title{font-size:13px;color:#536477;margin-bottom:10px;font-weight:bold}
+.ribbon{
+    display:flex;flex-wrap:wrap;gap:8px;background:white;
+    border:1px solid #c5ced8;padding:12px;border-radius:6px
 }
-
-button {
-    border: none;
-    border-radius: 9px;
-    padding: 13px 22px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .2s;
+.ribbon-item{
+    min-width:75px;text-align:center;padding:9px 6px;
+    border:1px solid #d6dce4;border-radius:5px;
+    background:#f7f9fc;font-size:13px
 }
-
-button:hover {
-    transform: translateY(-2px);
-    filter: brightness(1.1);
+.ribbon-item strong{display:block;font-size:19px;margin-bottom:5px}
+.document{
+    background:white;color:#202b38;width:100%;max-width:570px;
+    min-height:150px;margin:auto;padding:24px;
+    box-shadow:0 2px 8px #9ba6b2;line-height:1.6
 }
-
-.btn-main {
-    background: #2684e8;
-    color: white;
+.doc-table{width:100%;border-collapse:collapse;background:white;color:#222}
+.doc-table td,.doc-table th{border:1px solid #6b7785;padding:9px;text-align:center}
+.doc-table th{background:#dce8f5}
+.page-sample{
+    width:190px;min-height:230px;background:white;color:#263445;
+    margin:auto;padding:18px;box-shadow:0 2px 8px #9ba6b2;
+    position:relative;font-size:12px
 }
-
-.btn-secondary {
-    background: #294563;
-    color: white;
+.page-line{height:5px;background:#c4d0dc;margin:9px 0;border-radius:3px}
+.page-header{
+    border-bottom:2px solid #8ca0b5;padding-bottom:7px;
+    margin-bottom:12px;text-align:center
 }
-
-.btn-danger {
-    background: #a83b48;
-    color: white;
+.page-footer{
+    position:absolute;bottom:12px;left:18px;right:18px;
+    border-top:1px solid #aab5c1;padding-top:5px;text-align:center
 }
-
-.btn-success {
-    background: #16865b;
-    color: white;
-}
-
-.buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 22px;
-}
-
-.hidden {
-    display: none !important;
-}
-
-.info {
-    background: #0a1c31;
-    border-left: 4px solid #2684e8;
-    padding: 14px;
-    border-radius: 7px;
-    color: #c9d8eb;
-    line-height: 1.6;
-    margin: 18px 0;
-}
-
-.progress-wrap {
-    background: #071a30;
-    height: 12px;
-    border-radius: 20px;
-    overflow: hidden;
-    margin: 12px 0;
-}
-
-.progress-bar {
-    height: 100%;
-    width: 0;
-    background: #2c9aef;
-    transition: width .3s;
-}
-
-.progress-text {
-    display: flex;
-    justify-content: space-between;
-    color: #b6c8dc;
-    font-size: 14px;
-    gap: 10px;
-}
-
-.question-number {
-    color: #70b9ff;
-    font-weight: bold;
-    margin-bottom: 12px;
-}
-
-.question-text {
-    font-size: 20px;
-    line-height: 1.5;
-    margin: 12px 0 20px;
-    color: #ffffff;
-}
-
-.option {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 14px;
-    margin: 10px 0;
-    background: #0a1c31;
-    border: 1px solid #304a68;
-    border-radius: 10px;
-    cursor: pointer;
-    line-height: 1.45;
-    font-weight: normal;
-}
-
-.option:hover {
-    border-color: #4b9ce8;
-    background: #122d4a;
-}
-
-.option input {
-    width: 19px;
-    height: 19px;
-    margin: 1px 0 0;
-    flex-shrink: 0;
-    accent-color: #2684e8;
-}
-
-.hint {
-    color: #9eb5ce;
-    font-size: 14px;
-    margin: 12px 0;
-}
-
-.visual {
-    background: #e9edf2;
-    color: #1b2634;
-    border-radius: 10px;
-    padding: 16px;
-    margin: 18px 0;
-    overflow: hidden;
-}
-
-.visual-title {
-    font-size: 13px;
-    color: #536477;
-    margin-bottom: 10px;
-    font-weight: bold;
-}
-
-.ribbon {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    background: white;
-    border: 1px solid #c5ced8;
-    padding: 12px;
-    border-radius: 6px;
-}
-
-.ribbon-item {
-    min-width: 75px;
-    text-align: center;
-    padding: 9px 6px;
-    border: 1px solid #d6dce4;
-    border-radius: 5px;
-    background: #f7f9fc;
-    font-size: 13px;
-}
-
-.ribbon-item strong {
-    display: block;
-    font-size: 19px;
-    margin-bottom: 5px;
-}
-
-.document {
-    background: white;
-    color: #202b38;
-    width: 100%;
-    max-width: 570px;
-    min-height: 150px;
-    margin: 0 auto;
-    padding: 24px;
-    box-shadow: 0 2px 8px #9ba6b2;
-    line-height: 1.6;
-}
-
-.doc-center {
-    text-align: center;
-}
-
-.doc-right {
-    text-align: right;
-}
-
-.doc-justify {
-    text-align: justify;
-}
-
-.doc-bold {
-    font-weight: bold;
-}
-
-.doc-italic {
-    font-style: italic;
-}
-
-.doc-underline {
-    text-decoration: underline;
-}
-
-.doc-list {
-    padding-left: 25px;
-}
-
-.doc-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-    color: #222;
-}
-
-.doc-table td, .doc-table th {
-    border: 1px solid #6b7785;
-    padding: 9px;
-    text-align: center;
-}
-
-.doc-table th {
-    background: #dce8f5;
-}
-
-.page-sample {
-    width: 190px;
-    min-height: 230px;
-    background: white;
-    color: #263445;
-    margin: 0 auto;
-    padding: 18px;
-    box-shadow: 0 2px 8px #9ba6b2;
-    position: relative;
-    font-size: 12px;
-}
-
-.page-line {
-    height: 5px;
-    background: #c4d0dc;
-    margin: 9px 0;
-    border-radius: 3px;
-}
-
-.page-header {
-    border-bottom: 2px solid #8ca0b5;
-    padding-bottom: 7px;
-    margin-bottom: 12px;
-    text-align: center;
-}
-
-.page-footer {
-    position: absolute;
-    bottom: 12px;
-    left: 18px;
-    right: 18px;
-    border-top: 1px solid #aab5c1;
-    padding-top: 5px;
-    text-align: center;
-}
-
-.visual-caption {
-    text-align: center;
-    color: #34465a;
-    font-size: 13px;
-    margin-top: 10px;
-}
-
-.result-number {
-    font-size: 42px;
-    color: #75c1ff;
-    font-weight: bold;
-    text-align: center;
-    margin: 20px 0;
-}
-
-.small {
-    color: #a9bad0;
-    font-size: 13px;
-    line-height: 1.5;
-}
-
-footer {
-    text-align: center;
-    color: #7288a2;
-    font-size: 13px;
-    margin-top: 25px;
-}
-
-@media(max-width: 650px) {
-    body {
-        padding: 10px;
-    }
-
-    .card {
-        padding: 17px;
-    }
-
-    header h1 {
-        font-size: 23px;
-    }
-
-    .question-text {
-        font-size: 18px;
-    }
-
-    .buttons button {
-        flex: 1 1 100%;
-    }
+.small{color:#a9bad0;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#7288a2;font-size:13px;margin-top:25px}
+@media(max-width:650px){
+    body{padding:10px}
+    .card{padding:17px}
+    header h1{font-size:23px}
+    .question-text{font-size:18px}
+    .buttons button{flex:1 1 100%}
 }
 </style>
 </head>
@@ -397,7 +124,6 @@ footer {
     <p>48 запитань · 12 балів · 0,25 бала за кожне запитання</p>
 </header>
 
-<!-- РЕЄСТРАЦІЯ -->
 <section class="card" id="registration">
     <h2>Реєстрація учня</h2>
 
@@ -437,12 +163,11 @@ footer {
         <button class="btn-secondary hidden" id="resumeBtn" onclick="resumeTest()">Продовжити спробу</button>
         <button class="btn-danger hidden" id="newAttemptBtn" onclick="newAttempt()">Нова спроба</button>
     </div>
+
     <p class="small" id="savedInfo"></p>
 </section>
 
-<!-- ТЕСТ -->
 <section class="card hidden" id="testSection">
-
     <div class="progress-text">
         <span id="progressLabel">Запитання 1 із 48</span>
         <span id="answeredLabel">Відповіді: 0 із 48</span>
@@ -461,20 +186,21 @@ footer {
     </div>
 </section>
 
-<!-- РЕЗУЛЬТАТ -->
 <section class="card hidden" id="resultSection">
     <h2>Тест завершено!</h2>
+
     <div id="resultMessage"></div>
-    <div class="info" id="sendStatus">Надсилання результату...</div>
+
+    <div class="info" id="sendStatus">
+        Надсилання результату...
+    </div>
 
     <div class="buttons">
         <button class="btn-main" onclick="location.reload()">На початок</button>
     </div>
 </section>
 
-<footer>
-    Інтерактивні матеріали · Текстовий редактор
-</footer>
+<footer>Інтерактивні матеріали · Текстовий редактор</footer>
 
 </div>
 
@@ -483,8 +209,10 @@ footer {
    НАЛАШТУВАННЯ
 ========================================= */
 
-const STORAGE_KEY = "textSummary_word_v1";
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+const STORAGE_KEY = "textSummary_word_v2";
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
 
 const TOTAL = 48;
 const MAX_POINTS = 12;
@@ -494,439 +222,435 @@ let currentQuestion = 0;
 let answers = {};
 let student = {};
 let attemptId = "";
-let testStarted = false;
+let startedAt = null;
+let finished = false;
 
 
 /* =========================================
-   ЗОБРАЖЕННЯ-СХЕМИ WORD
+   СХЕМИ WORD
 ========================================= */
 
 const visuals = {
 
-    ribbon: `
-        <div class="ribbon">
-            <div class="ribbon-item"><strong>В</strong>Жирний</div>
-            <div class="ribbon-item"><strong><i>К</i></strong>Курсив</div>
-            <div class="ribbon-item"><strong><u>П</u></strong>Підкреслення</div>
-            <div class="ribbon-item"><strong>A</strong>Колір тексту</div>
-        </div>`,
+ribbon: `
+<div class="ribbon">
+    <div class="ribbon-item"><strong>В</strong>Жирний</div>
+    <div class="ribbon-item"><strong><i>К</i></strong>Курсив</div>
+    <div class="ribbon-item"><strong><u>П</u></strong>Підкреслення</div>
+    <div class="ribbon-item"><strong>A</strong>Колір тексту</div>
+</div>`,
 
-    alignment: `
-        <div class="document">
-            <p style="text-align:left">Приклад вирівнювання тексту.</p>
-            <p style="text-align:center">Приклад вирівнювання тексту.</p>
-            <p style="text-align:right">Приклад вирівнювання тексту.</p>
-            <p style="text-align:justify">Приклад вирівнювання тексту. Цей рядок показує, як текст розподіляється між лівим і правим краями абзацу.</p>
-        </div>`,
+alignment: `
+<div class="document">
+    <p style="text-align:left">Приклад вирівнювання тексту.</p>
+    <p style="text-align:center">Приклад вирівнювання тексту.</p>
+    <p style="text-align:right">Приклад вирівнювання тексту.</p>
+    <p style="text-align:justify">Приклад вирівнювання тексту. Цей рядок показує, як текст розподіляється між лівим і правим краями абзацу.</p>
+</div>`,
 
-    list: `
-        <div class="document">
-            <b>Мій список:</b>
-            <ul>
-                <li>Перший пункт</li>
-                <li>Другий пункт</li>
-                <li>Третій пункт</li>
-            </ul>
-            <ol>
-                <li>Крок перший</li>
-                <li>Крок другий</li>
-                <li>Крок третій</li>
-            </ol>
-        </div>`,
+list: `
+<div class="document">
+    <b>Мій список:</b>
+    <ul>
+        <li>Перший пункт</li>
+        <li>Другий пункт</li>
+        <li>Третій пункт</li>
+    </ul>
+    <ol>
+        <li>Крок перший</li>
+        <li>Крок другий</li>
+        <li>Крок третій</li>
+    </ol>
+</div>`,
 
-    table: `
-        <div class="document">
-            <table class="doc-table">
-                <tr><th>Ім'я</th><th>Оцінка</th></tr>
-                <tr><td>Олена</td><td>10</td></tr>
-                <tr><td>Іван</td><td>11</td></tr>
-            </table>
-        </div>`,
+table: `
+<div class="document">
+    <table class="doc-table">
+        <tr><th>Ім'я</th><th>Оцінка</th></tr>
+        <tr><td>Олена</td><td>10</td></tr>
+        <tr><td>Іван</td><td>11</td></tr>
+    </table>
+</div>`,
 
-    page: `
-        <div class="page-sample">
-            <div class="page-header">Назва документа</div>
-            <b>Навчальний матеріал</b>
-            <div class="page-line"></div>
-            <div class="page-line"></div>
-            <div class="page-line"></div>
-            <div class="page-line"></div>
-            <div class="page-footer">Сторінка 1</div>
-        </div>`,
+page: `
+<div class="page-sample">
+    <div class="page-header">Назва документа</div>
+    <b>Навчальний матеріал</b>
+    <div class="page-line"></div>
+    <div class="page-line"></div>
+    <div class="page-line"></div>
+    <div class="page-line"></div>
+    <div class="page-footer">Сторінка 1</div>
+</div>`,
 
-    orientation: `
-        <div style="display:flex;justify-content:center;gap:25px;flex-wrap:wrap">
-            <div class="page-sample" style="width:125px;min-height:175px">
-                <div class="page-line"></div><div class="page-line"></div>
-                <div class="page-line"></div>
-                <div class="visual-caption">А</div>
-            </div>
-            <div class="page-sample" style="width:190px;min-height:125px;margin:25px 0">
-                <div class="page-line"></div><div class="page-line"></div>
-                <div class="visual-caption">Б</div>
-            </div>
-        </div>`,
+orientation: `
+<div style="display:flex;justify-content:center;gap:25px;flex-wrap:wrap">
+    <div class="page-sample" style="width:125px;min-height:175px">
+        <div class="page-line"></div>
+        <div class="page-line"></div>
+        <div class="page-line"></div>
+        <p style="text-align:center">А</p>
+    </div>
+    <div class="page-sample" style="width:190px;min-height:125px;margin:25px 0">
+        <div class="page-line"></div>
+        <div class="page-line"></div>
+        <p style="text-align:center">Б</p>
+    </div>
+</div>`,
 
-    header: `
-        <div class="page-sample">
-            <div class="page-header">Навчальний заклад</div>
-            <b>Основний текст документа</b>
-            <div class="page-line"></div><div class="page-line"></div>
-            <div class="page-footer">Нижній колонтитул</div>
-        </div>`,
+header: `
+<div class="page-sample">
+    <div class="page-header">Навчальний заклад</div>
+    <b>Основний текст документа</b>
+    <div class="page-line"></div>
+    <div class="page-line"></div>
+    <div class="page-footer">Нижній колонтитул</div>
+</div>`,
 
-    font: `
-        <div class="document">
-            <p style="font-size:12px">Маленький текст — 12</p>
-            <p style="font-size:20px">Більший текст — 20</p>
-            <p style="font-size:28px">Великий текст — 28</p>
-        </div>`
+font: `
+<div class="document">
+    <p style="font-size:12px">Маленький текст — 12</p>
+    <p style="font-size:20px">Більший текст — 20</p>
+    <p style="font-size:28px">Великий текст — 28</p>
+</div>`
 };
 
 function showVisual(name) {
     if (!name || !visuals[name]) return "";
+
     return `
-        <div class="visual">
-            <div class="visual-title">РОЗГЛЯНЬ ЗОБРАЖЕННЯ</div>
-            ${visuals[name]}
-        </div>`;
+    <div class="visual">
+        <div class="visual-title">РОЗГЛЯНЬ ЗОБРАЖЕННЯ</div>
+        ${visuals[name]}
+    </div>`;
 }
 
 
 /* =========================================
-   БАНК ЗАПИТАНЬ — 48
+   БАНК ЗАПИТАНЬ
 ========================================= */
 
 const questions = [
 
-/* 1–20. ОДНА ПРАВИЛЬНА ВІДПОВІДЬ */
-
 {
-    type:"single",
-    q:"Яке основне призначення текстового редактора Microsoft Word?",
-    o:["Створення та редагування текстових документів","Створення електронних таблиць","Монтаж відеофайлів","Побудова тривимірних моделей"],
-    a:[0]
+type:"single",
+q:"Яке основне призначення текстового редактора Microsoft Word?",
+o:["Створення та редагування текстових документів","Створення електронних таблиць","Монтаж відеофайлів","Побудова тривимірних моделей"],
+a:[0]
 },
 {
-    type:"single",
-    q:"Яке розширення зазвичай має документ Microsoft Word сучасного формату?",
-    o:[".xlsx",".pptx",".docx",".jpg"],
-    a:[2]
+type:"single",
+q:"Яке розширення зазвичай має документ Microsoft Word сучасного формату?",
+o:[".xlsx",".pptx",".docx",".jpg"],
+a:[2]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш використовується для збереження документа?",
-    o:["Ctrl + P","Ctrl + S","Ctrl + O","Ctrl + N"],
-    a:[1]
+type:"single",
+q:"Яка комбінація клавіш використовується для збереження документа?",
+o:["Ctrl + P","Ctrl + S","Ctrl + O","Ctrl + N"],
+a:[1]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш створює новий документ?",
-    o:["Ctrl + N","Ctrl + F","Ctrl + H","Ctrl + E"],
-    a:[0]
+type:"single",
+q:"Яка комбінація клавіш створює новий документ?",
+o:["Ctrl + N","Ctrl + F","Ctrl + H","Ctrl + E"],
+a:[0]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш відкриває наявний документ?",
-    o:["Ctrl + B","Ctrl + O","Ctrl + U","Ctrl + J"],
-    a:[1]
+type:"single",
+q:"Яка комбінація клавіш відкриває наявний документ?",
+o:["Ctrl + B","Ctrl + O","Ctrl + U","Ctrl + J"],
+a:[1]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш призначена для друку документа?",
-    o:["Ctrl + A","Ctrl + C","Ctrl + P","Ctrl + Z"],
-    a:[2]
+type:"single",
+q:"Яка комбінація клавіш призначена для друку документа?",
+o:["Ctrl + A","Ctrl + C","Ctrl + P","Ctrl + Z"],
+a:[2]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш робить виділений текст жирним?",
-    o:["Ctrl + I","Ctrl + U","Ctrl + B","Ctrl + L"],
-    a:[2]
+type:"single",
+q:"Яка комбінація клавіш робить виділений текст жирним?",
+o:["Ctrl + I","Ctrl + U","Ctrl + B","Ctrl + L"],
+a:[2]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш застосовує курсивне накреслення?",
-    o:["Ctrl + I","Ctrl + B","Ctrl + P","Ctrl + S"],
-    a:[0]
+type:"single",
+q:"Яка комбінація клавіш застосовує курсивне накреслення?",
+o:["Ctrl + I","Ctrl + B","Ctrl + P","Ctrl + S"],
+a:[0]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш підкреслює виділений текст?",
-    o:["Ctrl + E","Ctrl + U","Ctrl + O","Ctrl + H"],
-    a:[1]
+type:"single",
+q:"Яка комбінація клавіш підкреслює виділений текст?",
+o:["Ctrl + E","Ctrl + U","Ctrl + O","Ctrl + H"],
+a:[1]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш вирівнює абзац по центру?",
-    o:["Ctrl + L","Ctrl + R","Ctrl + J","Ctrl + E"],
-    a:[3]
+type:"single",
+q:"Яка комбінація клавіш вирівнює абзац по центру?",
+o:["Ctrl + L","Ctrl + R","Ctrl + J","Ctrl + E"],
+a:[3]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш вирівнює абзац за шириною?",
-    o:["Ctrl + J","Ctrl + E","Ctrl + R","Ctrl + L"],
-    a:[0]
+type:"single",
+q:"Яка комбінація клавіш вирівнює абзац за шириною?",
+o:["Ctrl + J","Ctrl + E","Ctrl + R","Ctrl + L"],
+a:[0]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш виділяє весь текст документа?",
-    o:["Ctrl + V","Ctrl + A","Ctrl + X","Ctrl + F"],
-    a:[1]
+type:"single",
+q:"Яка комбінація клавіш виділяє весь текст документа?",
+o:["Ctrl + V","Ctrl + A","Ctrl + X","Ctrl + F"],
+a:[1]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш копіює виділений фрагмент?",
-    o:["Ctrl + X","Ctrl + Z","Ctrl + C","Ctrl + Y"],
-    a:[2]
+type:"single",
+q:"Яка комбінація клавіш копіює виділений фрагмент?",
+o:["Ctrl + X","Ctrl + Z","Ctrl + C","Ctrl + Y"],
+a:[2]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш вставляє скопійований фрагмент?",
-    o:["Ctrl + V","Ctrl + P","Ctrl + N","Ctrl + I"],
-    a:[0]
+type:"single",
+q:"Яка комбінація клавіш вставляє скопійований фрагмент?",
+o:["Ctrl + V","Ctrl + P","Ctrl + N","Ctrl + I"],
+a:[0]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш вирізає виділений фрагмент?",
-    o:["Ctrl + C","Ctrl + X","Ctrl + A","Ctrl + S"],
-    a:[1]
+type:"single",
+q:"Яка комбінація клавіш вирізає виділений фрагмент?",
+o:["Ctrl + C","Ctrl + X","Ctrl + A","Ctrl + S"],
+a:[1]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш скасовує останню дію?",
-    o:["Ctrl + Y","Ctrl + P","Ctrl + Z","Ctrl + O"],
-    a:[2]
+type:"single",
+q:"Яка комбінація клавіш скасовує останню дію?",
+o:["Ctrl + Y","Ctrl + P","Ctrl + Z","Ctrl + O"],
+a:[2]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш відкриває пошук у документі?",
-    o:["Ctrl + F","Ctrl + B","Ctrl + N","Ctrl + U"],
-    a:[0]
+type:"single",
+q:"Яка комбінація клавіш відкриває пошук у документі?",
+o:["Ctrl + F","Ctrl + B","Ctrl + N","Ctrl + U"],
+a:[0]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш використовується для пошуку та заміни тексту?",
-    o:["Ctrl + H","Ctrl + E","Ctrl + L","Ctrl + D"],
-    a:[0]
+type:"single",
+q:"Яка комбінація клавіш використовується для пошуку та заміни тексту?",
+o:["Ctrl + H","Ctrl + E","Ctrl + L","Ctrl + D"],
+a:[0]
 },
 {
-    type:"single",
-    q:"Яка клавіша зазвичай запускає перевірку правопису в Microsoft Word?",
-    o:["F1","F5","F7","F12"],
-    a:[2]
+type:"single",
+q:"Яка клавіша зазвичай запускає перевірку правопису в Microsoft Word?",
+o:["F1","F5","F7","F12"],
+a:[2]
 },
 {
-    type:"single",
-    q:"Яка комбінація клавіш вставляє розрив сторінки?",
-    o:["Ctrl + Enter","Alt + Enter","Shift + Enter","Ctrl + Space"],
-    a:[0]
+type:"single",
+q:"Яка комбінація клавіш вставляє розрив сторінки?",
+o:["Ctrl + Enter","Alt + Enter","Shift + Enter","Ctrl + Space"],
+a:[0]
 },
 
-/* 21–28. КІЛЬКА ПРАВИЛЬНИХ ВІДПОВІДЕЙ */
-
 {
-    type:"multi",
-    q:"Які дії можна виконувати за допомогою вкладки «Вставлення»?",
-    o:["Додавати таблиці","Вставляти зображення","Додавати номери сторінок","Змінювати орієнтацію сторінки"],
-    a:[0,1,2]
+type:"multi",
+q:"Які дії можна виконувати за допомогою вкладки «Вставлення»?",
+o:["Додавати таблиці","Вставляти зображення","Додавати номери сторінок","Змінювати орієнтацію сторінки"],
+a:[0,1,2]
 },
 {
-    type:"multi",
-    q:"Які параметри належать до форматування символів?",
-    o:["Тип шрифту","Розмір шрифту","Колір тексту","Поля сторінки"],
-    a:[0,1,2]
+type:"multi",
+q:"Які параметри належать до форматування символів?",
+o:["Тип шрифту","Розмір шрифту","Колір тексту","Поля сторінки"],
+a:[0,1,2]
 },
 {
-    type:"multi",
-    q:"Які елементи можна додати до документа Word?",
-    o:["Таблицю","Зображення","Нумерований список","Формулу"],
-    a:[0,1,2,3]
+type:"multi",
+q:"Які елементи можна додати до документа Word?",
+o:["Таблицю","Зображення","Нумерований список","Формулу"],
+a:[0,1,2,3]
 },
 {
-    type:"multi",
-    q:"Які дії належать до роботи з абзацами?",
-    o:["Вирівнювання тексту","Зміна міжрядкового інтервалу","Встановлення відступів","Зміна формату відео"],
-    a:[0,1,2]
+type:"multi",
+q:"Які дії належать до роботи з абзацами?",
+o:["Вирівнювання тексту","Зміна міжрядкового інтервалу","Встановлення відступів","Зміна формату відео"],
+a:[0,1,2]
 },
 {
-    type:"multi",
-    q:"Які твердження про списки у Word правильні?",
-    o:["Маркований список використовує маркери","Нумерований список використовує номери","Список допомагає впорядкувати інформацію","Список автоматично перетворює текст на таблицю"],
-    a:[0,1,2]
+type:"multi",
+q:"Які твердження про списки у Word правильні?",
+o:["Маркований список використовує маркери","Нумерований список використовує номери","Список допомагає впорядкувати інформацію","Список автоматично перетворює текст на таблицю"],
+a:[0,1,2]
 },
 {
-    type:"multi",
-    q:"Які параметри можна налаштувати для сторінки документа?",
-    o:["Поля","Орієнтацію","Розмір паперу","Колір корпусу монітора"],
-    a:[0,1,2]
+type:"multi",
+q:"Які параметри можна налаштувати для сторінки документа?",
+o:["Поля","Орієнтацію","Розмір паперу","Колір корпусу монітора"],
+a:[0,1,2]
 },
 {
-    type:"multi",
-    q:"Які дії можна виконувати з таблицею Word?",
-    o:["Додавати рядки","Додавати стовпці","Об'єднувати клітинки","Змінювати ширину стовпців"],
-    a:[0,1,2,3]
+type:"multi",
+q:"Які дії можна виконувати з таблицею Word?",
+o:["Додавати рядки","Додавати стовпці","Об'єднувати клітинки","Змінювати ширину стовпців"],
+a:[0,1,2,3]
 },
 {
-    type:"multi",
-    q:"Які твердження про колонтитули правильні?",
-    o:["Верхній колонтитул розташовується у верхній частині сторінки","Нижній колонтитул розташовується внизу сторінки","У колонтитулах можна розміщувати номери сторінок","Колонтитули призначені лише для видалення тексту"],
-    a:[0,1,2]
+type:"multi",
+q:"Які твердження про колонтитули правильні?",
+o:["Верхній колонтитул розташовується у верхній частині сторінки","Нижній колонтитул розташовується внизу сторінки","У колонтитулах можна розміщувати номери сторінок","Колонтитули призначені лише для видалення тексту"],
+a:[0,1,2]
 },
 
-/* 29–34. ТАК / НІ */
-
 {
-    type:"tf",
-    q:"Комбінація Ctrl + S призначена для збереження документа.",
-    a:[0]
+type:"tf",
+q:"Комбінація Ctrl + S призначена для збереження документа.",
+a:[0]
 },
 {
-    type:"tf",
-    q:"Формат .pptx є стандартним форматом текстового документа Word.",
-    a:[1]
+type:"tf",
+q:"Формат .pptx є стандартним форматом текстового документа Word.",
+a:[1]
 },
 {
-    type:"tf",
-    q:"У Word можна вставляти таблиці та зображення.",
-    a:[0]
+type:"tf",
+q:"У Word можна вставляти таблиці та зображення.",
+a:[0]
 },
 {
-    type:"tf",
-    q:"Комбінація Ctrl + Z повторює скасовану дію.",
-    a:[1]
+type:"tf",
+q:"Комбінація Ctrl + Z повторює скасовану дію.",
+a:[1]
 },
 {
-    type:"tf",
-    q:"Орієнтація сторінки може бути книжковою або альбомною.",
-    a:[0]
+type:"tf",
+q:"Орієнтація сторінки може бути книжковою або альбомною.",
+a:[0]
 },
 {
-    type:"tf",
-    q:"Міжрядковий інтервал визначає відстань між сусідніми рядками тексту.",
-    a:[0]
+type:"tf",
+q:"Міжрядковий інтервал визначає відстань між сусідніми рядками тексту.",
+a:[0]
 },
 
-/* 35–42. ЗАПИТАННЯ З МАЛЮНКАМИ */
-
 {
-    type:"visual",
-    visual:"ribbon",
-    q:"На схемі показано інструменти форматування. Який із них відповідає за підкреслення тексту?",
-    o:["Кнопка з літерою В","Кнопка з підкресленою літерою","Кнопка з курсивною літерою","Кнопка кольору тексту"],
-    a:[1]
+type:"visual",
+visual:"ribbon",
+q:"На схемі показано інструменти форматування. Який із них відповідає за підкреслення тексту?",
+o:["Кнопка з літерою В","Кнопка з підкресленою літерою","Кнопка з курсивною літерою","Кнопка кольору тексту"],
+a:[1]
 },
 {
-    type:"visual",
-    visual:"alignment",
-    q:"На зображенні наведено чотири варіанти вирівнювання. Який абзац вирівняно по центру?",
-    o:["Перший","Другий","Третій","Четвертий"],
-    a:[1]
+type:"visual",
+visual:"alignment",
+q:"На зображенні наведено чотири варіанти вирівнювання. Який абзац вирівняно по центру?",
+o:["Перший","Другий","Третій","Четвертий"],
+a:[1]
 },
 {
-    type:"visual",
-    visual:"list",
-    q:"Який елемент зображення є нумерованим списком?",
-    o:["Список із круглими маркерами","Список із цифрами","Звичайний абзац","Таблиця"],
-    a:[1]
+type:"visual",
+visual:"list",
+q:"Який елемент зображення є нумерованим списком?",
+o:["Список із круглими маркерами","Список із цифрами","Звичайний абзац","Таблиця"],
+a:[1]
 },
 {
-    type:"visual",
-    visual:"table",
-    q:"Який об'єкт зображено на схемі?",
-    o:["Діаграма","Текстова рамка","Таблиця","Маркований список"],
-    a:[2]
+type:"visual",
+visual:"table",
+q:"Який об'єкт зображено на схемі?",
+o:["Діаграма","Текстова рамка","Таблиця","Маркований список"],
+a:[2]
 },
 {
-    type:"visual",
-    visual:"orientation",
-    q:"На схемі показано дві орієнтації сторінки. Яка літера позначає альбомну орієнтацію?",
-    o:["А","Б","Обидві","Жодна"],
-    a:[1]
+type:"visual",
+visual:"orientation",
+q:"На схемі показано дві орієнтації сторінки. Яка літера позначає альбомну орієнтацію?",
+o:["А","Б","Обидві","Жодна"],
+a:[1]
 },
 {
-    type:"visual",
-    visual:"header",
-    q:"Який елемент документа розташований у верхній частині сторінки над основним текстом?",
-    o:["Нижній колонтитул","Верхній колонтитул","Поле сторінки","Номер списку"],
-    a:[1]
+type:"visual",
+visual:"header",
+q:"Який елемент документа розташований у верхній частині сторінки над основним текстом?",
+o:["Нижній колонтитул","Верхній колонтитул","Поле сторінки","Номер списку"],
+a:[1]
 },
 {
-    type:"visual",
-    visual:"font",
-    q:"Який із наведених фрагментів має найбільший розмір шрифту?",
-    o:["Перший","Другий","Третій","Усі однакові"],
-    a:[2]
+type:"visual",
+visual:"font",
+q:"Який із наведених фрагментів має найбільший розмір шрифту?",
+o:["Перший","Другий","Третій","Усі однакові"],
+a:[2]
 },
 {
-    type:"visual",
-    visual:"page",
-    q:"Що позначає напис «Сторінка 1» у нижній частині зображеного документа?",
-    o:["Назву файлу","Нижній колонтитул із номером сторінки","Заголовок документа","Назву шрифту"],
-    a:[1]
+type:"visual",
+visual:"page",
+q:"Що позначає напис «Сторінка 1» у нижній частині зображеного документа?",
+o:["Назву файлу","Нижній колонтитул із номером сторінки","Заголовок документа","Назву шрифту"],
+a:[1]
 },
 
-/* 43–48. АНАЛІЗ СИТУАЦІЙ */
-
 {
-    type:"analysis",
-    visual:"ribbon",
-    q:"Учень виділив слово та натиснув кнопку із зображенням жирної літери. Що відбудеться?",
-    o:["Слово стане жирним","Слово буде видалено","Слово стане підкресленим","Слово переміститься в центр"],
-    a:[0]
+type:"analysis",
+visual:"ribbon",
+q:"Учень виділив слово та натиснув кнопку із зображенням жирної літери. Що відбудеться?",
+o:["Слово стане жирним","Слово буде видалено","Слово стане підкресленим","Слово переміститься в центр"],
+a:[0]
 },
 {
-    type:"analysis",
-    visual:"alignment",
-    q:"Учень хоче, щоб обидва краї абзацу були рівними. Яке вирівнювання потрібно застосувати?",
-    o:["За лівим краєм","За правим краєм","По центру","За шириною"],
-    a:[3]
+type:"analysis",
+visual:"alignment",
+q:"Учень хоче, щоб обидва краї абзацу були рівними. Яке вирівнювання потрібно застосувати?",
+o:["За лівим краєм","За правим краєм","По центру","За шириною"],
+a:[3]
 },
 {
-    type:"analysis",
-    visual:"table",
-    q:"У таблиці потрібно об'єднати дві сусідні клітинки в одну. Яку команду слід використати?",
-    o:["Розділити клітинки","Об'єднати клітинки","Видалити таблицю","Вставити зображення"],
-    a:[1]
+type:"analysis",
+visual:"table",
+q:"У таблиці потрібно об'єднати дві сусідні клітинки в одну. Яку команду слід використати?",
+o:["Розділити клітинки","Об'єднати клітинки","Видалити таблицю","Вставити зображення"],
+a:[1]
 },
 {
-    type:"analysis",
-    visual:"page",
-    q:"Потрібно змінити відстань від тексту до країв аркуша. Який параметр слід налаштувати?",
-    o:["Розмір шрифту","Міжрядковий інтервал","Поля сторінки","Колір тексту"],
-    a:[2]
+type:"analysis",
+visual:"page",
+q:"Потрібно змінити відстань від тексту до країв аркуша. Який параметр слід налаштувати?",
+o:["Розмір шрифту","Міжрядковий інтервал","Поля сторінки","Колір тексту"],
+a:[2]
 },
 {
-    type:"analysis",
-    visual:"list",
-    q:"Учень створює інструкцію з послідовними кроками. Який тип списку найкраще підійде?",
-    o:["Маркований список","Нумерований список","Звичайний абзац без списку","Текст у колонтитулі"],
-    a:[1]
+type:"analysis",
+visual:"list",
+q:"Учень створює інструкцію з послідовними кроками. Який тип списку найкраще підійде?",
+o:["Маркований список","Нумерований список","Звичайний абзац без списку","Текст у колонтитулі"],
+a:[1]
 },
 {
-    type:"analysis",
-    visual:"header",
-    q:"У документі потрібно розмістити назву роботи вгорі кожної сторінки. Який інструмент доцільно використати?",
-    o:["Верхній колонтитул","Нижній колонтитул","Перевірку правопису","Міжрядковий інтервал"],
-    a:[0]
+type:"analysis",
+visual:"header",
+q:"У документі потрібно розмістити назву роботи вгорі кожної сторінки. Який інструмент доцільно використати?",
+o:["Верхній колонтитул","Нижній колонтитул","Перевірку правопису","Міжрядковий інтервал"],
+a:[0]
 }
 
 ];
 
 
 /* =========================================
-   ПЕРЕВІРКА КІЛЬКОСТІ ЗАПИТАНЬ
+   ПЕРЕВІРКА БАНКУ ЗАПИТАНЬ
 ========================================= */
 
 if (questions.length !== TOTAL) {
-    console.error("Помилка: кількість запитань не дорівнює 48.");
+    console.error("Кількість запитань не дорівнює 48.");
 }
 
 
 /* =========================================
-   РЕЄСТРАЦІЯ ТА ПОЧАТОК
+   РЕЄСТРАЦІЯ
 ========================================= */
 
 function startTest() {
+
     const surname = document.getElementById("surname").value.trim();
     const firstname = document.getElementById("firstname").value.trim();
     const className = document.getElementById("className").value;
@@ -936,39 +660,42 @@ function startTest() {
         return;
     }
 
-    student = {
-        surname,
-        firstname,
-        className
-    };
+    student = {surname, firstname, className};
 
     const saved = localStorage.getItem(STORAGE_KEY);
 
     if (saved) {
-        const data = JSON.parse(saved);
+        try {
+            const data = JSON.parse(saved);
 
-        if (
-            data.student &&
-            data.student.surname === surname &&
-            data.student.firstname === firstname &&
-            data.student.className === className &&
-            data.answers
-        ) {
-            if (!confirm("Для цього учня знайдено збережену спробу. Почати нову?")) {
-                resumeTest();
-                return;
+            if (
+                data.student &&
+                data.student.surname === surname &&
+                data.student.firstname === firstname &&
+                data.student.className === className &&
+                data.answers
+            ) {
+                if (!confirm("Для цього учня знайдено збережену спробу. Почати нову?")) {
+                    resumeTest();
+                    return;
+                }
             }
+        } catch(e) {
+            console.log("Не вдалося прочитати збережену спробу.");
         }
     }
 
     beginNewTest();
 }
 
+
 function beginNewTest() {
+
     answers = {};
     currentQuestion = 0;
     attemptId = "TEXT-" + Date.now();
-    testStarted = true;
+    startedAt = Date.now();
+    finished = false;
 
     saveProgress();
 
@@ -978,7 +705,9 @@ function beginNewTest() {
     renderQuestion();
 }
 
+
 function resumeTest() {
+
     const saved = localStorage.getItem(STORAGE_KEY);
 
     if (!saved) {
@@ -986,31 +715,51 @@ function resumeTest() {
         return;
     }
 
-    const data = JSON.parse(saved);
+    try {
+        const data = JSON.parse(saved);
 
-    if (!data.student || !data.answers) {
+        if (!data.student || !data.answers || data.finished) {
+            alert("Цю спробу вже завершено. Розпочни нову.");
+            return;
+        }
+
+        student = data.student;
+        answers = data.answers || {};
+        currentQuestion = data.currentQuestion || 0;
+        attemptId = data.attemptId || ("TEXT-" + Date.now());
+        startedAt = data.startedAt || Date.now();
+
+        document.getElementById("surname").value = student.surname;
+        document.getElementById("firstname").value = student.firstname;
+        document.getElementById("className").value = student.className;
+
+        document.getElementById("registration").classList.add("hidden");
+        document.getElementById("testSection").classList.remove("hidden");
+
+        renderQuestion();
+
+    } catch(e) {
         alert("Не вдалося відновити спробу.");
+    }
+}
+
+
+function newAttempt() {
+
+    if (!confirm("Розпочати нову спробу? Попередні збережені відповіді буде замінено.")) {
         return;
     }
 
-    student = data.student;
-    answers = data.answers || {};
-    currentQuestion = data.currentQuestion || 0;
-    attemptId = data.attemptId || ("TEXT-" + Date.now());
-    testStarted = true;
+    const surname = document.getElementById("surname").value.trim();
+    const firstname = document.getElementById("firstname").value.trim();
+    const className = document.getElementById("className").value;
 
-    document.getElementById("surname").value = student.surname;
-    document.getElementById("firstname").value = student.firstname;
-    document.getElementById("className").value = student.className;
+    if (surname && firstname && className) {
+        student = {surname, firstname, className};
+    }
 
-    document.getElementById("registration").classList.add("hidden");
-    document.getElementById("testSection").classList.remove("hidden");
-
-    renderQuestion();
-}
-
-function newAttempt() {
-    if (!confirm("Розпочати нову спробу? Попередні збережені відповіді буде замінено.")) {
+    if (!student.surname || !student.firstname || !student.className) {
+        alert("Спочатку введи дані учня.");
         return;
     }
 
@@ -1023,18 +772,23 @@ function newAttempt() {
 ========================================= */
 
 function saveProgress() {
+
     const data = {
         student,
         answers,
         currentQuestion,
         attemptId,
+        startedAt,
+        finished,
         updatedAt: new Date().toISOString()
     };
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
+
 function updateSavedInfo() {
+
     const saved = localStorage.getItem(STORAGE_KEY);
 
     if (!saved) return;
@@ -1042,7 +796,8 @@ function updateSavedInfo() {
     try {
         const data = JSON.parse(saved);
 
-        if (data.student) {
+        if (data.student && !data.finished) {
+
             document.getElementById("savedInfo").textContent =
                 "Знайдено збережену спробу для: " +
                 data.student.surname + " " +
@@ -1052,6 +807,7 @@ function updateSavedInfo() {
             document.getElementById("resumeBtn").classList.remove("hidden");
             document.getElementById("newAttemptBtn").classList.remove("hidden");
         }
+
     } catch(e) {
         console.log("Помилка читання збереженої спроби.");
     }
@@ -1063,6 +819,7 @@ function updateSavedInfo() {
 ========================================= */
 
 function renderQuestion() {
+
     const q = questions[currentQuestion];
 
     document.getElementById("progressLabel").textContent =
@@ -1097,23 +854,27 @@ function renderQuestion() {
     }
 
     if (q.type === "tf") {
-        const selected = answers[currentQuestion];
+
+        const selected = answers[currentQuestion] || [];
 
         html += `
             <label class="option">
                 <input type="radio" name="answer" value="0"
-                ${selected && selected.includes(0) ? "checked" : ""}>
+                ${selected.includes(0) ? "checked" : ""}>
                 Так
             </label>
 
             <label class="option">
                 <input type="radio" name="answer" value="1"
-                ${selected && selected.includes(1) ? "checked" : ""}>
+                ${selected.includes(1) ? "checked" : ""}>
                 Ні
             </label>
         `;
+
     } else {
+
         q.o.forEach((option, index) => {
+
             const selected = answers[currentQuestion] || [];
             const checked = selected.includes(index);
 
@@ -1134,8 +895,6 @@ function renderQuestion() {
     document.getElementById("questionArea").innerHTML = html;
 
     document.getElementById("prevBtn").disabled = currentQuestion === 0;
-    document.getElementById("prevBtn").style.opacity =
-        currentQuestion === 0 ? ".45" : "1";
 
     if (currentQuestion === TOTAL - 1) {
         document.getElementById("nextBtn").classList.add("hidden");
@@ -1152,24 +911,23 @@ function renderQuestion() {
 ========================================= */
 
 function saveCurrentAnswer() {
-    const q = questions[currentQuestion];
 
+    const q = questions[currentQuestion];
     let selected = [];
 
-    if (q.type === "tf") {
-        const input = document.querySelector('input[name="answer"]:checked');
+    if (q.type === "multi") {
 
-        if (input) selected = [Number(input.value)];
-
-    } else if (q.type === "multi") {
         document.querySelectorAll('input[name="answer"]:checked').forEach(input => {
             selected.push(Number(input.value));
         });
 
     } else {
+
         const input = document.querySelector('input[name="answer"]:checked');
 
-        if (input) selected = [Number(input.value)];
+        if (input) {
+            selected = [Number(input.value)];
+        }
     }
 
     if (selected.length > 0) {
@@ -1181,7 +939,9 @@ function saveCurrentAnswer() {
     saveProgress();
 }
 
+
 function nextQuestion() {
+
     saveCurrentAnswer();
 
     if (currentQuestion < TOTAL - 1) {
@@ -1191,7 +951,9 @@ function nextQuestion() {
     }
 }
 
+
 function previousQuestion() {
+
     saveCurrentAnswer();
 
     if (currentQuestion > 0) {
@@ -1207,6 +969,7 @@ function previousQuestion() {
 ========================================= */
 
 function isCorrect(userAnswer, correctAnswer) {
+
     if (!userAnswer) return false;
 
     if (userAnswer.length !== correctAnswer.length) return false;
@@ -1217,7 +980,9 @@ function isCorrect(userAnswer, correctAnswer) {
     return a.every((value, index) => value === b[index]);
 }
 
+
 function calculateScore() {
+
     let correct = 0;
 
     questions.forEach((q, index) => {
@@ -1228,25 +993,77 @@ function calculateScore() {
 
     return {
         correct,
-        score: correct * POINTS_PER_QUESTION
+        score: Number((correct * POINTS_PER_QUESTION).toFixed(2))
     };
 }
 
-function getGrade(score) {
-    if (score >= 11.5) return 12;
-    if (score >= 10.5) return 11;
-    if (score >= 9.5) return 10;
-    if (score >= 8.5) return 9;
-    if (score >= 7.5) return 8;
-    if (score >= 6.5) return 7;
-    if (score >= 5.5) return 6;
-    if (score >= 4.5) return 5;
-    if (score >= 3.5) return 4;
-    if (score >= 2.5) return 3;
-    if (score >= 1.5) return 2;
-    if (score >= 0.5) return 1;
 
-    return 0;
+/* =========================================
+   ПЕРЕДАВАННЯ РЕЗУЛЬТАТУ
+========================================= */
+
+function sendResult(result, grade) {
+
+    const duration = startedAt
+        ? Math.floor((Date.now() - startedAt) / 1000)
+        : 0;
+
+    const completed = Object.keys(answers).length;
+
+    // Назви полів відповідають doPost() у вашому Apps Script.
+    const payload = {
+
+        surname: student.surname,
+
+        firstName: student.firstname,
+
+        studentClass: student.className,
+
+        exercise: "Підсумковий тест — Текстовий редактор",
+
+        completed: completed,
+
+        total: TOTAL,
+
+        points: Number(result.score),
+
+        maxPoints: MAX_POINTS,
+
+        duration: duration,
+
+        attemptId: attemptId,
+
+        status: "Завершено"
+
+    };
+
+    const params = new URLSearchParams();
+    params.append("data", JSON.stringify(payload));
+
+    const status = document.getElementById("sendStatus");
+
+    status.textContent =
+        "Запит із результатом надіслано. Перевірте запис у журналі Google Таблиць.";
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: params
+    })
+    .then(() => {
+
+        status.textContent =
+            "Запит на передавання результату надіслано. Через режим no-cors сторінка не може перевірити, чи запис з'явився в таблиці.";
+
+    })
+    .catch(error => {
+
+        console.error("Помилка надсилання результату:", error);
+
+        status.textContent =
+            "Не вдалося надіслати результат. Повідомте вчителя.";
+
+    });
 }
 
 
@@ -1255,93 +1072,62 @@ function getGrade(score) {
 ========================================= */
 
 function finishTest() {
+
+    if (finished) return;
+
     saveCurrentAnswer();
 
     const unanswered = TOTAL - Object.keys(answers).length;
 
     if (unanswered > 0) {
-        if (!confirm("Залишилося без відповіді запитань: " + unanswered +
-            ". Завершити тест?")) {
+
+        if (!confirm(
+            "Залишилося без відповіді запитань: " +
+            unanswered +
+            ". Завершити тест?"
+        )) {
             return;
         }
+
     } else {
+
         if (!confirm("Завершити тест і надіслати результат?")) {
             return;
         }
     }
 
     const result = calculateScore();
-    const grade = getGrade(result.score);
+    const grade = Math.round(result.score);
+
+    finished = true;
+    saveProgress();
 
     document.getElementById("testSection").classList.add("hidden");
     document.getElementById("resultSection").classList.remove("hidden");
 
+    // Учень не бачить балів і правильних відповідей.
     document.getElementById("resultMessage").innerHTML = `
         <p style="text-align:center;font-size:20px">
             ${student.surname} ${student.firstname}
         </p>
 
-        <div class="result-number">${result.score.toFixed(2)} / 12</div>
-
         <p style="text-align:center">
-            Правильних відповідей: ${result.correct} із ${TOTAL}
+            Дякуємо за виконання тесту!
         </p>
 
         <p style="text-align:center">
-            Результат за 12-бальною шкалою: <b>${grade}</b>
+            Вашу роботу передано вчителю для перегляду результатів.
         </p>
     `;
 
     sendResult(result, grade);
+
+    window.scrollTo(0, 0);
 }
 
 
 /* =========================================
-   ВІДПРАВЛЕННЯ РЕЗУЛЬТАТУ В GOOGLE SHEETS
-========================================= */
-
-function sendResult(result, grade) {
-
-    const payload = {
-        attemptId: attemptId,
-        date: new Date().toLocaleString("uk-UA"),
-        surname: student.surname,
-        firstname: student.firstname,
-        className: student.className,
-        test: "Підсумковий тест — Текстовий редактор",
-        correct: result.correct,
-        total: TOTAL,
-        points: result.score.toFixed(2),
-        grade: grade,
-        answers: answers
-    };
-
-    const params = new URLSearchParams();
-    params.append("data", JSON.stringify(payload));
-
-    document.getElementById("sendStatus").textContent =
-        "Результат передається до журналу. Перевір його згодом у Google Таблиці.";
-
-    fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: params
-    })
-    .then(() => {
-        document.getElementById("sendStatus").textContent =
-            "Запит на відправлення результату надіслано. Через режим передачі no-cors сторінка не може підтвердити запис у таблицю.";
-    })
-    .catch(() => {
-        document.getElementById("sendStatus").textContent =
-            "Не вдалося надіслати запит. Результат залишився на цій сторінці.";
-    });
-
-    localStorage.removeItem(STORAGE_KEY);
-}
-
-
-/* =========================================
-   ПЕРЕВІРКА ЗБЕРЕЖЕНОЇ СПРОБИ
+   ЗАПУСК
 ========================================= */
 
 updateSavedInfo();
@@ -1349,4 +1135,3 @@ updateSavedInfo();
 </script>
 </body>
 </html>
-
