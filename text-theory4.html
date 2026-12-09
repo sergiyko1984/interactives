@@ -1,1 +1,1058 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Створення та оформлення формул — Інтерактивні матеріали</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #253247;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    background: linear-gradient(135deg, #ffffff, #e8f1ff);
+    padding: 35px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    border: 1px solid #dce6f2;
+    box-shadow: 0 5px 18px rgba(30, 60, 100, 0.07);
+}
+
+header h1 {
+    color: #174a83;
+    margin: 0 0 12px;
+    font-size: 30px;
+}
+
+header p {
+    margin: 0;
+    color: #52647b;
+    font-size: 17px;
+}
+
+.nav {
+    margin: 20px 0;
+}
+
+.nav a {
+    display: inline-block;
+    text-decoration: none;
+    color: #1765b0;
+    background: #fff;
+    border: 1px solid #d8e4f0;
+    padding: 10px 17px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.nav a:hover {
+    background: #e5f1ff;
+}
+
+.section {
+    background: #fff;
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 15px rgba(30, 60, 100, 0.06);
+    border: 1px solid #e2eaf2;
+}
+
+.section h2 {
+    color: #175b9e;
+    margin-top: 0;
+    font-size: 23px;
+    border-bottom: 2px solid #e3edf7;
+    padding-bottom: 12px;
+}
+
+.section h3 {
+    color: #245f94;
+    margin-top: 25px;
+}
+
+.example {
+    background: #f3f8fd;
+    border-left: 5px solid #438bd0;
+    border-radius: 9px;
+    padding: 17px 22px;
+    margin: 18px 0;
+}
+
+.example-title {
+    font-weight: bold;
+    color: #1d5b94;
+    margin-bottom: 8px;
+}
+
+.note {
+    background: #fff8e8;
+    border-left: 5px solid #e6ad36;
+    border-radius: 9px;
+    padding: 15px 20px;
+    margin: 18px 0;
+}
+
+.success {
+    background: #edfaf1;
+    border-left: 5px solid #42a66b;
+    border-radius: 9px;
+    padding: 15px 20px;
+    margin: 18px 0;
+}
+
+.danger {
+    background: #fff0f0;
+    border-left: 5px solid #dc6868;
+    border-radius: 9px;
+    padding: 15px 20px;
+    margin: 18px 0;
+}
+
+.visual {
+    background: #f8fafc;
+    border: 1px solid #dce6f0;
+    border-radius: 13px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.visual-title {
+    font-weight: bold;
+    color: #365b7d;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.formula {
+    background: white;
+    border: 1px solid #d8e1eb;
+    border-radius: 10px;
+    padding: 22px;
+    text-align: center;
+    margin: 12px 0;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 25px;
+    color: #174e80;
+    overflow-x: auto;
+}
+
+.formula-small {
+    font-size: 21px;
+}
+
+.formula-label {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: #64748b;
+    margin-top: 8px;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.column-card {
+    background: #f7faff;
+    border: 1px solid #dce7f3;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.column-card h3 {
+    margin-top: 0;
+}
+
+.compare {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.compare-card {
+    background: #f7faff;
+    border: 1px solid #dce7f3;
+    border-radius: 12px;
+    padding: 17px;
+    text-align: center;
+}
+
+.compare-card .symbol {
+    font-size: 32px;
+    color: #2876b9;
+    margin-bottom: 8px;
+    font-family: "Cambria Math", serif;
+}
+
+.compare-card strong {
+    display: block;
+    color: #245b91;
+    margin-bottom: 8px;
+}
+
+.steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+}
+
+.steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 12px 15px 12px 55px;
+    margin: 10px 0;
+    background: #f3f8fd;
+    border-radius: 9px;
+}
+
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 13px;
+    top: 10px;
+    width: 28px;
+    height: 28px;
+    background: #2674b9;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+}
+
+.code {
+    background: #edf2f7;
+    border-radius: 6px;
+    padding: 3px 7px;
+    font-family: Consolas, monospace;
+    color: #174e80;
+}
+
+.toolbar {
+    background: #eaf1f8;
+    border: 1px solid #d1dfed;
+    border-radius: 10px;
+    padding: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 15px 0;
+}
+
+.tool {
+    background: white;
+    border: 1px solid #cbd8e5;
+    border-radius: 7px;
+    padding: 10px 15px;
+    text-align: center;
+    min-width: 100px;
+}
+
+.tool b {
+    display: block;
+    color: #205b91;
+    font-size: 20px;
+}
+
+.tool span {
+    font-size: 13px;
+    color: #52647b;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    background: white;
+}
+
+th, td {
+    border: 1px solid #d7e1eb;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #e8f1fa;
+    color: #244f77;
+}
+
+tr:nth-child(even) td {
+    background: #f8fafc;
+}
+
+footer {
+    text-align: center;
+    color: #718096;
+    padding: 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 750px) {
+    body {
+        padding: 12px;
+    }
+
+    header {
+        padding: 23px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .section {
+        padding: 20px;
+    }
+
+    .columns,
+    .compare {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        font-size: 14px;
+    }
+
+    th, td {
+        padding: 8px;
+    }
+
+    .formula {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>Створення та оформлення формул у текстовому редакторі</h1>
+    <p>
+        Як створювати математичні вирази, використовувати спеціальні
+        символи та оформлювати формули в Microsoft Word.
+    </p>
+</header>
+
+<div class="nav">
+    <a href="text-theory.html">← До теоретичних матеріалів</a>
+</div>
+
+<!-- РОЗДІЛ 1 -->
+<section class="section">
+    <h2>1. Що таке формула і для чого вона потрібна?</h2>
+
+    <p>
+        У документах часто потрібно записувати математичні вирази,
+        рівняння, дроби, корені, степені та інші спеціальні позначення.
+        Для цього використовують інструменти створення формул.
+    </p>
+
+    <p>
+        <b>Формула</b> — це запис, який за допомогою математичних
+        символів, чисел і букв відображає певну залежність,
+        правило або математичне співвідношення.
+    </p>
+
+    <div class="visual">
+        <div class="visual-title">Приклади математичних формул</div>
+
+        <div class="formula">S = a · b</div>
+        <div class="formula-label">Площа прямокутника</div>
+
+        <div class="formula">v = s / t</div>
+        <div class="formula-label">Швидкість руху</div>
+
+        <div class="formula">a² + b² = c²</div>
+        <div class="formula-label">Теорема Піфагора</div>
+    </div>
+
+    <p>Формули використовують у різних галузях:</p>
+
+    <div class="columns">
+        <div class="column-card">
+            <h3>Математика</h3>
+            <p>Рівняння, дроби, степені, корені, функції.</p>
+        </div>
+
+        <div class="column-card">
+            <h3>Фізика</h3>
+            <p>Формули швидкості, сили, енергії, густини.</p>
+        </div>
+
+        <div class="column-card">
+            <h3>Хімія</h3>
+            <p>Хімічні формули та рівняння реакцій.</p>
+        </div>
+
+        <div class="column-card">
+            <h3>Економіка</h3>
+            <p>Розрахунки відсотків, прибутку та витрат.</p>
+        </div>
+    </div>
+
+    <div class="success">
+        <b>Запам'ятайте!</b> Формули в текстовому редакторі можна
+        створювати за допомогою спеціального інструмента, а не
+        набирати всі символи звичайним текстом.
+    </div>
+</section>
+
+<!-- РОЗДІЛ 2 -->
+<section class="section">
+    <h2>2. Інструменти для роботи з формулами в Microsoft Word</h2>
+
+    <p>
+        У Microsoft Word для створення математичних виразів
+        використовується спеціальний інструмент <b>Формула</b>
+        (Equation).
+    </p>
+
+    <p>
+        Він розміщений на вкладці <b>Вставлення</b> у групі
+        <b>Символи</b>.
+    </p>
+
+    <div class="visual">
+        <div class="visual-title">Схематичне розташування інструмента</div>
+
+        <div class="toolbar">
+            <div class="tool">
+                <b>Вставлення</b>
+                <span>Вкладка</span>
+            </div>
+
+            <div class="tool">
+                <b>Ω</b>
+                <span>Символ</span>
+            </div>
+
+            <div class="tool">
+                <b>π</b>
+                <span>Формула</span>
+            </div>
+        </div>
+
+        <div class="formula formula-small">
+            <span style="color:#2674b9;">π</span> = 3,14159...
+        </div>
+    </div>
+
+    <p>
+        Після вставлення формули Word відкриває спеціальну вкладку
+        <b>Конструктор формул</b> (Equation). Вона містить інструменти
+        для побудови математичних виразів.
+    </p>
+
+    <div class="note">
+        Назви та розташування деяких кнопок можуть відрізнятися
+        залежно від версії Microsoft Word.
+    </div>
+</section>
+
+<!-- РОЗДІЛ 3 -->
+<section class="section">
+    <h2>3. Як вставити формулу в документ?</h2>
+
+    <p>Щоб вставити формулу в документ Word, виконайте такі дії:</p>
+
+    <ol class="steps">
+        <li>Відкрийте документ Microsoft Word.</li>
+        <li>Встановіть курсор у місце, де має бути формула.</li>
+        <li>Перейдіть на вкладку <b>Вставлення</b>.</li>
+        <li>Знайдіть групу <b>Символи</b>.</li>
+        <li>Натисніть кнопку <b>Формула</b>.</li>
+        <li>У документі з'явиться поле для введення формули.</li>
+        <li>Введіть потрібний вираз за допомогою клавіатури або інструментів конструктора.</li>
+    </ol>
+
+    <div class="visual">
+        <div class="visual-title">Як виглядає поле для формули</div>
+
+        <div style="background:white;border:2px dashed #6ba2d6;border-radius:10px;padding:25px;text-align:center;">
+            <span style="font-family:'Cambria Math',serif;font-size:27px;color:#1e5c94;">
+                a² + b² = c²
+            </span>
+            <p style="color:#718096;font-size:13px;margin-bottom:0;">
+                Область введення математичного виразу
+            </p>
+        </div>
+    </div>
+
+    <div class="note">
+        <b>Швидкий спосіб:</b> у багатьох версіях Word можна
+        скористатися комбінацією клавіш <span class="code">Alt + =</span>,
+        щоб створити нове поле формули.
+    </div>
+</section>
+
+<!-- РОЗДІЛ 4 -->
+<section class="section">
+    <h2>4. Конструктор формул (Equation)</h2>
+
+    <p>
+        Після вставлення формули з'являється вкладка
+        <b>Конструктор</b>. Вона містить готові структури,
+        за допомогою яких можна створювати складні математичні вирази.
+    </p>
+
+    <div class="compare">
+        <div class="compare-card">
+            <div class="symbol">a/b</div>
+            <strong>Дроби</strong>
+            Створення звичайних і складених дробів.
+        </div>
+
+        <div class="compare-card">
+            <div class="symbol">x²</div>
+            <strong>Індекси</strong>
+            Степені та нижні індекси.
+        </div>
+
+        <div class="compare-card">
+            <div class="symbol">√x</div>
+            <strong>Радикали</strong>
+            Квадратні та інші корені.
+        </div>
+
+        <div class="compare-card">
+            <div class="symbol">∑</div>
+            <strong>Великі оператори</strong>
+            Суми та добутки.
+        </div>
+
+        <div class="compare-card">
+            <div class="symbol">∫</div>
+            <strong>Інтеграли</strong>
+            Різні види інтегралів.
+        </div>
+
+        <div class="compare-card">
+            <div class="symbol">( )</div>
+            <strong>Дужки</strong>
+            Групування виразів.
+        </div>
+    </div>
+
+    <p>
+        Користувач може вибрати готову структуру та заповнити
+        її відповідними числами, буквами або символами.
+    </p>
+</section>
+
+<!-- РОЗДІЛ 5 -->
+<section class="section">
+    <h2>5. Створення дробів</h2>
+
+    <p>
+        <b>Дріб</b> — це математичний вираз, який складається
+        з чисельника та знаменника, розділених горизонтальною рискою.
+    </p>
+
+    <div class="visual">
+        <div class="visual-title">Будова звичайного дробу</div>
+
+        <div class="formula">
+            <span style="display:inline-block;text-align:center;vertical-align:middle;">
+                <span style="display:block;border-bottom:2px solid #174e80;padding:0 15px;">a</span>
+                <span style="display:block;padding:0 15px;">b</span>
+            </span>
+        </div>
+
+        <div class="columns">
+            <div class="column-card">
+                <h3>Чисельник</h3>
+                <p>Число або вираз, розташований над дробовою рискою.</p>
+            </div>
+
+            <div class="column-card">
+                <h3>Знаменник</h3>
+                <p>Число або вираз, розташований під дробовою рискою.</p>
+            </div>
+        </div>
+    </div>
+
+    <h3>Приклади дробів</h3>
+
+    <div class="formula">1/2 + 1/3 = 5/6</div>
+
+    <div class="formula">
+        (a + b) / c
+    </div>
+
+    <div class="formula">
+        (x² + 1) / (x - 2)
+    </div>
+
+    <p>
+        У Word для створення дробу потрібно відкрити меню
+        <b>Дріб</b> на вкладці Конструктор та вибрати потрібний
+        шаблон: звичайний дріб, зі скісною рискою або інший варіант.
+    </p>
+
+    <div class="note">
+        Не варто створювати складні дроби за допомогою пробілів
+        і звичайної риски. Використовуйте спеціальну структуру
+        дробу, щоб чисельник і знаменник правильно вирівнювалися.
+    </div>
+</section>
+
+<!-- РОЗДІЛ 6 -->
+<section class="section">
+    <h2>6. Степені та індекси</h2>
+
+    <p>
+        У математичних формулах часто використовують верхні
+        та нижні індекси.
+    </p>
+
+    <div class="columns">
+        <div class="column-card">
+            <h3>Верхній індекс</h3>
+            <p>
+                Розташовується праворуч угорі від основного символу.
+                Найчастіше використовується для запису степенів.
+            </p>
+
+            <div class="formula">a²</div>
+            <div class="formula">x³</div>
+            <div class="formula">2⁵</div>
+        </div>
+
+        <div class="column-card">
+            <h3>Нижній індекс</h3>
+            <p>
+                Розташовується праворуч унизу від основного символу.
+                Використовується, наприклад, у формулах хімії.
+            </p>
+
+            <div class="formula">H₂O</div>
+            <div class="formula">CO₂</div>
+            <div class="formula">a₁</div>
+        </div>
+    </div>
+
+    <h3>Приклади використання</h3>
+
+    <div class="visual">
+        <div class="formula">a² + b² = c²</div>
+        <div class="formula-label">Квадрати змінних</div>
+
+        <div class="formula">x₁ + x₂ = 10</div>
+        <div class="formula-label">Нижні індекси змінних</div>
+
+        <div class="formula">xⁿ</div>
+        <div class="formula-label">Степінь із показником n</div>
+    </div>
+
+    <p>
+        Для створення таких виразів у Word використовуйте меню
+        <b>Індекс</b> на вкладці Конструктор. У ньому можна
+        вибрати верхній, нижній або комбінований індекс.
+    </p>
+</section>
+
+<!-- РОЗДІЛ 7 -->
+<section class="section">
+    <h2>7. Корені та радикали</h2>
+
+    <p>
+        Корінь — це математичний вираз, який позначається
+        спеціальним символом √.
+    </p>
+
+    <div class="visual">
+        <div class="visual-title">Приклади коренів</div>
+
+        <div class="formula">√25 = 5</div>
+        <div class="formula">√(a + b)</div>
+        <div class="formula">∛8 = 2</div>
+        <div class="formula">⁴√16 = 2</div>
+    </div>
+
+    <p>
+        У Word можна створити квадратний, кубічний або корінь
+        довільного степеня.
+    </p>
+
+    <ol class="steps">
+        <li>Вставте нову формулу.</li>
+        <li>Перейдіть на вкладку Конструктор.</li>
+        <li>Відкрийте меню <b>Радикал</b>.</li>
+        <li>Виберіть потрібний тип кореня.</li>
+        <li>Заповніть поле під знаком кореня та, за потреби, показник кореня.</li>
+    </ol>
+
+    <div class="note">
+        Радикали зручні для запису математичних виразів, які
+        містять квадратні, кубічні та інші корені.
+    </div>
+</section>
+
+<!-- РОЗДІЛ 8 -->
+<section class="section">
+    <h2>8. Дужки та математичні оператори</h2>
+
+    <p>
+        Дужки використовують для об'єднання частин виразу
+        та визначення порядку виконання математичних дій.
+    </p>
+
+    <div class="visual">
+        <div class="visual-title">Різні види дужок</div>
+
+        <div class="formula">(a + b)</div>
+        <div class="formula">[a + (b · c)]</div>
+        <div class="formula">{a + [b · (c + d)]}</div>
+    </div>
+
+    <h3>Математичні оператори</h3>
+
+    <table>
+        <tr>
+            <th>Символ</th>
+            <th>Назва</th>
+            <th>Приклад</th>
+        </tr>
+        <tr>
+            <td>+</td>
+            <td>Додавання</td>
+            <td>a + b</td>
+        </tr>
+        <tr>
+            <td>−</td>
+            <td>Віднімання</td>
+            <td>a − b</td>
+        </tr>
+        <tr>
+            <td>×</td>
+            <td>Множення</td>
+            <td>a × b</td>
+        </tr>
+        <tr>
+            <td>÷</td>
+            <td>Ділення</td>
+            <td>a ÷ b</td>
+        </tr>
+        <tr>
+            <td>±</td>
+            <td>Плюс-мінус</td>
+            <td>x = ±5</td>
+        </tr>
+        <tr>
+            <td>≠</td>
+            <td>Не дорівнює</td>
+            <td>a ≠ b</td>
+        </tr>
+        <tr>
+            <td>≤</td>
+            <td>Менше або дорівнює</td>
+            <td>x ≤ 10</td>
+        </tr>
+        <tr>
+            <td>≥</td>
+            <td>Більше або дорівнює</td>
+            <td>x ≥ 0</td>
+        </tr>
+    </table>
+</section>
+
+<!-- РОЗДІЛ 9 -->
+<section class="section">
+    <h2>9. Суми, добутки та інтеграли</h2>
+
+    <p>
+        Для складніших математичних виразів використовують
+        спеціальні великі оператори.
+    </p>
+
+    <h3>Знак суми</h3>
+
+    <div class="formula">∑</div>
+
+    <p>
+        Символ суми використовується для запису додавання
+        послідовності чисел або виразів.
+    </p>
+
+    <div class="formula">
+        1 + 2 + 3 + 4 + 5 = 15
+    </div>
+
+    <div class="formula">
+        ∑ᵢ₌₁ⁿ i
+    </div>
+
+    <h3>Знак добутку</h3>
+
+    <div class="formula">∏</div>
+
+    <p>
+        Символ добутку використовується для позначення
+        множення послідовності чисел або виразів.
+    </p>
+
+    <h3>Знак інтеграла</h3>
+
+    <div class="formula">∫</div>
+
+    <p>
+        Інтеграл — математичний символ, який використовується
+        у вищій математиці.
+    </p>
+
+    <div class="visual">
+        <div class="visual-title">Приклади математичних записів</div>
+        <div class="formula">∫ x dx</div>
+        <div class="formula">∫₀¹ x² dx</div>
+        <div class="formula">∑ᵢ₌₁ⁿ aᵢ</div>
+        <div class="formula">∏ᵢ₌₁ⁿ aᵢ</div>
+    </div>
+
+    <p>
+        У Word ці структури можна вставити через відповідні
+        меню конструктора формул.
+    </p>
+</section>
+
+<!-- РОЗДІЛ 10 -->
+<section class="section">
+    <h2>10. Грецькі літери та спеціальні символи</h2>
+
+    <p>
+        У математиці та фізиці часто використовують грецькі літери.
+        Вони можуть позначати кути, коефіцієнти, величини
+        та інші математичні поняття.
+    </p>
+
+    <div class="visual">
+        <div class="visual-title">Поширені грецькі літери</div>
+
+        <table>
+            <tr>
+                <th>Символ</th>
+                <th>Назва</th>
+                <th>Символ</th>
+                <th>Назва</th>
+            </tr>
+            <tr>
+                <td>α</td>
+                <td>Альфа</td>
+                <td>Α</td>
+                <td>Альфа велика</td>
+            </tr>
+            <tr>
+                <td>β</td>
+                <td>Бета</td>
+                <td>Β</td>
+                <td>Бета велика</td>
+            </tr>
+            <tr>
+                <td>γ</td>
+                <td>Гамма</td>
+                <td>Γ</td>
+                <td>Гамма велика</td>
+            </tr>
+            <tr>
+                <td>δ</td>
+                <td>Дельта</td>
+                <td>Δ</td>
+                <td>Дельта велика</td>
+            </tr>
+            <tr>
+                <td>π</td>
+                <td>Пі</td>
+                <td>Σ</td>
+                <td>Сигма</td>
+            </tr>
+            <tr>
+                <td>θ</td>
+                <td>Тета</td>
+                <td>Ω</td>
+                <td>Омега</td>
+            </tr>
+            <tr>
+                <td>λ</td>
+                <td>Лямбда</td>
+                <td>μ</td>
+                <td>Мю</td>
+            </tr>
+        </table>
+    </div>
+
+    <h3>Приклади використання</h3>
+
+    <div class="formula">α + β = 90°</div>
+    <div class="formula">π ≈ 3,14159</div>
+    <div class="formula">Δ = b² − 4ac</div>
+    <div class="formula">λ = v / f</div>
+
+    <p>
+        Для вставлення таких символів можна скористатися
+        меню спеціальних символів або відповідними інструментами
+        конструктора формул.
+    </p>
+</section>
+
+<!-- РОЗДІЛ 11 -->
+<section class="section">
+    <h2>11. Редагування та форматування формул</h2>
+
+    <p>
+        Після створення формули її можна змінювати, доповнювати
+        та форматувати.
+    </p>
+
+    <h3>Що можна змінювати?</h3>
+
+    <ul>
+        <li>додавати та видаляти математичні символи;</li>
+        <li>замінювати числа та змінні;</li>
+        <li>додавати нові дроби, корені та індекси;</li>
+        <li>змінювати розташування формули в документі;</li>
+        <li>змінювати розмір шрифту та колір;</li>
+        <li>вирівнювати формулу відносно тексту.</li>
+    </ul>
+
+    <div class="visual">
+        <div class="visual-title">Приклад редагування формули</div>
+
+        <div class="columns">
+            <div class="column-card">
+                <h3>Початкова формула</h3>
+                <div class="formula">S = a · b</div>
+            </div>
+
+            <div class="column-card">
+                <h3>Змінена формула</h3>
+                <div class="formula">S = 12 · 5 = 60</div>
+            </div>
+        </div>
+    </div>
+
+    <h3>Режими відображення формул</h3>
+
+    <p>
+        У Word формулу можна розміщувати безпосередньо в рядку
+        з текстом або окремо, на власному рядку.
+    </p>
+
+    <div class="example">
+        <div class="example-title">Формула в рядку:</div>
+        Площа прямокутника визначається формулою
+        <span style="font-family:'Cambria Math',serif;color:#175b9e;font-size:20px;">S = a · b</span>.
+    </div>
+
+    <div class="example">
+        <div class="example-title">Формула окремим рядком:</div>
+        <div class="formula">S = a · b</div>
+    </div>
+
+    <div class="note">
+        Якщо потрібно змінити сам математичний вираз, достатньо
+        клацнути по ньому та перейти до редагування формули.
+    </div>
+</section>
+
+<!-- РОЗДІЛ 12 -->
+<section class="section">
+    <h2>12. Типові помилки під час створення формул</h2>
+
+    <table>
+        <tr>
+            <th>Помилка</th>
+            <th>Як правильно?</th>
+        </tr>
+        <tr>
+            <td>Створювати дроби за допомогою пробілів і рисок.</td>
+            <td>Використовувати готову структуру дробу.</td>
+        </tr>
+        <tr>
+            <td>Набирати степені як звичайний текст.</td>
+            <td>Використовувати верхні індекси.</td>
+        </tr>
+        <tr>
+            <td>Набирати нижні індекси за допомогою пробілів.</td>
+            <td>Використовувати інструмент нижнього індексу.</td>
+        </tr>
+        <tr>
+            <td>Вставляти спеціальні символи з випадкових шрифтів.</td>
+            <td>Використовувати інструменти формул і символів Word.</td>
+        </tr>
+        <tr>
+            <td>Змішувати формули зі звичайним текстом без вирівнювання.</td>
+            <td>Правильно розташовувати формули в документі.</td>
+        </tr>
+        <tr>
+            <td>Використовувати різні стилі формул в одному документі.</td>
+            <td>Дотримуватися єдиного оформлення.</td>
+        </tr>
+    </table>
+
+    <div class="danger">
+        <b>Зверніть увагу!</b> Звичайний текстовий запис на зразок
+        <span class="code">(a+b)/c</span> не завжди виглядає так само,
+        як повноцінна математична формула з правильно розташованими
+        чисельником і знаменником.
+    </div>
+</section>
+
+<!-- РОЗДІЛ 13 -->
+<section class="section">
+    <h2>13. Підсумок</h2>
+
+    <p>Після вивчення цієї теми потрібно знати:</p>
+
+    <ul>
+        <li>що таке формула та для чого її використовують;</li>
+        <li>де розміщений інструмент створення формул у Word;</li>
+        <li>як вставляти формули в документ;</li>
+        <li>як створювати дроби, степені та індекси;</li>
+        <li>як додавати корені та математичні оператори;</li>
+        <li>як використовувати грецькі літери та спеціальні символи;</li>
+        <li>як редагувати й форматувати математичні вирази.</li>
+    </ul>
+
+    <div class="success">
+        <b>Головна думка:</b> інструменти створення формул у
+        текстовому редакторі дають змогу оформлювати математичні
+        вирази професійно, акуратно та зрозуміло.
+    </div>
+</section>
+
+<div class="nav">
+    <a href="text-theory.html">← Повернутися до теоретичних матеріалів</a>
+</div>
+
+<footer>
+    Інтерактивні матеріали з інформатики
+</footer>
+
+</div>
+</body>
+</html>
+
