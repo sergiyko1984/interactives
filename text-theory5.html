@@ -1,1 +1,1064 @@
 
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Посилання і гіперпосилання — Word 2021</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 16px;
+    font-family: Arial, sans-serif;
+    background: #f2f5fa;
+    color: #263445;
+    line-height: 1.65;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.header {
+    background: linear-gradient(135deg, #1769aa, #3b91d4);
+    color: white;
+    padding: 35px 25px;
+    border-radius: 18px;
+    text-align: center;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(0,0,0,0.10);
+}
+
+.header h1 {
+    margin: 0 0 12px;
+    font-size: 30px;
+}
+
+.header p {
+    margin: 0;
+    font-size: 16px;
+    opacity: 0.95;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.nav a {
+    display: inline-block;
+    text-decoration: none;
+    color: #1769aa;
+    background: white;
+    border: 1px solid #d8e3ef;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.nav a:hover {
+    background: #1769aa;
+    color: white;
+}
+
+.section {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.045);
+}
+
+.section h2 {
+    color: #1769aa;
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e5edf5;
+    font-size: 23px;
+}
+
+.section h3 {
+    color: #245d89;
+    margin-top: 23px;
+}
+
+.note {
+    background: #eaf4ff;
+    border-left: 5px solid #2384cf;
+    padding: 14px 17px;
+    border-radius: 8px;
+    margin: 17px 0;
+}
+
+.warning {
+    background: #fff5df;
+    border-left: 5px solid #e6a12b;
+    padding: 14px 17px;
+    border-radius: 8px;
+    margin: 17px 0;
+}
+
+.success {
+    background: #e9f8ef;
+    border-left: 5px solid #32a66a;
+    padding: 14px 17px;
+    border-radius: 8px;
+    margin: 17px 0;
+}
+
+.path {
+    display: inline-block;
+    background: #e9f1fa;
+    color: #155b91;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-weight: bold;
+    margin: 3px 2px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+    margin: 18px 0;
+}
+
+.card {
+    background: #f5f8fc;
+    border: 1px solid #dce6f0;
+    border-radius: 12px;
+    padding: 17px;
+}
+
+.card strong {
+    display: block;
+    color: #1769aa;
+    margin-bottom: 7px;
+}
+
+.illustration {
+    background: #f7f9fc;
+    border: 1px solid #dce5ef;
+    border-radius: 13px;
+    padding: 20px;
+    margin: 18px 0;
+    text-align: center;
+}
+
+.fake-ribbon {
+    background: #e9edf3;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.fake-ribbon span {
+    display: inline-block;
+    background: white;
+    padding: 7px 10px;
+    border-radius: 5px;
+    margin: 3px;
+    border: 1px solid #d4dce6;
+}
+
+.fake-dialog {
+    background: white;
+    border: 1px solid #aebdcd;
+    border-radius: 8px;
+    max-width: 480px;
+    margin: 15px auto;
+    padding: 18px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.fake-dialog label {
+    display: block;
+    color: #526477;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.fake-input {
+    border: 1px solid #aebdcd;
+    background: #fff;
+    padding: 9px;
+    border-radius: 4px;
+    margin-top: 4px;
+    color: #263445;
+    overflow-wrap: anywhere;
+}
+
+.fake-button {
+    display: inline-block;
+    background: #1769aa;
+    color: white;
+    border-radius: 5px;
+    padding: 7px 17px;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+.steps {
+    counter-reset: step;
+    list-style: none;
+    padding: 0;
+}
+
+.steps li {
+    counter-increment: step;
+    position: relative;
+    padding: 10px 10px 10px 48px;
+    margin: 10px 0;
+    background: #f5f8fc;
+    border-radius: 9px;
+}
+
+.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 12px;
+    top: 9px;
+    width: 26px;
+    height: 26px;
+    background: #247fc1;
+    color: white;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 26px;
+    font-weight: bold;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    min-width: 520px;
+}
+
+th, td {
+    border: 1px solid #d6e0ea;
+    padding: 11px;
+    text-align: left;
+}
+
+th {
+    background: #eaf3fb;
+    color: #195e91;
+}
+
+.demo-area {
+    background: #f5f8fc;
+    border: 1px solid #dce5ef;
+    padding: 18px;
+    border-radius: 10px;
+    margin: 16px 0;
+}
+
+.demo-document {
+    max-width: 570px;
+    margin: 12px auto;
+    padding: 25px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 3px 9px rgba(0,0,0,0.07);
+    text-align: left;
+    min-height: 190px;
+}
+
+.demo-document a {
+    color: #0563c1;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.demo-document .heading {
+    color: #263445;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.demo-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 15px 0;
+}
+
+button {
+    border: none;
+    background: #247fc1;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #155b91;
+}
+
+.quiz-question {
+    background: #f6f9fc;
+    padding: 17px;
+    border-radius: 10px;
+    margin: 15px 0;
+    border: 1px solid #dce5ef;
+}
+
+.quiz-question label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+}
+
+#result {
+    font-weight: bold;
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.resource-link {
+    display: block;
+    padding: 14px 16px;
+    margin: 10px 0;
+    background: #f3f8fd;
+    border: 1px solid #d8e6f3;
+    border-radius: 9px;
+    color: #1769aa;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.resource-link:hover {
+    background: #e5f1fc;
+    text-decoration: underline;
+}
+
+.resource-link small {
+    display: block;
+    color: #596b7d;
+    font-weight: normal;
+    margin-top: 4px;
+}
+
+.footer {
+    text-align: center;
+    color: #718096;
+    padding: 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px 9px;
+    }
+
+    .header {
+        padding: 25px 15px;
+    }
+
+    .header h1 {
+        font-size: 23px;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .section h2 {
+        font-size: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header class="header">
+    <h1>🔗 Посилання і гіперпосилання</h1>
+    <p>Теоретичний матеріал з інформатики</p>
+    <p><strong>Microsoft Word 2021</strong></p>
+</header>
+
+<nav class="nav">
+    <a href="text-theory.html">← До всіх тем</a>
+    <a href="text-editor.html">На головну розділу</a>
+</nav>
+
+<!-- 1 -->
+<section class="section">
+<h2>1. Що таке посилання та гіперпосилання?</h2>
+
+<p>Під час роботи з текстовими документами часто виникає потреба переходити до інших документів, вебсторінок або окремих частин того самого документа.</p>
+
+<p>Для цього використовують <strong>гіперпосилання</strong> — спеціальні елементи документа, натискання на які дає змогу перейти до певного місця або ресурсу.</p>
+
+<div class="grid">
+    <div class="card">
+        <strong>🌐 Посилання на вебсторінку</strong>
+        Відкриває сайт або конкретну сторінку в Інтернеті.
+    </div>
+    <div class="card">
+        <strong>📁 Посилання на файл</strong>
+        Дозволяє відкрити документ, зображення або інший файл на комп'ютері.
+    </div>
+    <div class="card">
+        <strong>📄 Посилання в документі</strong>
+        Переміщує до певного заголовка або місця в тому самому документі.
+    </div>
+    <div class="card">
+        <strong>✉️ Посилання на електронну пошту</strong>
+        Відкриває програму електронної пошти для створення нового повідомлення.
+    </div>
+</div>
+
+<div class="note">
+<strong>Запам'ятай!</strong> Гіперпосилання може бути створене не лише з тексту, а й із зображення, фігури або іншого об'єкта документа.
+</div>
+</section>
+
+<!-- 2 -->
+<section class="section">
+<h2>2. Як виглядає гіперпосилання?</h2>
+
+<p>Зазвичай у Word гіперпосилання має синій колір і підкреслення. Але його зовнішній вигляд можна змінити.</p>
+
+<div class="illustration">
+    <div class="demo-document">
+        <p class="heading">Корисні ресурси</p>
+        <p>Навчальні матеріали з інформатики:</p>
+        <p><a href="#" onclick="return false;">Відкрити навчальний сайт</a></p>
+        <p><a href="#" onclick="return false;">Перейти до електронної бібліотеки</a></p>
+        <p><a href="#" onclick="return false;">Завантажити документ</a></p>
+    </div>
+    <p>Приклад вигляду гіперпосилань у текстовому документі</p>
+</div>
+
+<p>У Word 2021 для переходу за гіперпосиланням зазвичай потрібно утримувати клавішу Ctrl і клацнути посилання лівою кнопкою миші.</p>
+
+<div class="warning">
+Не натискай на невідомі посилання в документах, отриманих від незнайомих людей. Перед переходом перевіряй адресу та переконайся, що ресурс безпечний.
+</div>
+</section>
+
+<!-- 3 -->
+<section class="section">
+<h2>3. Створення гіперпосилання на вебсторінку</h2>
+
+<p>Найчастіше гіперпосилання використовують для переходу на сайти та вебсторінки.</p>
+
+<h3>Послідовність дій у Word 2021</h3>
+
+<ol class="steps">
+    <li>Введи в документ текст, який буде гіперпосиланням. Наприклад: «Навчальний портал».</li>
+    <li>Виділи цей текст мишею.</li>
+    <li>Відкрий вкладку <span class="path">Вставлення</span>.</li>
+    <li>У групі «Посилання» натисни кнопку <span class="path">Посилання</span>.</li>
+    <li>Також можна скористатися комбінацією клавіш <strong>Ctrl + K</strong>.</li>
+    <li>У вікні вставлення гіперпосилання введи адресу вебсторінки в поле «Адреса».</li>
+    <li>Натисни кнопку «OK».</li>
+</ol>
+
+<div class="illustration">
+    <div class="fake-ribbon">
+        <strong>Вкладка Вставлення</strong><br>
+        <span>Сторінки</span>
+        <span>Таблиця</span>
+        <span>Зображення</span>
+        <span style="background:#d7ebff;border-color:#3987c2;">🔗 Посилання</span>
+        <span>Колонтитули</span>
+    </div>
+
+    <div class="fake-dialog">
+        <strong>Вставлення гіперпосилання</strong>
+        <label>Текст, що відображатиметься:</label>
+        <div class="fake-input">Навчальний портал</div>
+        <label>Адреса:</label>
+        <div class="fake-input">https://example.com</div>
+        <div style="text-align:right;">
+            <span class="fake-button">OK</span>
+        </div>
+    </div>
+    <p>Схематичний вигляд вікна створення гіперпосилання</p>
+</div>
+
+<div class="note">
+<strong>Корисно знати:</strong> комбінація клавіш Ctrl + K відкриває вікно вставлення гіперпосилання. Це один із найшвидших способів створення посилань у Word 2021.
+</div>
+</section>
+
+<!-- 4 -->
+<section class="section">
+<h2>4. Автоматичне створення гіперпосилання</h2>
+
+<p>Word 2021 може автоматично перетворювати введену вебадресу на гіперпосилання.</p>
+
+<h3>Як це працює?</h3>
+
+<ol class="steps">
+    <li>Введи в документ адресу вебсайту, наприклад: <strong>https://www.microsoft.com</strong>.</li>
+    <li>Натисни клавішу Enter або пробіл.</li>
+    <li>Word автоматично перетворить адресу на гіперпосилання.</li>
+</ol>
+
+<div class="illustration">
+    <div style="background:white;border:1px solid #d6e0ea;border-radius:8px;padding:20px;max-width:450px;margin:auto;text-align:left;">
+        <p><strong>До натискання Enter:</strong></p>
+        <p style="color:#333;">https://www.microsoft.com</p>
+        <hr style="border:0;border-top:1px solid #e0e6ed;">
+        <p><strong>Після натискання Enter:</strong></p>
+        <p style="color:#0563c1;text-decoration:underline;">https://www.microsoft.com</p>
+    </div>
+    <p>Приклад автоматичного перетворення адреси на гіперпосилання</p>
+</div>
+
+<div class="note">
+Якщо Word автоматично створив посилання, але воно не потрібне, одразу натисни Ctrl + Z, щоб скасувати автоматичне форматування.
+</div>
+</section>
+
+<!-- 5 -->
+<section class="section">
+<h2>5. Посилання на файл, збережений на комп'ютері</h2>
+
+<p>У Word 2021 можна створити гіперпосилання, яке відкриватиме інший файл, наприклад презентацію, електронну таблицю або PDF-документ.</p>
+
+<h3>Послідовність дій</h3>
+
+<ol class="steps">
+    <li>Виділи текст або зображення, яке буде гіперпосиланням.</li>
+    <li>Натисни Ctrl + K.</li>
+    <li>У вікні вставлення гіперпосилання вибери пункт «Файлом, вебсторінкою» або відповідний пункт для наявного файлу залежно від мовного оформлення вікна.</li>
+    <li>Знайди потрібний файл на комп'ютері.</li>
+    <li>Вибери його та натисни «OK».</li>
+</ol>
+
+<div class="note">
+Наприклад, у документі можна створити посилання «Відкрити презентацію», яке відкриватиме файл презентації PowerPoint.
+</div>
+
+<div class="warning">
+Якщо перемістити файл в іншу папку або на інший комп'ютер, посилання на нього може перестати працювати. Тому для передавання документів іншим людям краще використовувати вебпосилання або зберігати пов'язані файли разом.
+</div>
+</section>
+
+<!-- 6 -->
+<section class="section">
+<h2>6. Створення посилання на електронну пошту</h2>
+
+<p>Гіперпосилання може відкривати програму електронної пошти та автоматично створювати нове повідомлення для вказаного адресата.</p>
+
+<h3>Як створити таке посилання?</h3>
+
+<ol class="steps">
+    <li>Виділи текст, наприклад «Написати нам».</li>
+    <li>Натисни Ctrl + K.</li>
+    <li>У вікні вставлення гіперпосилання вибери «Електронною поштою».</li>
+    <li>Уведи адресу електронної пошти.</li>
+    <li>За потреби вкажи тему повідомлення.</li>
+    <li>Натисни «OK».</li>
+</ol>
+
+<div class="illustration">
+    <div style="background:white;border:1px solid #d6e0ea;border-radius:8px;padding:20px;max-width:440px;margin:auto;text-align:left;">
+        <strong style="color:#1769aa;">✉️ Створення посилання на пошту</strong>
+        <p style="margin-bottom:5px;color:#64748b;font-size:13px;">Адреса електронної пошти:</p>
+        <div class="fake-input">example@example.com</div>
+        <p style="margin-bottom:5px;color:#64748b;font-size:13px;">Тема:</p>
+        <div class="fake-input">Запитання щодо документа</div>
+    </div>
+    <p>Приклад параметрів посилання на електронну пошту</p>
+</div>
+
+<div class="note">
+Для створення такого посилання на комп'ютері має бути налаштована програма електронної пошти, яка відкриває відповідні посилання.
+</div>
+</section>
+
+<!-- 7 -->
+<section class="section">
+<h2>7. Створення посилання на інше місце в тому самому документі</h2>
+
+<p>Іноді документ містить багато сторінок і розділів. Щоб швидко переходити між ними, можна створити внутрішні гіперпосилання.</p>
+
+<p>Наприклад, у змісті документа можна зробити посилання на потрібний розділ.</p>
+
+<div class="illustration">
+    <div class="demo-document">
+        <p class="heading">ЗМІСТ</p>
+        <p><a href="#section-demo" onclick="showDemoTarget(event)">1. Вступ</a></p>
+        <p><a href="#section-demo" onclick="showDemoTarget(event)">2. Основна частина</a></p>
+        <p><a href="#section-demo" onclick="showDemoTarget(event)">3. Висновки</a></p>
+        <hr>
+        <p class="heading" id="section-demo">Основна частина</p>
+        <p>Тут розміщується текст відповідного розділу документа.</p>
+    </div>
+    <p>Приклад змісту з внутрішніми посиланнями</p>
+</div>
+
+<p>Для створення такого переходу в Word 2021 можна використовувати закладки або заголовки документа.</p>
+</section>
+
+<!-- 8 -->
+<section class="section">
+<h2>8. Закладки в документі</h2>
+
+<p><strong>Закладка</strong> — це позначене місце в документі, до якого можна швидко перейти або створити гіперпосилання.</p>
+
+<p>Закладки особливо корисні в довгих документах: рефератах, звітах, інструкціях, навчальних посібниках.</p>
+
+<h3>Як створити закладку?</h3>
+
+<ol class="steps">
+    <li>Установи курсор у потрібному місці документа або виділи фрагмент тексту.</li>
+    <li>Відкрий вкладку <span class="path">Вставлення</span>.</li>
+    <li>У групі «Посилання» вибери команду <span class="path">Закладка</span>.</li>
+    <li>У полі «Ім'я закладки» введи назву.</li>
+    <li>Натисни кнопку «Додати».</li>
+</ol>
+
+<div class="illustration">
+    <div class="fake-dialog">
+        <strong>Закладка</strong>
+        <label>Ім'я закладки:</label>
+        <div class="fake-input">Rozdil_2</div>
+        <div style="text-align:right;">
+            <span class="fake-button">Додати</span>
+        </div>
+    </div>
+    <p>Приклад створення закладки</p>
+</div>
+
+<div class="warning">
+<strong>Важливо!</strong> Назва закладки повинна починатися з літери. У ній можна використовувати літери, цифри та символ підкреслення. Пробіли в назві не допускаються.
+</div>
+
+<h3>Як перейти до закладки?</h3>
+
+<p>Можна скористатися комбінацією Ctrl + G, вибрати перехід до закладки, указати її назву та натиснути «Перейти».</p>
+</section>
+
+<!-- 9 -->
+<section class="section">
+<h2>9. Створення гіперпосилання на закладку</h2>
+
+<p>Після створення закладки можна зробити текст, натискання на який переміщуватиме читача до цього місця документа.</p>
+
+<ol class="steps">
+    <li>Виділи текст, який буде гіперпосиланням.</li>
+    <li>Натисни Ctrl + K.</li>
+    <li>У вікні вставлення гіперпосилання вибери пункт «Місце в документі».</li>
+    <li>У списку вибери потрібну закладку або заголовок.</li>
+    <li>Натисни «OK».</li>
+</ol>
+
+<div class="note">
+Таким способом можна створити навігацію всередині документа: зміст, список розділів, кнопки повернення на початок тощо.
+</div>
+</section>
+
+<!-- 10 -->
+<section class="section">
+<h2>10. Перехресні посилання</h2>
+
+<p><strong>Перехресне посилання</strong> — це посилання на інший елемент того самого документа: заголовок, рисунок, таблицю, номер сторінки або інший об'єкт.</p>
+
+<p>Наприклад, у тексті можна написати:</p>
+
+<div class="illustration">
+    <div class="demo-document">
+        <p>Приклад оформлення таблиці наведено в розділі <a href="#" onclick="return false;">«Результати дослідження»</a>.</p>
+        <p>Детальніше дивись <a href="#" onclick="return false;">рисунок 2</a>.</p>
+        <p>Основні дані наведено в <a href="#" onclick="return false;">таблиці 1</a>.</p>
+    </div>
+    <p>Приклади перехресних посилань у тексті</p>
+</div>
+
+<h3>Як створити перехресне посилання?</h3>
+
+<ol class="steps">
+    <li>Спочатку створи заголовок, таблицю, рисунок або інший об'єкт, на який потрібно послатися.</li>
+    <li>Установи курсор у місці, де має бути перехресне посилання.</li>
+    <li>Відкрий вкладку <span class="path">Вставлення</span>.</li>
+    <li>У групі «Посилання» вибери команду <span class="path">Перехресне посилання</span>.</li>
+    <li>У полі «Тип посилання» вибери потрібний об'єкт: заголовок, рисунок, таблицю тощо.</li>
+    <li>Вибери конкретний елемент зі списку.</li>
+    <li>Установи прапорець «Вставити як гіперпосилання».</li>
+    <li>Натисни «Вставити».</li>
+</ol>
+
+<div class="note">
+Перехресні посилання особливо корисні в рефератах, курсових роботах, звітах і великих навчальних документах. Якщо змінюється нумерація елементів або сторінок, поля можна оновити.
+</div>
+</section>
+
+<!-- 11 -->
+<section class="section">
+<h2>11. Редагування та видалення гіперпосилань</h2>
+
+<p>Створене гіперпосилання можна змінити або повністю видалити.</p>
+
+<h3>Як змінити адресу посилання?</h3>
+
+<ol class="steps">
+    <li>Клацни правою кнопкою миші на гіперпосиланні.</li>
+    <li>Вибери команду <span class="path">Редагувати гіперпосилання</span>.</li>
+    <li>Зміни адресу або текст, який відображається в документі.</li>
+    <li>Натисни «OK».</li>
+</ol>
+
+<h3>Як видалити гіперпосилання?</h3>
+
+<ol class="steps">
+    <li>Клацни правою кнопкою миші на гіперпосиланні.</li>
+    <li>Вибери команду <span class="path">Видалити гіперпосилання</span>.</li>
+</ol>
+
+<div class="warning">
+Видалення гіперпосилання не обов'язково видаляє сам текст. Напис залишиться в документі, але більше не буде активним посиланням.
+</div>
+</section>
+
+<!-- 12 -->
+<section class="section">
+<h2>12. Форматування гіперпосилань</h2>
+
+<p>Зовнішній вигляд гіперпосилань можна змінювати так само, як і звичайний текст.</p>
+
+<p>Можна змінити:</p>
+
+<ul>
+    <li>колір тексту;</li>
+    <li>розмір і тип шрифту;</li>
+    <li>накреслення — напівжирне, курсивне;</li>
+    <li>підкреслення.</li>
+</ul>
+
+<p>Для зміни оформлення можна виділити текст посилання та скористатися інструментами вкладки «Основне».</p>
+
+<div class="illustration">
+    <div style="background:white;padding:20px;border:1px solid #d6e0ea;border-radius:8px;max-width:450px;margin:auto;">
+        <p style="color:#0563c1;text-decoration:underline;">Звичайне гіперпосилання</p>
+        <p style="color:#16804a;text-decoration:underline;font-weight:bold;">Гіперпосилання зеленого кольору</p>
+        <p style="color:#7b3bb5;text-decoration:none;font-weight:bold;">Гіперпосилання без підкреслення</p>
+    </div>
+    <p>Приклади різного оформлення посилань</p>
+</div>
+
+<div class="note">
+У Word також є стилі «Гіперпосилання» та «Переглянуте гіперпосилання». За допомогою стилів можна змінювати вигляд посилань у всьому документі.
+</div>
+</section>
+
+<!-- 13 -->
+<section class="section">
+<h2>13. Практична демонстрація гіперпосилань</h2>
+
+<p>Нижче наведено приклад того, як може виглядати текст із гіперпосиланнями.</p>
+
+<div class="demo-area">
+    <div class="demo-document">
+        <h3 style="margin-top:0;">Корисні матеріали</h3>
+        <p>Для вивчення теми можна скористатися такими ресурсами:</p>
+        <p><a href="https://www.microsoft.com/" target="_blank" rel="noopener">Офіційний сайт Microsoft</a></p>
+        <p><a href="https://support.microsoft.com/uk-ua/word" target="_blank" rel="noopener">Довідка Microsoft Word</a></p>
+        <p><a href="#practice" onclick="document.getElementById('practice').scrollIntoView({behavior:'smooth'});return false;">Перейти до мініпрактикуму</a></p>
+    </div>
+    <p style="text-align:center;">Спробуй натиснути на посилання або перейти до мініпрактикуму.</p>
+</div>
+
+<div class="note">
+У реальному документі Word для переходу за посиланням зазвичай потрібно натиснути Ctrl і клацнути лівою кнопкою миші.
+</div>
+</section>
+
+<!-- 14 -->
+<section class="section">
+<h2>14. Корисні клавіатурні комбінації</h2>
+
+<div class="table-wrap">
+<table>
+<tr>
+<th>Дія</th>
+<th>Комбінація клавіш</th>
+</tr>
+<tr>
+<td>Вставити гіперпосилання</td>
+<td>Ctrl + K</td>
+</tr>
+<tr>
+<td>Перейти до певного місця або закладки</td>
+<td>Ctrl + G</td>
+</tr>
+<tr>
+<td>Скасувати останню дію</td>
+<td>Ctrl + Z</td>
+</tr>
+<tr>
+<td>Повторити скасовану дію</td>
+<td>Ctrl + Y</td>
+</tr>
+<tr>
+<td>Копіювати виділений текст</td>
+<td>Ctrl + C</td>
+</tr>
+<tr>
+<td>Вставити скопійований текст</td>
+<td>Ctrl + V</td>
+</tr>
+<tr>
+<td>Виділити весь документ</td>
+<td>Ctrl + A</td>
+</tr>
+</table>
+</div>
+</section>
+
+<!-- 15 -->
+<section class="section">
+<h2>15. Типові помилки під час роботи з гіперпосиланнями</h2>
+
+<div class="grid">
+    <div class="card">
+        <strong>❌ Неправильна адреса</strong>
+        Посилання не відкривається через помилку в адресі вебсторінки.
+    </div>
+    <div class="card">
+        <strong>❌ Файл переміщено</strong>
+        Посилання на файл перестає працювати після зміни його розташування.
+    </div>
+    <div class="card">
+        <strong>❌ Закладку не створено</strong>
+        Не можна створити посилання на закладку, якої ще немає в документі.
+    </div>
+    <div class="card">
+        <strong>❌ Неправильна назва закладки</strong>
+        Назва містить пробіли або починається не з літери.
+    </div>
+</div>
+
+<div class="success">
+<strong>Порада:</strong> після створення гіперпосилання перевір його роботу. У Word 2021 зазвичай потрібно утримувати Ctrl і клацнути на посиланні.
+</div>
+</section>
+
+<!-- ПІДСУМОК -->
+<section class="section">
+<h2>Підсумуємо</h2>
+
+<p>У Microsoft Word 2021 можна створювати різні види гіперпосилань:</p>
+
+<ul>
+    <li>на вебсторінки в Інтернеті;</li>
+    <li>на файли, збережені на комп'ютері;</li>
+    <li>на електронну пошту;</li>
+    <li>на заголовки та закладки в тому самому документі;</li>
+    <li>перехресні посилання на таблиці, рисунки та інші елементи.</li>
+</ul>
+
+<p>Гіперпосилання допомагають організувати навігацію, зробити документ зручнішим і забезпечити швидкий доступ до потрібної інформації.</p>
+</section>
+
+<!-- МІНІПРАКТИКУМ -->
+<section class="section" id="practice">
+<h2>🛠 Мініпрактикум у Word 2021</h2>
+
+<h3>Створи документ «Корисні ресурси»</h3>
+
+<p>Виконай завдання в установленому на комп'ютері Microsoft Word 2021.</p>
+
+<ol class="steps">
+    <li>Створи новий документ Word.</li>
+    <li>Уведи заголовок «Корисні ресурси для навчання».</li>
+    <li>Створи список із п'яти корисних вебсайтів.</li>
+    <li>Для кожного пункту списку створи гіперпосилання на відповідний сайт.</li>
+    <li>Додай посилання на один файл, збережений на комп'ютері.</li>
+    <li>Створи закладку з назвою «Початок» на початку документа.</li>
+    <li>У кінці документа додай текст «Повернутися на початок» і зроби його гіперпосиланням на створену закладку.</li>
+    <li>Зміни оформлення гіперпосилань.</li>
+    <li>Перевір роботу всіх посилань.</li>
+    <li>Збережи документ під назвою «Корисні ресурси».</li>
+</ol>
+
+<div class="note">
+<strong>Результат:</strong> документ із переліком ресурсів, зовнішніми гіперпосиланнями, посиланням на файл та внутрішньою навігацією.
+</div>
+</section>
+
+<!-- ДОДАТКОВІ РЕСУРСИ -->
+<section class="section">
+<h2>🌐 Додаткові матеріали та довідка Microsoft</h2>
+
+<p>Якщо хочеш детальніше розібратися з роботою посилань у Word 2021, скористайся офіційними матеріалами Microsoft.</p>
+
+<a class="resource-link" href="https://support.microsoft.com/en-us/word/create-or-edit-a-hyperlink" target="_blank" rel="noopener">
+    🔗 Створення та редагування гіперпосилань
+    <small>Інструкція Microsoft: посилання на вебсторінки, файли, електронну пошту та місця в документі. Підтримується Word 2021.</small>
+</a>
+
+<a class="resource-link" href="https://support.microsoft.com/en-us/word/add-or-delete-bookmarks-in-a-word-document-or-outlook-message" target="_blank" rel="noopener">
+    🔖 Створення та видалення закладок
+    <small>Офіційна інструкція Microsoft щодо роботи із закладками в Word 2021.</small>
+</a>
+
+<a class="resource-link" href="https://support.microsoft.com/en-us/word/create-a-cross-reference" target="_blank" rel="noopener">
+    📑 Створення перехресних посилань
+    <small>Як створювати посилання на заголовки, рисунки, таблиці та інші елементи документа.</small>
+</a>
+
+<div class="warning">
+Довідкові сторінки Microsoft можуть відкриватися англійською мовою. За потреби можна змінити мову сторінки або скористатися перекладом браузера.
+</div>
+</section>
+
+<!-- ТЕСТ -->
+<section class="section">
+<h2>🧠 Перевір себе</h2>
+
+<p>Обери правильну відповідь у кожному запитанні та натисни кнопку «Перевірити».</p>
+
+<form id="quiz">
+
+<div class="quiz-question">
+<strong>1. Що таке гіперпосилання?</strong>
+<label><input type="radio" name="q1" value="a"> Спеціальний елемент для переходу до іншого ресурсу або місця в документі</label>
+<label><input type="radio" name="q1" value="b"> Вид графічного зображення</label>
+<label><input type="radio" name="q1" value="c"> Спосіб зміни розміру тексту</label>
+</div>
+
+<div class="quiz-question">
+<strong>2. Яка комбінація клавіш використовується для вставлення гіперпосилання?</strong>
+<label><input type="radio" name="q2" value="a"> Ctrl + P</label>
+<label><input type="radio" name="q2" value="b"> Ctrl + K</label>
+<label><input type="radio" name="q2" value="c"> Ctrl + S</label>
+</div>
+
+<div class="quiz-question">
+<strong>3. Для чого використовують закладки в Word?</strong>
+<label><input type="radio" name="q3" value="a"> Для зміни кольору сторінки</label>
+<label><input type="radio" name="q3" value="b"> Для вставлення зображень</label>
+<label><input type="radio" name="q3" value="c"> Для позначення певного місця в документі</label>
+</div>
+
+<div class="quiz-question">
+<strong>4. Що потрібно зробити, щоб створити посилання на закладку?</strong>
+<label><input type="radio" name="q4" value="a"> Спочатку створити закладку, а потім указати її під час створення посилання</label>
+<label><input type="radio" name="q4" value="b"> Змінити орієнтацію сторінки</label>
+<label><input type="radio" name="q4" value="c"> Вставити таблицю</label>
+</div>
+
+<div class="quiz-question">
+<strong>5. Для чого використовують перехресні посилання?</strong>
+<label><input type="radio" name="q5" value="a"> Для зміни шрифту</label>
+<label><input type="radio" name="q5" value="b"> Для посилання на таблиці, рисунки, заголовки та інші елементи документа</label>
+<label><input type="radio" name="q5" value="c"> Для видалення сторінок</label>
+</div>
+
+<div class="quiz-question">
+<strong>6. Як зазвичай відкрити гіперпосилання в Word 2021?</strong>
+<label><input type="radio" name="q6" value="a"> Натиснути Ctrl і клацнути посилання мишею</label>
+<label><input type="radio" name="q6" value="b"> Натиснути Shift + Enter</label>
+<label><input type="radio" name="q6" value="c"> Натиснути клавішу Esc</label>
+</div>
+
+<button type="button" onclick="checkQuiz()">Перевірити відповіді</button>
+<button type="reset" onclick="document.getElementById('result').innerHTML=''">Очистити</button>
+
+<div id="result"></div>
+
+</form>
+</section>
+
+<footer class="footer">
+    Навчальні матеріали з інформатики | Microsoft Word 2021
+</footer>
+
+</div>
+
+<script>
+function showDemoTarget(event) {
+    event.preventDefault();
+
+    const target = document.getElementById("section-demo");
+
+    target.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    target.style.background = "#eaf4ff";
+
+    setTimeout(function() {
+        target.style.background = "transparent";
+    }, 1500);
+}
+
+function checkQuiz() {
+    const answers = {
+        q1: "a",
+        q2: "b",
+        q3: "c",
+        q4: "a",
+        q5: "b",
+        q6: "a"
+    };
+
+    let score = 0;
+    let total = Object.keys(answers).length;
+
+    for (let q in answers) {
+        let selected = document.querySelector(
+            'input[name="' + q + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("result");
+
+    if (score === total) {
+        result.style.background = "#e5f7eb";
+        result.style.color = "#176b3a";
+        result.innerHTML =
+            "Чудово! Усі відповіді правильні. Результат: " +
+            score + " із " + total + ".";
+    } else {
+        result.style.background = "#fff3df";
+        result.style.color = "#8a5a12";
+        result.innerHTML =
+            "Твій результат: " + score + " із " + total +
+            ". Переглянь матеріал і спробуй ще раз.";
+    }
+}
+</script>
+
+</body>
+</html>
+
