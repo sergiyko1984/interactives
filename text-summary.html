@@ -54,14 +54,18 @@ button:disabled{opacity:.45;cursor:not-allowed}
     display:flex;justify-content:space-between;
     color:#b6c8dc;font-size:14px;gap:10px
 }
+.question-card{
+    background:#0b1d32;border:1px solid #304a68;
+    border-radius:12px;padding:20px;margin:22px 0
+}
 .question-number{color:#70b9ff;font-weight:bold;margin-bottom:12px}
-.question-text{font-size:20px;line-height:1.5;margin:12px 0 20px;color:white}
+.question-text{font-size:19px;line-height:1.5;margin:12px 0 20px;color:white}
 .option{
     display:flex;align-items:flex-start;gap:12px;padding:14px;
-    margin:10px 0;background:#0a1c31;border:1px solid #304a68;
+    margin:10px 0;background:#10243d;border:1px solid #304a68;
     border-radius:10px;cursor:pointer;line-height:1.45;font-weight:normal
 }
-.option:hover{border-color:#4b9ce8;background:#122d4a}
+.option:hover{border-color:#4b9ce8;background:#163453}
 .option input{
     width:19px;height:19px;margin:1px 0 0;
     flex-shrink:0;accent-color:#2684e8
@@ -105,12 +109,18 @@ button:disabled{opacity:.45;cursor:not-allowed}
     border-top:1px solid #aab5c1;padding-top:5px;text-align:center
 }
 .small{color:#a9bad0;font-size:13px;line-height:1.5}
+.sticky-info{
+    position:sticky;top:0;z-index:5;
+    background:#10243d;padding:12px 0 8px;
+    border-bottom:1px solid #29415e
+}
 footer{text-align:center;color:#7288a2;font-size:13px;margin-top:25px}
 @media(max-width:650px){
     body{padding:10px}
-    .card{padding:17px}
+    .card{padding:15px}
     header h1{font-size:23px}
-    .question-text{font-size:18px}
+    .question-text{font-size:17px}
+    .question-card{padding:14px;margin:16px 0}
     .buttons button{flex:1 1 100%}
 }
 </style>
@@ -174,21 +184,31 @@ footer{text-align:center;color:#7288a2;font-size:13px;margin-top:25px}
 
 <section class="card hidden" id="testSection">
 
-    <div class="progress-text">
-        <span id="progressLabel">Запитання 1 із 48</span>
-        <span id="answeredLabel">Відповіді: 0 із 48</span>
-    </div>
+    <div class="sticky-info">
+        <div class="progress-text">
+            <span>Усього запитань: 48</span>
+            <span id="answeredLabel">Відповіді: 0 із 48</span>
+        </div>
 
-    <div class="progress-wrap">
-        <div class="progress-bar" id="progressBar"></div>
+        <div class="progress-wrap">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div class="buttons" style="margin-top:10px">
+            <button class="btn-danger" onclick="exitTest()">Вийти</button>
+        </div>
     </div>
 
     <div id="questionArea"></div>
 
+    <div class="info">
+        Перевір свої відповіді перед завершенням тесту.
+        Після натискання кнопки «Завершити тест» змінити відповіді буде неможливо.
+    </div>
+
     <div class="buttons">
-        <button class="btn-secondary" id="prevBtn" onclick="previousQuestion()">← Назад</button>
-        <button class="btn-main" id="nextBtn" onclick="nextQuestion()">Далі →</button>
-        <button class="btn-success hidden" id="finishBtn" onclick="finishTest()">Завершити тест</button>
+        <button class="btn-success" onclick="finishTest()">Завершити тест</button>
+        <button class="btn-danger" onclick="exitTest()">Вийти</button>
     </div>
 </section>
 
@@ -204,7 +224,7 @@ footer{text-align:center;color:#7288a2;font-size:13px;margin-top:25px}
     </div>
 
     <div class="buttons">
-        <button class="btn-main" onclick="location.reload()">На початок</button>
+        <button class="btn-main" onclick="goHome()">На головну</button>
     </div>
 </section>
 
@@ -221,13 +241,12 @@ footer{text-align:center;color:#7288a2;font-size:13px;margin-top:25px}
 const STORAGE_KEY = "textSummary_word_v3";
 
 const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+"https://script.google.com/macros/s/AKfycbyND1Q1GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
 
 const TOTAL = 48;
 const MAX_POINTS = 12;
 const POINTS_PER_QUESTION = 0.25;
 
-let currentQuestion = 0;
 let answers = {};
 let student = {};
 let attemptId = "";
@@ -657,7 +676,7 @@ const questions = [
 
 
 /* =========================================
-   ПЕРЕВІРКА БАНКУ ЗАПИТАНЬ
+   ПЕРЕВІРКА КІЛЬКОСТІ ЗАПИТАНЬ
 ========================================= */
 
 if (questions.length !== TOTAL) {
@@ -723,7 +742,6 @@ function startTest() {
 function beginNewTest() {
 
     answers = {};
-    currentQuestion = 0;
     attemptId = createAttemptId();
     startedAt = Date.now();
     finished = false;
@@ -733,7 +751,9 @@ function beginNewTest() {
     document.getElementById("registration").classList.add("hidden");
     document.getElementById("testSection").classList.remove("hidden");
 
-    renderQuestion();
+    renderAllQuestions();
+
+    window.scrollTo(0, 0);
 }
 
 
@@ -756,7 +776,6 @@ function resumeTest() {
 
         student = data.student;
         answers = data.answers || {};
-        currentQuestion = data.currentQuestion || 0;
         attemptId = data.attemptId || createAttemptId();
         startedAt = data.startedAt || Date.now();
 
@@ -767,7 +786,9 @@ function resumeTest() {
         document.getElementById("registration").classList.add("hidden");
         document.getElementById("testSection").classList.remove("hidden");
 
-        renderQuestion();
+        renderAllQuestions();
+
+        window.scrollTo(0, 0);
 
     } catch(e) {
         alert("Не вдалося відновити спробу.");
@@ -799,6 +820,32 @@ function newAttempt() {
 
 
 /* =========================================
+   ВИХІД ІЗ ТЕСТУ
+========================================= */
+
+function exitTest() {
+
+    if (finished) {
+        goHome();
+        return;
+    }
+
+    if (!confirm("Вийти з тесту? Усі вибрані відповіді будуть збережені.")) {
+        return;
+    }
+
+    saveProgress();
+
+    location.href = "index.html";
+}
+
+
+function goHome() {
+    location.href = "index.html";
+}
+
+
+/* =========================================
    ЗБЕРЕЖЕННЯ ПРОГРЕСУ
 ========================================= */
 
@@ -807,7 +854,6 @@ function saveProgress() {
     const data = {
         student,
         answers,
-        currentQuestion,
         attemptId,
         startedAt,
         finished,
@@ -846,15 +892,147 @@ function updateSavedInfo() {
 
 
 /* =========================================
-   ВІДОБРАЖЕННЯ ЗАПИТАННЯ
+   ВІДОБРАЖЕННЯ ВСІХ ЗАПИТАНЬ
 ========================================= */
 
-function renderQuestion() {
+function renderAllQuestions() {
 
-    const q = questions[currentQuestion];
+    let html = "";
 
-    document.getElementById("progressLabel").textContent =
-        "Запитання " + (currentQuestion + 1) + " із " + TOTAL;
+    questions.forEach((q, index) => {
+
+        html += `
+        <div class="question-card" id="question-${index}">
+
+            <div class="question-number">
+                ЗАПИТАННЯ ${index + 1} ІЗ ${TOTAL}
+            </div>
+
+            <div class="question-text">${q.q}</div>
+        `;
+
+        if (q.type === "multi") {
+            html += `<div class="hint">Обери всі правильні варіанти.</div>`;
+        }
+
+        if (q.type === "tf") {
+            html += `<div class="hint">Обери один варіант: Так або Ні.</div>`;
+        }
+
+        if (q.visual) {
+            html += showVisual(q.visual);
+        }
+
+        if (q.type === "tf") {
+
+            const selected = answers[index] || [];
+
+            html += `
+                <label class="option">
+                    <input type="radio"
+                        name="answer-${index}"
+                        value="0"
+                        data-question="${index}"
+                        ${selected.includes(0) ? "checked" : ""}>
+                    <span>Так</span>
+                </label>
+
+                <label class="option">
+                    <input type="radio"
+                        name="answer-${index}"
+                        value="1"
+                        data-question="${index}"
+                        ${selected.includes(1) ? "checked" : ""}>
+                    <span>Ні</span>
+                </label>
+            `;
+
+        } else {
+
+            q.o.forEach((option, optionIndex) => {
+
+                const selected = answers[index] || [];
+                const checked = selected.includes(optionIndex);
+
+                html += `
+                    <label class="option">
+                        <input
+                            type="${q.type === "multi" ? "checkbox" : "radio"}"
+                            name="answer-${index}"
+                            value="${optionIndex}"
+                            data-question="${index}"
+                            ${checked ? "checked" : ""}
+                        >
+                        <span>${option}</span>
+                    </label>
+                `;
+            });
+        }
+
+        html += `</div>`;
+    });
+
+    document.getElementById("questionArea").innerHTML = html;
+
+    updateProgress();
+}
+
+
+/* =========================================
+   АВТОМАТИЧНЕ ЗБЕРЕЖЕННЯ ВІДПОВІДЕЙ
+========================================= */
+
+document.getElementById("questionArea").addEventListener("change", function(event) {
+
+    const input = event.target;
+
+    if (!input.matches('input[type="radio"], input[type="checkbox"]')) {
+        return;
+    }
+
+    const index = Number(input.dataset.question);
+
+    if (Number.isNaN(index)) return;
+
+    const q = questions[index];
+
+    let selected = [];
+
+    if (q.type === "multi") {
+
+        document.querySelectorAll(
+            `input[data-question="${index}"]:checked`
+        ).forEach(item => {
+            selected.push(Number(item.value));
+        });
+
+    } else {
+
+        const checked = document.querySelector(
+            `input[data-question="${index}"]:checked`
+        );
+
+        if (checked) {
+            selected = [Number(checked.value)];
+        }
+    }
+
+    if (selected.length > 0) {
+        answers[index] = selected;
+    } else {
+        delete answers[index];
+    }
+
+    saveProgress();
+    updateProgress();
+});
+
+
+/* =========================================
+   ОНОВЛЕННЯ ПРОГРЕСУ
+========================================= */
+
+function updateProgress() {
 
     const answeredCount = Object.keys(answers).length;
 
@@ -862,136 +1040,7 @@ function renderQuestion() {
         "Відповіді: " + answeredCount + " із " + TOTAL;
 
     document.getElementById("progressBar").style.width =
-        ((currentQuestion + 1) / TOTAL * 100) + "%";
-
-    let html = `
-        <div class="question-number">
-            ЗАПИТАННЯ ${currentQuestion + 1}
-        </div>
-
-        <div class="question-text">${q.q}</div>
-    `;
-
-    if (q.type === "multi") {
-        html += `<div class="hint">Обери всі правильні варіанти.</div>`;
-    }
-
-    if (q.type === "tf") {
-        html += `<div class="hint">Обери один варіант: Так або Ні.</div>`;
-    }
-
-    if (q.visual) {
-        html += showVisual(q.visual);
-    }
-
-    if (q.type === "tf") {
-
-        const selected = answers[currentQuestion] || [];
-
-        html += `
-            <label class="option">
-                <input type="radio" name="answer" value="0"
-                ${selected.includes(0) ? "checked" : ""}>
-                Так
-            </label>
-
-            <label class="option">
-                <input type="radio" name="answer" value="1"
-                ${selected.includes(1) ? "checked" : ""}>
-                Ні
-            </label>
-        `;
-
-    } else {
-
-        q.o.forEach((option, index) => {
-
-            const selected = answers[currentQuestion] || [];
-            const checked = selected.includes(index);
-
-            html += `
-                <label class="option">
-                    <input
-                        type="${q.type === "multi" ? "checkbox" : "radio"}"
-                        name="answer"
-                        value="${index}"
-                        ${checked ? "checked" : ""}
-                    >
-                    <span>${option}</span>
-                </label>
-            `;
-        });
-    }
-
-    document.getElementById("questionArea").innerHTML = html;
-
-    document.getElementById("prevBtn").disabled = currentQuestion === 0;
-
-    if (currentQuestion === TOTAL - 1) {
-        document.getElementById("nextBtn").classList.add("hidden");
-        document.getElementById("finishBtn").classList.remove("hidden");
-    } else {
-        document.getElementById("nextBtn").classList.remove("hidden");
-        document.getElementById("finishBtn").classList.add("hidden");
-    }
-}
-
-
-/* =========================================
-   ЗБЕРЕЖЕННЯ ВІДПОВІДІ
-========================================= */
-
-function saveCurrentAnswer() {
-
-    const q = questions[currentQuestion];
-    let selected = [];
-
-    if (q.type === "multi") {
-
-        document.querySelectorAll('input[name="answer"]:checked').forEach(input => {
-            selected.push(Number(input.value));
-        });
-
-    } else {
-
-        const input = document.querySelector('input[name="answer"]:checked');
-
-        if (input) {
-            selected = [Number(input.value)];
-        }
-    }
-
-    if (selected.length > 0) {
-        answers[currentQuestion] = selected;
-    } else {
-        delete answers[currentQuestion];
-    }
-
-    saveProgress();
-}
-
-
-function nextQuestion() {
-
-    saveCurrentAnswer();
-
-    if (currentQuestion < TOTAL - 1) {
-        currentQuestion++;
-        saveProgress();
-        renderQuestion();
-    }
-}
-
-
-function previousQuestion() {
-
-    saveCurrentAnswer();
-
-    if (currentQuestion > 0) {
-        currentQuestion--;
-        saveProgress();
-        renderQuestion();
-    }
+        (answeredCount / TOTAL * 100) + "%";
 }
 
 
@@ -1031,7 +1080,6 @@ function calculateScore() {
 
 /* =========================================
    ПЕРЕДАВАННЯ РЕЗУЛЬТАТУ В GOOGLE SHEETS
-   СХЕМА ЯК У РОБОЧОМУ ТЕСТІ FOR
 ========================================= */
 
 function sendResult(result) {
@@ -1112,8 +1160,6 @@ function sendResult(result) {
 function finishTest() {
 
     if (finished) return;
-
-    saveCurrentAnswer();
 
     const unanswered = TOTAL - Object.keys(answers).length;
 
