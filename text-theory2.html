@@ -5,1653 +5,1307 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-
-<title>Створення та форматування таблиць — Текстовий редактор</title>
+<title>Створення таблиць у текстовому редакторі</title>
 
 <style>
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --text: #243247;
+    --muted: #64748b;
+    --primary: #3568d4;
+    --primary-light: #eaf1ff;
+    --border: #e1e8f2;
+    --green: #16845b;
+    --green-light: #e8f7f0;
+    --orange: #c47a19;
+    --orange-light: #fff5e5;
+    --red: #c64b4b;
+    --red-light: #fff0f0;
+}
+
 body {
     margin: 0;
-    padding: 25px 15px;
-    font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
-    line-height: 1.7;
+    padding: 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
 }
 
 .container {
-    max-width: 1100px;
+    max-width: 1150px;
     margin: auto;
 }
 
-.header {
-    background: linear-gradient(135deg, #047857, #34d399);
-    color: white;
-    padding: 38px 25px;
-    border-radius: 22px;
-    text-align: center;
-    margin-bottom: 25px;
-    box-shadow: 0 8px 25px rgba(5,150,105,0.18);
-}
-
-.main-icon {
-    font-size: 58px;
-    margin-bottom: 10px;
-}
-
-.header h1 {
-    font-size: 30px;
-    line-height: 1.3;
-    margin: 0 0 12px;
-}
-
-.header p {
-    font-size: 16px;
-    margin: 0;
-    color: #ecfdf5;
-}
-
-.intro, .section {
-    background: white;
-    padding: 27px;
-    border-radius: 17px;
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
     margin-bottom: 22px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.04);
 }
 
-.intro {
-    border-left: 5px solid #10b981;
+.nav-link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--primary);
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 15px;
+    font-weight: bold;
+    transition: .2s;
 }
 
-.intro h2 {
-    color: #047857;
-    margin-top: 0;
+.nav-link:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+}
+
+.hero {
+    background: linear-gradient(135deg, #e6efff, #f8fbff);
+    border: 1px solid #d9e5fb;
+    border-radius: 22px;
+    padding: 36px;
+    margin-bottom: 24px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    line-height: 1.2;
+    margin: 0 0 15px;
+    color: #1d3e79;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #536782;
+    max-width: 850px;
+    margin-bottom: 0;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 6px 12px;
+    background: #d6e5ff;
+    color: #2855a4;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 15px rgba(30, 55, 90, .04);
 }
 
 .section h2 {
-    color: #047857;
+    color: #244b91;
     font-size: 23px;
-    margin-top: 0;
-    margin-bottom: 18px;
+    margin: 0 0 17px;
 }
 
 .section h3 {
-    color: #334155;
+    color: #334d70;
     font-size: 18px;
-    margin-top: 24px;
+    margin: 20px 0 10px;
 }
 
-p {
+.section p {
     margin: 10px 0;
 }
 
-.highlight {
-    background: #ecfdf5;
-    border-left: 4px solid #10b981;
-    padding: 15px 18px;
-    border-radius: 9px;
-    margin: 18px 0;
+.section ul,
+.section ol {
+    padding-left: 25px;
 }
 
-.warning {
-    background: #fff7ed;
-    border-left: 4px solid #f59e0b;
-    padding: 15px 18px;
-    border-radius: 9px;
-    margin: 18px 0;
+.section li {
+    margin: 7px 0;
 }
 
 .info {
-    background: #eff6ff;
-    border-left: 4px solid #3b82f6;
-    padding: 15px 18px;
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 14px 18px;
     border-radius: 9px;
-    margin: 18px 0;
+    margin: 16px 0;
+}
+
+.success {
+    background: var(--green-light);
+    border-left: 4px solid var(--green);
+    padding: 14px 18px;
+    border-radius: 9px;
+    margin: 16px 0;
+}
+
+.warning {
+    background: var(--orange-light);
+    border-left: 4px solid var(--orange);
+    padding: 14px 18px;
+    border-radius: 9px;
+    margin: 16px 0;
+}
+
+.danger {
+    background: var(--red-light);
+    border-left: 4px solid var(--red);
+    padding: 14px 18px;
+    border-radius: 9px;
+    margin: 16px 0;
 }
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    margin-top: 18px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 18px 0;
 }
 
-.mini-card {
-    padding: 19px;
-    border-radius: 13px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-}
-
-.mini-card .big {
-    font-size: 35px;
-    margin-bottom: 8px;
-}
-
-.mini-card strong {
-    display: block;
-    color: #047857;
-    margin-bottom: 7px;
-}
-
-.mini-card p {
-    font-size: 14px;
-    color: #64748b;
-    margin: 0;
-}
-
-.diagram {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+.type-card {
+    border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 20px;
-    margin: 20px 0;
+    padding: 18px;
+    background: #fbfdff;
+}
+
+.type-card h3 {
+    margin-top: 0;
+    color: #2856a5;
+}
+
+.type-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.table-demo {
     overflow-x: auto;
+    margin: 16px 0;
 }
 
-.diagram-title {
-    text-align: center;
-    font-weight: bold;
-    color: #475569;
-    margin-bottom: 15px;
-}
-
-table {
+.table-demo table,
+.preview-table {
+    width: 100%;
     border-collapse: collapse;
 }
 
-.visual-table {
-    width: 100%;
-    min-width: 390px;
-    background: white;
+.table-demo th,
+.table-demo td,
+.preview-table th,
+.preview-table td {
+    border: 1px solid #b8c8df;
+    padding: 11px;
     text-align: center;
 }
 
-.visual-table td,
-.visual-table th {
-    border: 2px solid #94a3b8;
-    padding: 13px 9px;
-    height: 48px;
+.table-demo th,
+.preview-table th {
+    background: #eaf1ff;
+    color: #294d8a;
 }
 
-.visual-table th {
-    background: #d1fae5;
-    color: #065f46;
-}
-
-.visual-table .head {
-    background: #a7f3d0;
-    font-weight: bold;
-}
-
-.visual-table .selected {
-    background: #bfdbfe;
-    border: 3px solid #2563eb;
-    font-weight: bold;
-}
-
-.visual-table .rowhead {
-    background: #fef3c7;
-    font-weight: bold;
-}
-
-.visual-table .merge {
-    background: #ddd6fe;
-    font-weight: bold;
-}
-
-.caption {
-    text-align: center;
-    font-size: 13px;
-    color: #64748b;
-    margin-top: 10px;
-}
-
-.legend {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 15px;
-    font-size: 13px;
-}
-
-.legend span {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.color-box {
-    width: 17px;
-    height: 17px;
-    border-radius: 4px;
-    display: inline-block;
+.table-demo tr:nth-child(even) td {
+    background: #f8faff;
 }
 
 .steps {
-    display: flex;
-    flex-direction: column;
-    gap: 13px;
-    margin-top: 18px;
+    counter-reset: step;
 }
 
 .step {
-    display: flex;
-    align-items: flex-start;
-    gap: 15px;
-    background: #f8fafc;
-    padding: 15px;
-    border-radius: 11px;
-}
-
-.step-number {
-    min-width: 36px;
-    height: 36px;
-    background: #059669;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    font-weight: bold;
-}
-
-.step p {
-    margin: 3px 0;
-}
-
-.example-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 18px 0;
-    background: white;
-}
-
-.example-table th,
-.example-table td {
-    border: 1px solid #cbd5e1;
-    padding: 12px;
-    text-align: center;
-}
-
-.example-table th {
-    background: #d1fae5;
-    color: #065f46;
-}
-
-.example-table tr:nth-child(even) {
-    background: #f0fdf4;
-}
-
-.example-table .total {
-    background: #a7f3d0;
-    font-weight: bold;
-}
-
-.split-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px;
-    margin-top: 15px;
-}
-
-.split-box {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    padding: 17px;
-    border-radius: 12px;
-}
-
-.split-box h3 {
-    margin-top: 0;
-    font-size: 17px;
-}
-
-.split-visual {
-    display: grid;
-    gap: 3px;
-    margin: 15px 0;
-}
-
-.split-visual div {
-    background: #d1fae5;
-    border: 1px solid #059669;
+    position: relative;
+    padding: 5px 0 15px 48px;
     min-height: 48px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    text-align: center;
-    padding: 5px;
 }
 
-.split-visual.merge-demo {
-    grid-template-columns: 1fr 1fr;
-}
-
-.split-visual.merge-demo div:first-child {
-    grid-column: 1 / 3;
-    background: #ddd6fe;
-    border-color: #8b5cf6;
-}
-
-.split-visual.split-demo {
-    grid-template-columns: 1fr 1fr;
-}
-
-.split-visual.split-demo div {
-    background: #bfdbfe;
-    border-color: #3b82f6;
-}
-
-.toolbar {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    overflow: hidden;
-    margin: 18px 0;
-}
-
-.toolbar-title {
-    background: #e2e8f0;
-    padding: 12px 16px;
-    font-weight: bold;
-    color: #334155;
-}
-
-.toolbar-items {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 15px;
-}
-
-.tool {
-    padding: 9px 12px;
-    background: white;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 14px;
-}
-
-.color-samples {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin: 17px 0;
-}
-
-.color-sample {
-    height: 75px;
-    border-radius: 10px;
+.step::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: bold;
-    font-size: 13px;
-    text-align: center;
-    padding: 5px;
-}
-
-.shortcuts {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-}
-
-.shortcuts th {
-    background: #d1fae5;
-    color: #065f46;
-    text-align: left;
-}
-
-.shortcuts th,
-.shortcuts td {
-    padding: 12px;
-    border: 1px solid #e2e8f0;
-}
-
-.shortcuts tr:nth-child(even) {
-    background: #f8fafc;
 }
 
 kbd {
     display: inline-block;
-    background: #e2e8f0;
-    color: #1e293b;
-    padding: 4px 8px;
+    background: #f0f3f8;
+    border: 1px solid #d7deea;
     border-radius: 5px;
-    border: 1px solid #cbd5e1;
-    font-weight: bold;
+    padding: 2px 7px;
+    font-family: Consolas, monospace;
     font-size: 13px;
+    color: #334155;
 }
 
-.summary-box {
-    background: linear-gradient(135deg, #ecfdf5, #eff6ff);
-    border-radius: 15px;
+.interactive {
+    background: linear-gradient(135deg, #f5f8ff, #ffffff);
+    border: 1px solid #dce6f7;
+    border-radius: 16px;
     padding: 22px;
-    margin-top: 20px;
+    margin-top: 18px;
 }
 
-.summary-box h3 {
-    color: #047857;
+.interactive h3 {
     margin-top: 0;
 }
 
-.back {
-    display: block;
-    width: fit-content;
-    margin: 30px auto 0;
-    padding: 13px 25px;
-    background: #1e293b;
-    color: white;
-    text-decoration: none;
-    border-radius: 10px;
-    font-size: 15px;
-    transition: 0.2s;
+.control-group {
+    margin: 15px 0;
 }
 
-.back:hover {
-    background: #334155;
+.control-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+select,
+input[type="number"],
+input[type="text"] {
+    width: 100%;
+    max-width: 450px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: white;
+    font-size: 15px;
+    color: var(--text);
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 11px 17px;
+    background: var(--primary);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 5px 5px 5px 0;
+    transition: .2s;
+}
+
+button:hover {
+    background: #244fa9;
+    transform: translateY(-1px);
+}
+
+button.secondary {
+    background: #e8eef8;
+    color: #35527c;
+}
+
+button.secondary:hover {
+    background: #d8e3f4;
+}
+
+.preview {
+    background: white;
+    border: 1px dashed #aabbd4;
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 120px;
+    margin-top: 18px;
+    overflow-x: auto;
+}
+
+.preview h4 {
+    margin: 0 0 12px;
+    color: #334d70;
+}
+
+.result-message {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.quiz-question {
+    background: #f8faff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin: 15px 0;
+}
+
+.quiz-question p {
+    font-weight: bold;
+    margin-top: 0;
+}
+
+.quiz-question label {
+    display: block;
+    padding: 6px 0;
+    cursor: pointer;
+}
+
+.quiz-question input {
+    margin-right: 8px;
+}
+
+.quiz-result {
+    padding: 16px;
+    border-radius: 10px;
+    margin-top: 16px;
+    display: none;
+    font-weight: bold;
+}
+
+.practice-task {
+    background: #f8faff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 17px;
+    margin: 14px 0;
+}
+
+.practice-task strong {
+    color: #2856a5;
 }
 
 .footer {
     text-align: center;
-    margin-top: 30px;
-    color: #94a3b8;
-    font-size: 13px;
+    color: var(--muted);
+    padding: 25px 10px;
+    font-size: 14px;
 }
 
-@media(max-width:700px) {
+@media (max-width: 750px) {
     body {
-        padding: 15px 10px;
+        padding: 12px;
     }
 
-    .header {
-        padding: 28px 18px;
+    .hero {
+        padding: 25px 20px;
     }
 
-    .header h1 {
-        font-size: 24px;
+    .hero h1 {
+        font-size: 27px;
     }
 
-    .section, .intro {
+    .section {
         padding: 19px;
     }
 
-    .section h2 {
-        font-size: 20px;
-    }
-
-    .cards,
-    .split-grid {
+    .cards {
         grid-template-columns: 1fr;
-    }
-
-    .color-samples {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .shortcuts {
-        font-size: 13px;
-    }
-
-    .shortcuts th,
-    .shortcuts td {
-        padding: 8px;
     }
 }
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
-<!-- ЗАГОЛОВОК -->
-
-<header class="header">
-    <div class="main-icon">📊</div>
-    <h1>Створення та форматування таблиць у текстовому редакторі</h1>
-    <p>
-        Навчимося створювати таблиці, заповнювати їх даними
-        та оформлювати документи професійно!
-    </p>
-</header>
-
-
-<!-- ВСТУП -->
-
-<div class="intro">
-
-    <h2>📖 Для чого потрібні таблиці?</h2>
-
-    <p>
-        <b>Таблиця</b> — це спосіб організації інформації
-        у вигляді рядків і стовпців. Вона допомагає
-        впорядковувати дані, порівнювати їх та швидко
-        знаходити потрібну інформацію.
-    </p>
-
-    <p>
-        У текстових документах таблиці використовують
-        для створення розкладів, списків, анкет,
-        звітів, календарів, прайс-листів та інших матеріалів.
-    </p>
-
-    <div class="cards">
-
-        <div class="mini-card">
-            <div class="big">📅</div>
-            <strong>Розклади</strong>
-            <p>Розклад уроків, занять і заходів.</p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">📋</div>
-            <strong>Списки</strong>
-            <p>Списки учнів, товарів та працівників.</p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">📈</div>
-            <strong>Звіти</strong>
-            <p>Представлення результатів і показників.</p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">🧾</div>
-            <strong>Документи</strong>
-            <p>Анкети, заяви, бланки та рахунки.</p>
-        </div>
-
+    <div class="top-nav">
+        <a class="nav-link" href="text-theory.html">← До всіх тем</a>
+        <a class="nav-link" href="text-editor.html">На головну розділу</a>
     </div>
 
-    <div class="highlight">
-        <b>Запам'ятай!</b>
-        Таблиця допомагає подати навіть великий обсяг
-        інформації зрозуміло, компактно та наочно.
-    </div>
-
-</div>
-
-
-<!-- 1 БУДОВА ТАБЛИЦІ -->
-
-<section class="section">
-
-    <h2>1. З чого складається таблиця?</h2>
-
-    <p>
-        Таблиця складається з трьох основних елементів:
-        рядків, стовпців і комірок.
-    </p>
-
-    <div class="diagram">
-
-        <div class="diagram-title">
-            Будова таблиці
-        </div>
-
-        <table class="visual-table">
-            <tr>
-                <th>Назва</th>
-                <th>Предмет</th>
-                <th>Оцінка</th>
-            </tr>
-            <tr>
-                <td class="rowhead">Іван</td>
-                <td>Інформатика</td>
-                <td>11</td>
-            </tr>
-            <tr>
-                <td>Олена</td>
-                <td class="selected">Математика</td>
-                <td>10</td>
-            </tr>
-            <tr>
-                <td>Петро</td>
-                <td>Українська мова</td>
-                <td>12</td>
-            </tr>
-        </table>
-
-        <div class="legend">
-            <span>
-                <i class="color-box" style="background:#d1fae5"></i>
-                Заголовки стовпців
-            </span>
-            <span>
-                <i class="color-box" style="background:#fef3c7"></i>
-                Рядок
-            </span>
-            <span>
-                <i class="color-box" style="background:#bfdbfe"></i>
-                Комірка
-            </span>
-        </div>
-
-    </div>
-
-    <div class="cards">
-
-        <div class="mini-card">
-            <div class="big">↔️</div>
-            <strong>Стовпець</strong>
-            <p>
-                Вертикальна частина таблиці.
-                Складається з комірок, розташованих одна під одною.
-            </p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">↕️</div>
-            <strong>Рядок</strong>
-            <p>
-                Горизонтальна частина таблиці.
-                Складається з комірок, розташованих поруч.
-            </p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">▣</div>
-            <strong>Комірка</strong>
-            <p>
-                Окрема частина таблиці на перетині
-                рядка та стовпця.
-            </p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">▦</div>
-            <strong>Межі таблиці</strong>
-            <p>
-                Лінії, які розділяють рядки, стовпці
-                та комірки.
-            </p>
-        </div>
-
-    </div>
-
-    <div class="info">
-        <b>Приклад:</b>
-        таблиця з 4 рядками та 3 стовпцями містить
-        12 комірок.
-    </div>
-
-</section>
-
-
-<!-- 2 СТВОРЕННЯ ТАБЛИЦІ -->
-
-<section class="section">
-
-    <h2>2. Створення таблиці</h2>
-
-    <p>
-        У Microsoft Word таблицю можна створити
-        кількома способами. Найпростіший —
-        скористатися командою на вкладці «Вставлення».
-    </p>
-
-    <div class="diagram">
-
-        <div class="diagram-title">
-            Схема вкладок текстового редактора
-        </div>
-
-        <div class="toolbar">
-            <div class="toolbar-items">
-                <span class="tool">Основне</span>
-                <span class="tool" style="background:#d1fae5;border-color:#059669;font-weight:bold;">Вставлення</span>
-                <span class="tool">Макет</span>
-                <span class="tool">Посилання</span>
-                <span class="tool">Рецензування</span>
-            </div>
-        </div>
-
-        <div style="text-align:center;font-size:28px;">⬇️</div>
-
-        <div class="toolbar">
-            <div class="toolbar-items">
-                <span class="tool">📄 Сторінка</span>
-                <span class="tool" style="background:#d1fae5;border-color:#059669;font-weight:bold;">▦ Таблиця</span>
-                <span class="tool">🖼️ Зображення</span>
-                <span class="tool">🔗 Посилання</span>
-            </div>
-        </div>
-
-        <div class="caption">
-            Схематичне зображення команд вкладки «Вставлення».
-            Назви та вигляд елементів можуть відрізнятися залежно від версії Word.
-        </div>
-
-    </div>
-
-    <h3>Спосіб 1. Вибір розміру таблиці</h3>
-
-    <div class="steps">
-
-        <div class="step">
-            <div class="step-number">1</div>
-            <p>Відкрий вкладку <b>Вставлення</b>.</p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">2</div>
-            <p>Натисни кнопку <b>Таблиця</b>.</p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">3</div>
-            <p>У сітці наведи вказівник на потрібну кількість рядків і стовпців.</p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">4</div>
-            <p>Клацни лівою кнопкою миші — таблиця з'явиться в документі.</p>
-        </div>
-
-    </div>
-
-    <div class="diagram">
-
-        <div class="diagram-title">
-            Приклад вибору таблиці 4 × 3
-        </div>
-
-        <table class="visual-table" style="max-width:330px;margin:auto;">
-            <tr>
-                <td class="head">1</td>
-                <td class="head">2</td>
-                <td class="head">3</td>
-            </tr>
-            <tr>
-                <td class="selected">4</td>
-                <td class="selected">5</td>
-                <td class="selected">6</td>
-            </tr>
-            <tr>
-                <td class="selected">7</td>
-                <td class="selected">8</td>
-                <td class="selected">9</td>
-            </tr>
-            <tr>
-                <td class="selected">10</td>
-                <td class="selected">11</td>
-                <td class="selected">12</td>
-            </tr>
-        </table>
-
-        <p class="caption">
-            Вибрано 4 рядки та 3 стовпці — усього 12 комірок.
-        </p>
-
-    </div>
-
-    <h3>Спосіб 2. Вставлення таблиці через діалогове вікно</h3>
-
-    <p>
-        Можна скористатися командою «Вставити таблицю»,
-        після чого вказати точну кількість стовпців
-        і рядків.
-    </p>
-
-    <div class="example-table" style="padding:18px;background:#f8fafc;">
-        <b>Приклад налаштування:</b>
-        <div class="cards">
-            <div class="mini-card">
-                <strong>Кількість стовпців</strong>
-                <div style="font-size:27px;color:#047857;font-weight:bold;">4</div>
-            </div>
-            <div class="mini-card">
-                <strong>Кількість рядків</strong>
-                <div style="font-size:27px;color:#047857;font-weight:bold;">5</div>
-            </div>
-        </div>
-        <p style="font-size:14px;">
-            Результат: таблиця з 4 стовпцями та 5 рядками.
-        </p>
-    </div>
-
-    <h3>Спосіб 3. Перетворення тексту на таблицю</h3>
-
-    <p>
-        У деяких випадках можна спочатку набрати текст,
-        розділити його спеціальними символами, а потім
-        перетворити на таблицю.
-    </p>
-
-    <div class="example">
-        <b>Наприклад, текст:</b>
+    <header class="hero">
+        <span class="hero-label">ТЕОРЕТИЧНИЙ МАТЕРІАЛ</span>
+        <h1>Створення таблиць у текстовому редакторі</h1>
         <p>
-            Прізвище; Ім'я; Клас<br>
-            Петренко; Олена; 10-А<br>
-            Іваненко; Петро; 10-Б
+            Навчимося створювати таблиці, додавати та видаляти рядки й стовпці,
+            об'єднувати комірки, змінювати розміри, оформлювати межі та
+            заливку, а також правильно розміщувати інформацію в таблицях.
         </p>
-        <div style="text-align:center;font-size:25px;">⬇️</div>
-        <b>Після перетворення:</b>
+    </header>
 
-        <table class="example-table">
-            <tr>
-                <th>Прізвище</th>
-                <th>Ім'я</th>
-                <th>Клас</th>
-            </tr>
-            <tr>
-                <td>Петренко</td>
-                <td>Олена</td>
-                <td>10-А</td>
-            </tr>
-            <tr>
-                <td>Іваненко</td>
-                <td>Петро</td>
-                <td>10-Б</td>
-            </tr>
-        </table>
-    </div>
+    <!-- 1 -->
+    <section class="section">
+        <h2>1. Для чого потрібні таблиці?</h2>
 
-</section>
+        <p>
+            Таблиця — це спосіб організації інформації у вигляді рядків
+            і стовпців. Вона допомагає компактно розміщувати дані,
+            порівнювати значення та знаходити потрібну інформацію.
+        </p>
 
+        <p>Таблиці використовують для:</p>
+        <ul>
+            <li>створення розкладів уроків;</li>
+            <li>оформлення списків учнів і працівників;</li>
+            <li>порівняння характеристик товарів;</li>
+            <li>створення звітів та документів;</li>
+            <li>подання результатів досліджень;</li>
+            <li>оформлення планів і графіків.</li>
+        </ul>
 
-<!-- 3 ЗАПОВНЕННЯ ТАБЛИЦІ -->
-
-<section class="section">
-
-    <h2>3. Заповнення таблиці даними</h2>
-
-    <p>
-        Після створення таблиці можна вводити в її комірки
-        текст, числа, дати та іншу інформацію.
-    </p>
-
-    <div class="diagram">
-
-        <div class="diagram-title">
-            Приклад заповненої таблиці «Розклад уроків»
+        <div class="info">
+            <strong>Важливо!</strong> Таблиця дає змогу впорядкувати
+            інформацію так, щоб дані в одному рядку або стовпці були
+            логічно пов'язані між собою.
         </div>
+    </section>
 
-        <table class="example-table">
-            <tr>
-                <th>№</th>
-                <th>Понеділок</th>
-                <th>Вівторок</th>
-                <th>Середа</th>
-            </tr>
-            <tr>
-                <td>1</td>
-                <td>Математика</td>
-                <td>Історія</td>
-                <td>Українська мова</td>
-            </tr>
-            <tr>
-                <td>2</td>
-                <td>Інформатика</td>
-                <td>Фізика</td>
-                <td>Математика</td>
-            </tr>
-            <tr>
-                <td>3</td>
-                <td>Англійська мова</td>
-                <td>Інформатика</td>
-                <td>Біологія</td>
-            </tr>
-        </table>
+    <!-- 2 -->
+    <section class="section">
+        <h2>2. Основні елементи таблиці</h2>
 
-    </div>
+        <p>Таблиця складається з таких елементів:</p>
 
-    <h3>Переміщення між комірками</h3>
-
-    <div class="cards">
-
-        <div class="mini-card">
-            <div class="big">↹</div>
-            <strong>Tab</strong>
-            <p>
-                Переміщує курсор до наступної комірки таблиці.
-                У кінцевій комірці додає новий рядок.
-            </p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">🖱️</div>
-            <strong>Миша</strong>
-            <p>
-                Дозволяє встановити курсор безпосередньо
-                в потрібну комірку.
-            </p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">⌨️</div>
-            <strong>Стрілки</strong>
-            <p>
-                Допомагають переміщати курсор
-                у межах тексту комірки.
-            </p>
-        </div>
-
-    </div>
-
-    <div class="warning">
-        <b>Увага!</b>
-        Якщо натиснути Tab у останній комірці таблиці,
-        текстовий редактор зазвичай створить новий рядок.
-        Тому для переходу на наступний рядок таблиці
-        не потрібно постійно натискати Enter.
-    </div>
-
-</section>
-
-
-<!-- 4 ДОДАВАННЯ РЯДКІВ І СТОВПЦІВ -->
-
-<section class="section">
-
-    <h2>4. Додавання та видалення рядків і стовпців</h2>
-
-    <p>
-        Після створення таблиці її структуру можна змінювати:
-        додавати нові рядки та стовпці або видаляти непотрібні.
-    </p>
-
-    <div class="cards">
-
-        <div class="mini-card">
-            <div class="big">➕↕️</div>
-            <strong>Вставити рядок</strong>
-            <p>Додає новий горизонтальний рядок над або під вибраним.</p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">➕↔️</div>
-            <strong>Вставити стовпець</strong>
-            <p>Додає новий вертикальний стовпець ліворуч або праворуч.</p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">➖↕️</div>
-            <strong>Видалити рядок</strong>
-            <p>Видаляє вибраний рядок разом із його вмістом.</p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">➖↔️</div>
-            <strong>Видалити стовпець</strong>
-            <p>Видаляє вибраний стовпець разом із його комірками.</p>
-        </div>
-
-    </div>
-
-    <h3>Як додати новий рядок?</h3>
-
-    <div class="steps">
-
-        <div class="step">
-            <div class="step-number">1</div>
-            <p>Встанови курсор у рядок, біля якого потрібно додати новий.</p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">2</div>
-            <p>Відкрий вкладку <b>Макет таблиці</b> (назва може відрізнятися).</p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">3</div>
-            <p>Знайди команди вставлення рядків або стовпців.</p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">4</div>
-            <p>Вибери потрібну команду: вставити вище або нижче.</p>
-        </div>
-
-    </div>
-
-    <div class="info">
-        <b>Корисно знати!</b>
-        Щоб додати новий стовпець, використовують
-        аналогічні команди: «Вставити ліворуч»
-        або «Вставити праворуч».
-    </div>
-
-</section>
-
-
-<!-- 5 ОБ'ЄДНАННЯ І ПОДІЛ КОМІРОК -->
-
-<section class="section">
-
-    <h2>5. Об'єднання та поділ комірок</h2>
-
-    <p>
-        Іноді потрібно зробити одну велику комірку
-        замість кількох маленьких або навпаки —
-        розділити одну комірку на декілька.
-    </p>
-
-    <div class="split-grid">
-
-        <div class="split-box">
-
-            <h3>🔗 Об'єднання комірок</h3>
-
-            <p>
-                Дві або більше сусідніх комірок
-                перетворюються на одну.
-            </p>
-
-            <div class="split-visual merge-demo">
-                <div>Загальний заголовок</div>
-                <div>Комірка 1</div>
-                <div>Комірка 2</div>
+        <div class="cards">
+            <div class="type-card">
+                <h3>Рядок</h3>
+                <p>Горизонтальна частина таблиці, яка містить комірки.</p>
             </div>
 
-            <p style="font-size:13px;color:#64748b;">
-                Приклад: об'єднання двох верхніх комірок
-                для спільного заголовка.
-            </p>
-
-        </div>
-
-        <div class="split-box">
-
-            <h3>✂️ Поділ комірки</h3>
-
-            <p>
-                Одна комірка розділяється
-                на декілька окремих.
-            </p>
-
-            <div class="split-visual split-demo">
-                <div>Комірка 1</div>
-                <div>Комірка 2</div>
-                <div>Комірка 3</div>
-                <div>Комірка 4</div>
+            <div class="type-card">
+                <h3>Стовпець</h3>
+                <p>Вертикальна частина таблиці, яка містить комірки.</p>
             </div>
 
-            <p style="font-size:13px;color:#64748b;">
-                Приклад: поділ однієї комірки на чотири.
-            </p>
-
-        </div>
-
-    </div>
-
-    <h3>Як об'єднати комірки?</h3>
-
-    <div class="steps">
-
-        <div class="step">
-            <div class="step-number">1</div>
-            <p>Виділи декілька сусідніх комірок мишкою.</p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">2</div>
-            <p>Відкрий вкладку <b>Макет таблиці</b>.</p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">3</div>
-            <p>Обери команду <b>Об'єднати комірки</b>.</p>
-        </div>
-
-    </div>
-
-    <h3>Як поділити комірку?</h3>
-
-    <div class="steps">
-
-        <div class="step">
-            <div class="step-number">1</div>
-            <p>Встанови курсор у комірку, яку потрібно поділити.</p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">2</div>
-            <p>Обери команду <b>Розділити комірки</b>.</p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">3</div>
-            <p>Вкажи кількість стовпців і рядків для поділу.</p>
-        </div>
-
-        <div class="step">
-            <div class="step-number">4</div>
-            <p>Підтвердь дію.</p>
-        </div>
-
-    </div>
-
-    <div class="highlight">
-        <b>Де це використовують?</b>
-        Об'єднання комірок часто використовують
-        для створення заголовків таблиць,
-        а поділ — для побудови складних таблиць і бланків.
-    </div>
-
-</section>
-
-
-<!-- 6 ФОРМАТУВАННЯ ТАБЛИЦЬ -->
-
-<section class="section">
-
-    <h2>6. Форматування таблиці</h2>
-
-    <p>
-        <b>Форматування таблиці</b> — це зміна її зовнішнього
-        вигляду: кольору, меж, розмірів, розташування
-        тексту та інших властивостей.
-    </p>
-
-    <h3>Зміна кольору комірок</h3>
-
-    <p>
-        Для виділення заголовків або важливої інформації
-        можна використовувати заливку комірок.
-    </p>
-
-    <div class="diagram">
-
-        <div class="diagram-title">
-            Приклади кольорового оформлення
-        </div>
-
-        <div class="color-samples">
-            <div class="color-sample" style="background:#dbeafe;color:#1e40af;">
-                Світло-синій
-            </div>
-            <div class="color-sample" style="background:#d1fae5;color:#065f46;">
-                Світло-зелений
-            </div>
-            <div class="color-sample" style="background:#fef3c7;color:#92400e;">
-                Світло-жовтий
-            </div>
-            <div class="color-sample" style="background:#fce7f3;color:#9d174d;">
-                Світло-рожевий
+            <div class="type-card">
+                <h3>Комірка</h3>
+                <p>Окрема область таблиці на перетині рядка і стовпця.</p>
             </div>
         </div>
 
-        <div class="caption">
-            Приклади кольорів заливки комірок.
+        <div class="table-demo">
+            <table>
+                <tr>
+                    <th>Прізвище</th>
+                    <th>Ім'я</th>
+                    <th>Клас</th>
+                </tr>
+                <tr>
+                    <td>Петренко</td>
+                    <td>Олена</td>
+                    <td>9-А</td>
+                </tr>
+                <tr>
+                    <td>Коваленко</td>
+                    <td>Іван</td>
+                    <td>9-Б</td>
+                </tr>
+                <tr>
+                    <td>Шевченко</td>
+                    <td>Марія</td>
+                    <td>9-А</td>
+                </tr>
+            </table>
         </div>
 
-    </div>
+        <p>
+            У наведеному прикладі таблиця містить 4 рядки та 3 стовпці.
+            Кожна окрема область, у якій розміщено дані, називається коміркою.
+        </p>
+    </section>
 
-    <h3>Зміна меж таблиці</h3>
+    <!-- 3 -->
+    <section class="section">
+        <h2>3. Як створити таблицю?</h2>
 
-    <p>
-        Межі — це лінії, які розділяють комірки.
-        Можна змінювати їхній колір, товщину та стиль.
-    </p>
+        <p>
+            Для створення таблиці у Word використовують вкладку
+            <strong>Вставлення</strong> та команду <strong>Таблиця</strong>.
+        </p>
 
-    <div class="cards">
-
-        <div class="mini-card">
-            <div class="big">▦</div>
-            <strong>Усі межі</strong>
-            <p>Лінії навколо кожної комірки таблиці.</p>
+        <div class="steps">
+            <div class="step">Відкрийте документ, у якому потрібно створити таблицю.</div>
+            <div class="step">Перейдіть на вкладку <strong>Вставлення</strong>.</div>
+            <div class="step">Натисніть кнопку <strong>Таблиця</strong>.</div>
+            <div class="step">У сітці виберіть потрібну кількість рядків і стовпців.</div>
+            <div class="step">Клацніть лівою кнопкою миші для вставлення таблиці.</div>
+            <div class="step">Заповніть комірки потрібною інформацією.</div>
         </div>
 
-        <div class="mini-card">
-            <div class="big">▤</div>
-            <strong>Зовнішні межі</strong>
-            <p>Лінії лише по зовнішньому контуру таблиці.</p>
+        <div class="info">
+            Після вставлення таблиці на стрічці з'являються додаткові вкладки
+            для роботи з таблицями. Вони дають змогу змінювати структуру
+            та оформлення таблиці.
+        </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="section">
+        <h2>4. Інші способи вставлення таблиці</h2>
+
+        <p>У Word є декілька способів створення таблиць.</p>
+
+        <div class="cards">
+            <div class="type-card">
+                <h3>Вставити таблицю</h3>
+                <p>
+                    Дозволяє задати точну кількість рядків і стовпців
+                    у спеціальному вікні.
+                </p>
+            </div>
+
+            <div class="type-card">
+                <h3>Намалювати таблицю</h3>
+                <p>
+                    Дозволяє створювати таблицю вручну, малюючи її межі
+                    та внутрішні лінії.
+                </p>
+            </div>
+
+            <div class="type-card">
+                <h3>Перетворити текст на таблицю</h3>
+                <p>
+                    Дозволяє перетворити підготовлений текст на таблицю,
+                    якщо дані розділені відповідними роздільниками.
+                </p>
+            </div>
         </div>
 
-        <div class="mini-card">
-            <div class="big">━</div>
-            <strong>Нижня межа</strong>
-            <p>Лінія вздовж нижнього краю вибраної області.</p>
+        <div class="warning">
+            Для звичайних навчальних документів найчастіше достатньо
+            команди «Вставлення → Таблиця».
         </div>
+    </section>
 
-        <div class="mini-card">
-            <div class="big">▥</div>
-            <strong>Без меж</strong>
-            <p>Прибирає видимі лінії меж комірок.</p>
-        </div>
+    <!-- 5 -->
+    <section class="section">
+        <h2>5. Введення та переміщення між комірками</h2>
 
-    </div>
+        <p>
+            Після створення таблиці можна вводити текст у кожну комірку.
+            Для переміщення між комірками використовують мишу або клавіатуру.
+        </p>
 
-    <h3>Приклад оформленої таблиці</h3>
-
-    <table class="example-table">
-        <tr>
-            <th>№</th>
-            <th>Товар</th>
-            <th>Кількість</th>
-            <th>Ціна</th>
-        </tr>
-        <tr>
-            <td>1</td>
-            <td>Зошит</td>
-            <td>5</td>
-            <td>25 грн</td>
-        </tr>
-        <tr>
-            <td>2</td>
-            <td>Ручка</td>
-            <td>3</td>
-            <td>18 грн</td>
-        </tr>
-        <tr>
-            <td>3</td>
-            <td>Олівець</td>
-            <td>4</td>
-            <td>12 грн</td>
-        </tr>
-        <tr class="total">
-            <td colspan="2">Усього товарів</td>
-            <td>12</td>
-            <td>—</td>
-        </tr>
-    </table>
-
-    <div class="highlight">
-        <b>Порада!</b>
-        Заголовки таблиць доцільно виділяти кольором
-        і напівжирним шрифтом. Це допомагає швидше
-        орієнтуватися в даних.
-    </div>
-
-</section>
-
-
-<!-- 7 РОЗМІРИ ТА ВИРІВНЮВАННЯ -->
-
-<section class="section">
-
-    <h2>7. Зміна розмірів і вирівнювання в таблиці</h2>
-
-    <p>
-        У текстовому редакторі можна змінювати ширину
-        стовпців, висоту рядків та розташування вмісту
-        всередині комірок.
-    </p>
-
-    <div class="cards">
-
-        <div class="mini-card">
-            <div class="big">↔️</div>
-            <strong>Ширина стовпця</strong>
-            <p>Змінює горизонтальний розмір стовпця.</p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">↕️</div>
-            <strong>Висота рядка</strong>
-            <p>Змінює вертикальний розмір рядка.</p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">↔</div>
-            <strong>Горизонтальне вирівнювання</strong>
-            <p>Розміщує текст ліворуч, по центру або праворуч.</p>
-        </div>
-
-        <div class="mini-card">
-            <div class="big">↕</div>
-            <strong>Вертикальне вирівнювання</strong>
-            <p>Розміщує текст зверху, посередині або знизу комірки.</p>
-        </div>
-
-    </div>
-
-    <h3>Приклади вирівнювання вмісту</h3>
-
-    <div class="diagram">
-
-        <table class="visual-table">
+        <table class="table-demo">
             <tr>
-                <th>Ліворуч</th>
-                <th>По центру</th>
-                <th>Праворуч</th>
+                <th>Клавіша</th>
+                <th>Дія</th>
             </tr>
             <tr>
-                <td style="text-align:left;">Текст</td>
-                <td style="text-align:center;">Текст</td>
-                <td style="text-align:right;">Текст</td>
+                <td><kbd>Tab</kbd></td>
+                <td>Перейти до наступної комірки.</td>
+            </tr>
+            <tr>
+                <td><kbd>Shift</kbd> + <kbd>Tab</kbd></td>
+                <td>Повернутися до попередньої комірки.</td>
+            </tr>
+            <tr>
+                <td>Клавіші зі стрілками</td>
+                <td>Переміщувати курсор у тексті комірки.</td>
+            </tr>
+            <tr>
+                <td><kbd>Tab</kbd> в останній комірці</td>
+                <td>Додати новий рядок унизу таблиці.</td>
             </tr>
         </table>
 
-        <div class="caption">
-            Приклади горизонтального вирівнювання тексту.
+        <div class="success">
+            **Порада.** Щоб швидко заповнювати таблицю, введіть текст
+            у першу комірку та натискайте Tab для переходу до наступної.
+        </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="section">
+        <h2>6. Додавання та видалення рядків і стовпців</h2>
+
+        <p>
+            Під час роботи з таблицею може виникнути потреба додати новий
+            рядок або стовпець, а також видалити зайві елементи.
+        </p>
+
+        <h3>Додавання рядка або стовпця</h3>
+        <ol>
+            <li>Установіть курсор у комірку біля місця, де потрібно додати елемент.</li>
+            <li>Перейдіть на вкладку <strong>Макет</strong> у розділі роботи з таблицями.</li>
+            <li>Виберіть потрібну команду: вставити рядок вище, нижче, стовпець ліворуч або праворуч.</li>
+        </ol>
+
+        <h3>Видалення елементів</h3>
+        <ol>
+            <li>Установіть курсор у потрібний рядок, стовпець або таблицю.</li>
+            <li>Відкрийте вкладку «Макет».</li>
+            <li>Натисніть кнопку «Видалити».</li>
+            <li>Виберіть, що саме потрібно видалити.</li>
+        </ol>
+
+        <div class="warning">
+            Перед видаленням рядка або стовпця перевірте, чи не містить він
+            важливої інформації.
+        </div>
+    </section>
+
+    <!-- 7 -->
+    <section class="section">
+        <h2>7. Об'єднання та розділення комірок</h2>
+
+        <p>
+            Об'єднання комірок використовують для створення спільного заголовка
+            або об'єднання кількох областей таблиці.
+        </p>
+
+        <h3>Об'єднання комірок</h3>
+        <ol>
+            <li>Виділіть дві або більше сусідніх комірок.</li>
+            <li>Перейдіть на вкладку «Макет».</li>
+            <li>Виберіть команду «Об'єднати комірки».</li>
+        </ol>
+
+        <div class="table-demo">
+            <table>
+                <tr>
+                    <th colspan="3">Розклад занять</th>
+                </tr>
+                <tr>
+                    <th>День</th>
+                    <th>Предмет</th>
+                    <th>Кабінет</th>
+                </tr>
+                <tr>
+                    <td>Понеділок</td>
+                    <td>Інформатика</td>
+                    <td>15</td>
+                </tr>
+            </table>
         </div>
 
-    </div>
+        <h3>Розділення комірок</h3>
+        <ol>
+            <li>Виберіть комірку, яку потрібно розділити.</li>
+            <li>На вкладці «Макет» натисніть «Розділити комірки».</li>
+            <li>Укажіть кількість стовпців і рядків.</li>
+            <li>Підтвердьте операцію.</li>
+        </ol>
 
-    <div class="info">
-        <b>Зверни увагу!</b>
-        Якщо вміст комірки не поміщається,
-        можна збільшити ширину стовпця,
-        змінити розмір шрифту або дозволити тексту
-        переноситися на наступний рядок.
-    </div>
+        <div class="info">
+            Об'єднання та розділення комірок допомагає створювати складніші
+            структури таблиць.
+        </div>
+    </section>
 
-</section>
+    <!-- 8 -->
+    <section class="section">
+        <h2>8. Зміна розмірів рядків і стовпців</h2>
 
+        <p>
+            Розміри комірок можна змінювати відповідно до вмісту таблиці.
+            Наприклад, стовпець із прізвищами може бути ширшим, ніж стовпець
+            із короткими числовими значеннями.
+        </p>
 
-<!-- 8 СТИЛІ ТА АВТОМАТИЧНЕ ОФОРМЛЕННЯ -->
+        <h3>Способи зміни розмірів</h3>
+        <ul>
+            <li>Перетягнути межу стовпця або рядка за допомогою миші.</li>
+            <li>Задати точну ширину або висоту на вкладці «Макет».</li>
+            <li>Використати команду автоматичного підбору розміру.</li>
+        </ul>
 
-<section class="section">
+        <div class="cards">
+            <div class="type-card">
+                <h3>Автодобір за вмістом</h3>
+                <p>Ширина стовпців підлаштовується під текст у комірках.</p>
+            </div>
+            <div class="type-card">
+                <h3>Автодобір за шириною вікна</h3>
+                <p>Таблиця розтягується відповідно до доступної ширини сторінки.</p>
+            </div>
+            <div class="type-card">
+                <h3>Фіксована ширина</h3>
+                <p>Розміри стовпців залишаються заданими користувачем.</p>
+            </div>
+        </div>
+    </section>
 
-    <h2>8. Стилі та готове оформлення таблиць</h2>
+    <!-- 9 -->
+    <section class="section">
+        <h2>9. Форматування таблиці</h2>
 
-    <p>
-        У Microsoft Word є готові стилі таблиць.
-        Вони дозволяють швидко змінити зовнішній вигляд
-        таблиці без ручного форматування кожної комірки.
-    </p>
+        <p>
+            Форматування допомагає зробити таблицю охайною, зрозумілою
+            та візуально привабливою.
+        </p>
 
-    <div class="diagram">
+        <h3>Основні можливості оформлення</h3>
+        <ul>
+            <li>вибір готового стилю таблиці;</li>
+            <li>зміна кольору заливки комірок;</li>
+            <li>налаштування кольору та товщини меж;</li>
+            <li>виділення заголовків жирним шрифтом;</li>
+            <li>вирівнювання тексту в комірках;</li>
+            <li>зміна шрифту та його розміру.</li>
+        </ul>
 
-        <div class="diagram-title">
-            Приклади різного оформлення таблиць
+        <div class="table-demo">
+            <table>
+                <tr>
+                    <th>Товар</th>
+                    <th>Кількість</th>
+                    <th>Ціна</th>
+                </tr>
+                <tr>
+                    <td>Зошит</td>
+                    <td>5</td>
+                    <td>25 грн</td>
+                </tr>
+                <tr>
+                    <td>Ручка</td>
+                    <td>3</td>
+                    <td>15 грн</td>
+                </tr>
+                <tr>
+                    <td>Олівець</td>
+                    <td>2</td>
+                    <td>10 грн</td>
+                </tr>
+            </table>
         </div>
 
-        <h3>Стиль 1 — синій</h3>
-        <table class="example-table">
-            <tr>
-                <th style="background:#2563eb;color:white;">Назва</th>
-                <th style="background:#2563eb;color:white;">Кількість</th>
-                <th style="background:#2563eb;color:white;">Ціна</th>
-            </tr>
-            <tr>
-                <td>Зошит</td>
-                <td>5</td>
-                <td>25 грн</td>
-            </tr>
-            <tr>
-                <td>Ручка</td>
-                <td>3</td>
-                <td>18 грн</td>
-            </tr>
-        </table>
+        <div class="success">
+            **Рекомендація.** Для заголовків використовуйте помітне
+            оформлення, але не застосовуйте надто багато кольорів.
+        </div>
+    </section>
 
-        <h3>Стиль 2 — зелений</h3>
-        <table class="example-table">
-            <tr>
-                <th style="background:#047857;color:white;">Назва</th>
-                <th style="background:#047857;color:white;">Кількість</th>
-                <th style="background:#047857;color:white;">Ціна</th>
-            </tr>
-            <tr>
-                <td>Зошит</td>
-                <td>5</td>
-                <td>25 грн</td>
-            </tr>
-            <tr>
-                <td>Ручка</td>
-                <td>3</td>
-                <td>18 грн</td>
-            </tr>
-        </table>
+    <!-- 10 -->
+    <section class="section">
+        <h2>10. Вирівнювання тексту в комірках</h2>
 
-        <h3>Стиль 3 — світлий</h3>
-        <table class="example-table">
-            <tr>
-                <th>Назва</th>
-                <th>Кількість</th>
-                <th>Ціна</th>
-            </tr>
-            <tr>
-                <td>Зошит</td>
-                <td>5</td>
-                <td>25 грн</td>
-            </tr>
-            <tr>
-                <td>Ручка</td>
-                <td>3</td>
-                <td>18 грн</td>
-            </tr>
-        </table>
+        <p>
+            Текст у комірках можна вирівнювати по горизонталі та вертикалі.
+            Це особливо важливо для таблиць із числовими даними та заголовками.
+        </p>
 
-    </div>
+        <h3>Горизонтальне вирівнювання</h3>
+        <ul>
+            <li>за лівим краєм;</li>
+            <li>по центру;</li>
+            <li>за правим краєм;</li>
+            <li>за шириною.</li>
+        </ul>
 
-    <div class="highlight">
-        <b>Як скористатися готовим стилем?</b>
-        Виділи таблицю, відкрий вкладку «Конструктор таблиць»
-        або відповідний розділ стилів і вибери потрібний варіант.
-    </div>
+        <h3>Вертикальне вирівнювання</h3>
+        <ul>
+            <li>за верхнім краєм;</li>
+            <li>по центру комірки;</li>
+            <li>за нижнім краєм.</li>
+        </ul>
 
-</section>
+        <div class="info">
+            Для вирівнювання тексту в комірках використовуйте інструменти
+            групи «Вирівнювання» на вкладці «Макет» у розділі роботи з таблицями.
+        </div>
+    </section>
 
+    <!-- 11 -->
+    <section class="section">
+        <h2>11. Межі та заливка таблиці</h2>
 
-<!-- 9 ПЕРЕТВОРЕННЯ ТАБЛИЦІ -->
+        <p>
+            Межі визначають лінії між комірками, а заливка задає колір
+            фону комірок або окремих частин таблиці.
+        </p>
 
-<section class="section">
+        <h3>Налаштування меж</h3>
+        <ol>
+            <li>Виділіть таблицю або потрібні комірки.</li>
+            <li>Відкрийте вкладку «Конструктор таблиць».</li>
+            <li>Виберіть колір, товщину та стиль ліній.</li>
+            <li>У меню «Межі» виберіть потрібний варіант застосування.</li>
+        </ol>
 
-    <h2>9. Додаткові можливості роботи з таблицями</h2>
+        <h3>Застосування заливки</h3>
+        <ol>
+            <li>Виділіть потрібні комірки.</li>
+            <li>Виберіть інструмент «Заливка».</li>
+            <li>Укажіть потрібний колір.</li>
+        </ol>
 
-    <p>
-        Текстові редактори мають додаткові інструменти,
-        які допомагають працювати зі складними таблицями.
-    </p>
+        <div class="warning">
+            Не варто використовувати занадто яскраві кольори для всіх комірок.
+            Найкраще виділяти заголовки та важливі дані.
+        </div>
+    </section>
 
-    <div class="cards">
+    <!-- 12 -->
+    <section class="section">
+        <h2>12. Властивості таблиці</h2>
 
-        <div class="mini-card">
-            <div class="big">↕️</div>
-            <strong>Сортування даних</strong>
+        <p>
+            Для точного налаштування таблиці можна відкрити вікно
+            «Властивості таблиці».
+        </p>
+
+        <p>У ньому можна налаштувати:</p>
+        <ul>
+            <li>розташування таблиці на сторінці;</li>
+            <li>вирівнювання таблиці;</li>
+            <li>обтікання таблиці текстом;</li>
+            <li>ширину стовпців;</li>
+            <li>висоту рядків;</li>
+            <li>поля комірок;</li>
+            <li>розташування тексту всередині комірок.</li>
+        </ul>
+
+        <div class="info">
+            Щоб відкрити властивості, клацніть правою кнопкою миші
+            в таблиці та виберіть команду «Властивості таблиці».
+        </div>
+    </section>
+
+    <!-- 13 -->
+    <section class="section">
+        <h2>13. Типові помилки під час створення таблиць</h2>
+
+        <div class="danger">
+            <strong>Помилка 1.</strong> Використання пробілів для створення
+            таблиці замість справжніх комірок.
+        </div>
+
+        <div class="danger">
+            <strong>Помилка 2.</strong> Надто вузькі стовпці, через які текст
+            переноситься на багато рядків.
+        </div>
+
+        <div class="danger">
+            <strong>Помилка 3.</strong> Надмірна кількість кольорів,
+            меж та декоративних елементів.
+        </div>
+
+        <div class="danger">
+            <strong>Помилка 4.</strong> Відсутність заголовків стовпців,
+            через що незрозуміло, що означають дані.
+        </div>
+
+        <div class="danger">
+            <strong>Помилка 5.</strong> Неоднакове вирівнювання тексту
+            та чисел у комірках без логічної потреби.
+        </div>
+
+        <div class="success">
+            **Як правильно?** Створюйте таблиці за допомогою спеціального
+            інструмента, використовуйте зрозумілі заголовки та дотримуйтеся
+            єдиного стилю оформлення.
+        </div>
+    </section>
+
+    <!-- 14 -->
+    <section class="section">
+        <h2>14. Інтерактивний конструктор таблиць</h2>
+
+        <p>
+            Спробуйте створити власну таблицю. Виберіть кількість рядків
+            і стовпців, укажіть стиль оформлення та заповніть комірки.
+            Результат відобразиться нижче.
+        </p>
+
+        <div class="interactive">
+            <h3>Створи власну таблицю</h3>
+
+            <div class="control-group">
+                <label for="rowsCount">Кількість рядків:</label>
+                <input type="number" id="rowsCount" min="1" max="10" value="4">
+            </div>
+
+            <div class="control-group">
+                <label for="colsCount">Кількість стовпців:</label>
+                <input type="number" id="colsCount" min="1" max="8" value="3">
+            </div>
+
+            <div class="control-group">
+                <label for="tableStyle">Стиль таблиці:</label>
+                <select id="tableStyle">
+                    <option value="blue">Синій заголовок</option>
+                    <option value="green">Зелений заголовок</option>
+                    <option value="purple">Фіолетовий заголовок</option>
+                    <option value="plain">Звичайна таблиця</option>
+                </select>
+            </div>
+
+            <button onclick="buildTable()">Створити таблицю</button>
+            <button class="secondary" onclick="fillTableExample()">Заповнити прикладом</button>
+            <button class="secondary" onclick="clearTableInputs()">Очистити</button>
+
+            <div id="tableEditor" style="margin-top:18px; overflow-x:auto;"></div>
+
+            <button onclick="showTable()">Показати результат</button>
+
+            <div class="preview" id="tablePreview">
+                <h4>Результат:</h4>
+                <p>Створіть таблицю, щоб побачити результат.</p>
+            </div>
+
+            <div class="result-message" id="tableMessage"></div>
+        </div>
+    </section>
+
+    <!-- 15 -->
+    <section class="section">
+        <h2>15. Мініпрактикум у Word</h2>
+
+        <p>
+            Виконайте практичні завдання, використовуючи інструменти
+            створення та форматування таблиць.
+        </p>
+
+        <div class="practice-task">
+            <strong>Завдання 1. Таблиця учнів</strong>
             <p>
-                Розташування рядків за алфавітом,
-                числами або датами.
+                Створіть таблицю з чотирма стовпцями: №, Прізвище та ім'я,
+                Клас, Улюблений предмет. Додайте не менше п'яти записів.
+                Оформіть перший рядок як заголовок.
             </p>
         </div>
 
-        <div class="mini-card">
-            <div class="big">🔄</div>
-            <strong>Повторення заголовків</strong>
+        <div class="practice-task">
+            <strong>Завдання 2. Розклад уроків</strong>
             <p>
-                Допомагає відображати заголовок таблиці
-                на кожній сторінці багатосторінкової таблиці.
+                Створіть таблицю розкладу на п'ять навчальних днів.
+                Передбачте стовпці для дня тижня та чотирьох уроків.
+                Виділіть заголовки кольором.
             </p>
         </div>
 
-        <div class="mini-card">
-            <div class="big">📏</div>
-            <strong>Автопідбір розмірів</strong>
+        <div class="practice-task">
+            <strong>Завдання 3. Порівняння пристроїв</strong>
             <p>
-                Автоматично змінює ширину стовпців
-                відповідно до вмісту або ширини сторінки.
+                Створіть таблицю для порівняння трьох пристроїв:
+                комп'ютера, ноутбука та планшета. Додайте стовпці
+                «Назва», «Переваги», «Недоліки».
             </p>
         </div>
 
-        <div class="mini-card">
-            <div class="big">🧭</div>
-            <strong>Напрямок тексту</strong>
+        <div class="practice-task">
+            <strong>Завдання 4. Об'єднання комірок</strong>
             <p>
-                Дозволяє змінювати напрямок тексту
-                в окремих комірках.
+                Створіть таблицю «План навчального проєкту».
+                Додайте спільний заголовок, об'єднавши комірки першого рядка.
+                Нижче розмістіть етапи проєкту та відповідальних осіб.
             </p>
         </div>
 
-    </div>
-
-    <div class="warning">
-        <b>Важливо!</b>
-        Текстовий редактор призначений насамперед
-        для створення та оформлення документів.
-        Якщо потрібно виконувати складні обчислення
-        з великою кількістю даних, краще використовувати
-        електронні таблиці, наприклад Microsoft Excel.
-    </div>
-
-</section>
-
-
-<!-- 10 КЛАВІАТУРНІ КОМБІНАЦІЇ -->
-
-<section class="section">
-
-    <h2>10. Корисні клавіатурні комбінації</h2>
-
-    <p>
-        Під час роботи з таблицями можна використовувати
-        клавіатурні комбінації та спеціальні клавіші.
-    </p>
-
-    <table class="shortcuts">
-
-        <tr>
-            <th>Клавіша</th>
-            <th>Призначення</th>
-        </tr>
-
-        <tr>
-            <td><kbd>Tab</kbd></td>
-            <td>Перехід до наступної комірки.</td>
-        </tr>
-
-        <tr>
-            <td><kbd>Shift</kbd> + <kbd>Tab</kbd></td>
-            <td>Перехід до попередньої комірки.</td>
-        </tr>
-
-        <tr>
-            <td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>↑</kbd></td>
-            <td>Переміщення поточного рядка вгору (у версіях Word, що підтримують цю команду).</td>
-        </tr>
-
-        <tr>
-            <td><kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>↓</kbd></td>
-            <td>Переміщення поточного рядка вниз (у версіях Word, що підтримують цю команду).</td>
-        </tr>
-
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td>
-            <td>Скасувати останню дію.</td>
-        </tr>
-
-        <tr>
-            <td><kbd>Ctrl</kbd> + <kbd>S</kbd></td>
-            <td>Зберегти документ.</td>
-        </tr>
-
-    </table>
-
-    <div class="info">
-        <b>Пам'ятай!</b>
-        Комбінації для переміщення рядків можуть залежати
-        від версії програми та налаштувань.
-        Основні комбінації Tab і Shift + Tab
-        зручні для навігації між комірками.
-    </div>
-
-</section>
-
-
-<!-- 11 ТИПОВІ ПОМИЛКИ -->
-
-<section class="section">
-
-    <h2>11. Типові помилки під час роботи з таблицями</h2>
-
-    <div class="cards">
-
-        <div class="mini-card">
-            <div class="big">❌</div>
-            <strong>Надто багато кольорів</strong>
+        <div class="practice-task">
+            <strong>Завдання 5. Самостійна робота</strong>
             <p>
-                Велика кількість яскравих кольорів
-                ускладнює сприйняття інформації.
+                Створіть таблицю «Мій тижневий бюджет».
+                Передбачте стовпці для дня, категорії витрат, суми та примітки.
+                Використайте не менше шести рядків. Оформіть таблицю
+                в єдиному стилі.
             </p>
         </div>
+    </section>
 
-        <div class="mini-card">
-            <div class="big">❌</div>
-            <strong>Неправильна ширина стовпців</strong>
-            <p>
-                Частина тексту може бути обрізана
-                або виглядати неохайно.
-            </p>
+    <!-- 16 -->
+    <section class="section">
+        <h2>16. Перевір себе</h2>
+
+        <p>
+            Дайте відповіді на запитання та перевірте, наскільки добре
+            ви засвоїли матеріал.
+        </p>
+
+        <div class="quiz-question">
+            <p>1. З яких основних елементів складається таблиця?</p>
+            <label><input type="radio" name="q1" value="a"> Зі сторінок і розділів</label>
+            <label><input type="radio" name="q1" value="b"> З рядків, стовпців і комірок</label>
+            <label><input type="radio" name="q1" value="c"> З абзаців і списків</label>
         </div>
 
-        <div class="mini-card">
-            <div class="big">❌</div>
-            <strong>Відсутність заголовків</strong>
-            <p>
-                Без заголовків важко зрозуміти,
-                що означають дані в стовпцях.
-            </p>
+        <div class="quiz-question">
+            <p>2. На якій вкладці розташована команда створення таблиці?</p>
+            <label><input type="radio" name="q2" value="a"> Основне</label>
+            <label><input type="radio" name="q2" value="b"> Рецензування</label>
+            <label><input type="radio" name="q2" value="c"> Вставлення</label>
         </div>
 
-        <div class="mini-card">
-            <div class="big">❌</div>
-            <strong>Надто дрібний текст</strong>
-            <p>
-                Маленькі символи ускладнюють читання
-                документа.
-            </p>
+        <div class="quiz-question">
+            <p>3. Яка клавіша переміщує курсор до наступної комірки?</p>
+            <label><input type="radio" name="q3" value="a"> Tab</label>
+            <label><input type="radio" name="q3" value="b"> Esc</label>
+            <label><input type="radio" name="q3" value="c"> Caps Lock</label>
         </div>
 
-    </div>
+        <div class="quiz-question">
+            <p>4. Що відбудеться, якщо натиснути Tab в останній комірці таблиці?</p>
+            <label><input type="radio" name="q4" value="a"> Таблиця видалиться</label>
+            <label><input type="radio" name="q4" value="b"> Додасться новий рядок</label>
+            <label><input type="radio" name="q4" value="c"> Документ закриється</label>
+        </div>
 
-    <div class="highlight">
-        <b>Правило хорошої таблиці:</b>
-        вона повинна бути зрозумілою, акуратною,
-        логічною та зручною для читання.
-    </div>
+        <div class="quiz-question">
+            <p>5. Для чого використовують команду «Об'єднати комірки»?</p>
+            <label><input type="radio" name="q5" value="a"> Для видалення таблиці</label>
+            <label><input type="radio" name="q5" value="b"> Для зміни шрифту</label>
+            <label><input type="radio" name="q5" value="c"> Для перетворення кількох комірок на одну</label>
+        </div>
 
-</section>
+        <div class="quiz-question">
+            <p>6. Як можна змінити ширину стовпця?</p>
+            <label><input type="radio" name="q6" value="a"> Перетягнути його межу мишею</label>
+            <label><input type="radio" name="q6" value="b"> Змінити колір сторінки</label>
+            <label><input type="radio" name="q6" value="c"> Видалити весь текст</label>
+        </div>
 
+        <div class="quiz-question">
+            <p>7. Для чого використовують заливку комірок?</p>
+            <label><input type="radio" name="q7" value="a"> Для зміни орієнтації сторінки</label>
+            <label><input type="radio" name="q7" value="b"> Для зміни кольору фону комірок</label>
+            <label><input type="radio" name="q7" value="c"> Для створення нового документа</label>
+        </div>
 
-<!-- ПІДСУМОК -->
+        <button onclick="checkQuiz()">Перевірити відповіді</button>
+        <button class="secondary" onclick="resetQuiz()">Пройти ще раз</button>
 
-<section class="section">
+        <div class="quiz-result" id="quizResult"></div>
+    </section>
 
-    <h2>12. Що потрібно запам'ятати?</h2>
+    <!-- 17 -->
+    <section class="section">
+        <h2>17. Підсумок</h2>
 
-    <div class="summary-box">
+        <p>Після опрацювання теми ви повинні вміти:</p>
 
-        <h3>Основні поняття</h3>
+        <ul>
+            <li>пояснювати призначення таблиць у текстовому документі;</li>
+            <li>створювати таблиці різними способами;</li>
+            <li>заповнювати комірки текстом та іншими даними;</li>
+            <li>додавати та видаляти рядки і стовпці;</li>
+            <li>об'єднувати та розділяти комірки;</li>
+            <li>змінювати розміри рядків і стовпців;</li>
+            <li>форматувати таблиці, межі та заливку;</li>
+            <li>вирівнювати текст у комірках.</li>
+        </ul>
 
-        <p>📌 <b>Таблиця</b> — спосіб подання інформації у вигляді рядків і стовпців.</p>
+        <div class="success">
+            **Головна думка:** таблиці допомагають упорядковувати інформацію,
+            роблять документи зрозумілими та дають змогу наочно подавати дані.
+        </div>
+    </section>
 
-        <p>📌 <b>Рядок</b> — горизонтальна частина таблиці.</p>
+    <footer class="footer">
+        Навчальні матеріали з текстового редактора
+    </footer>
 
-        <p>📌 <b>Стовпець</b> — вертикальна частина таблиці.</p>
-
-        <p>📌 <b>Комірка</b> — окрема область на перетині рядка та стовпця.</p>
-
-        <p>📌 <b>Об'єднання комірок</b> — перетворення декількох комірок на одну.</p>
-
-        <p>📌 <b>Поділ комірки</b> — розділення однієї комірки на декілька.</p>
-
-        <p>📌 <b>Форматування таблиці</b> — зміна кольорів, меж, розмірів і вирівнювання.</p>
-
-    </div>
-
-    <div class="highlight">
-        <b>Головна думка:</b>
-        таблиця — це зручний інструмент для впорядкування
-        інформації. Правильно створена та оформлена таблиця
-        робить документ зрозумілим і професійним.
-    </div>
-
-</section>
-
-
-<!-- НАВІГАЦІЯ -->
-
-<a href="text-theory.html" class="back">
-    ← Повернутися до теоретичних матеріалів
-</a>
-
-<div class="footer">
-    Інтерактивні матеріали · Інформатика
 </div>
 
-</div>
+<script>
+// ==========================================
+// КОНСТРУКТОР ТАБЛИЦЬ
+// ==========================================
+
+function buildTable() {
+    const rows = Number(document.getElementById("rowsCount").value);
+    const cols = Number(document.getElementById("colsCount").value);
+    const editor = document.getElementById("tableEditor");
+    const message = document.getElementById("tableMessage");
+
+    if (!Number.isInteger(rows) || !Number.isInteger(cols) ||
+        rows < 1 || rows > 10 || cols < 1 || cols > 8) {
+        message.textContent = "Вкажіть від 1 до 10 рядків та від 1 до 8 стовпців.";
+        message.style.color = "#c64b4b";
+        return;
+    }
+
+    let html = '<table class="preview-table"><tbody>';
+
+    for (let i = 0; i < rows; i++) {
+        html += "<tr>";
+
+        for (let j = 0; j < cols; j++) {
+            html += '<td><input type="text" class="cell-input" placeholder="Комірка ' +
+                (i + 1) + "." + (j + 1) + '" style="width:100%; min-width:90px; max-width:none; border:1px solid #d5dfed; padding:8px;"></td>';
+        }
+
+        html += "</tr>";
+    }
+
+    html += "</tbody></table>";
+
+    editor.innerHTML = html;
+
+    message.textContent = "Таблицю створено. Заповніть комірки.";
+    message.style.color = "#16845b";
+
+    showTable();
+}
+
+function showTable() {
+    const editor = document.getElementById("tableEditor");
+    const preview = document.getElementById("tablePreview");
+    const style = document.getElementById("tableStyle").value;
+
+    const inputs = editor.querySelectorAll(".cell-input");
+
+    if (inputs.length === 0) {
+        preview.innerHTML = "<h4>Результат:</h4><p>Спочатку створіть таблицю.</p>";
+        return;
+    }
+
+    const oldTable = editor.querySelector("table");
+    const rows = oldTable.rows.length;
+    const cols = oldTable.rows[0].cells.length;
+
+    let colors = {
+        blue: "#dce9ff",
+        green: "#d9f1e4",
+        purple: "#e9e0ff",
+        plain: "#f0f2f5"
+    };
+
+    let html = '<h4>Результат:</h4><table class="preview-table"><tbody>';
+
+    for (let i = 0; i < rows; i++) {
+        html += "<tr>";
+
+        for (let j = 0; j < cols; j++) {
+            const input = oldTable.rows[i].cells[j].querySelector("input");
+            const value = input ? input.value : "";
+
+            if (i === 0) {
+                html += '<th style="background:' + colors[style] + ';">' +
+                    escapeHTML(value || "Заголовок") + "</th>";
+            } else {
+                html += "<td>" + escapeHTML(value) + "</td>";
+            }
+        }
+
+        html += "</tr>";
+    }
+
+    html += "</tbody></table>";
+
+    preview.innerHTML = html;
+
+    document.getElementById("tableMessage").textContent =
+        "Попередній перегляд оновлено.";
+    document.getElementById("tableMessage").style.color = "#16845b";
+}
+
+function fillTableExample() {
+    document.getElementById("rowsCount").value = 4;
+    document.getElementById("colsCount").value = 3;
+    document.getElementById("tableStyle").value = "blue";
+
+    buildTable();
+
+    const values = [
+        "Назва товару", "Кількість", "Ціна",
+        "Зошит", "5", "25 грн",
+        "Ручка", "3", "15 грн",
+        "Олівець", "2", "10 грн"
+    ];
+
+    const inputs = document.querySelectorAll(".cell-input");
+
+    inputs.forEach((input, index) => {
+        input.value = values[index] || "";
+    });
+
+    showTable();
+}
+
+function clearTableInputs() {
+    document.getElementById("rowsCount").value = 4;
+    document.getElementById("colsCount").value = 3;
+    document.getElementById("tableEditor").innerHTML = "";
+    document.getElementById("tablePreview").innerHTML =
+        "<h4>Результат:</h4><p>Створіть таблицю, щоб побачити результат.</p>";
+    document.getElementById("tableMessage").textContent = "";
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(char) {
+        const map = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return map[char];
+    });
+}
+
+
+// ==========================================
+// ПЕРЕВІРКА ТЕСТУ
+// ==========================================
+
+function checkQuiz() {
+    const answers = {
+        q1: "b",
+        q2: "c",
+        q3: "a",
+        q4: "b",
+        q5: "c",
+        q6: "a",
+        q7: "b"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (let q in answers) {
+        const selected = document.querySelector(
+            'input[name="' + q + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "block";
+
+    if (unanswered > 0) {
+        result.style.background = "#fff5e5";
+        result.style.color = "#9a5a0a";
+        result.textContent =
+            "Ви відповіли не на всі запитання. Залишилося: " + unanswered + ".";
+        return;
+    }
+
+    let grade = "";
+
+    if (score === 7) {
+        grade = "Чудовий результат! Ви відмінно засвоїли тему.";
+    } else if (score >= 5) {
+        grade = "Гарний результат! Основні поняття засвоєно.";
+    } else if (score >= 3) {
+        grade = "Непогано, але варто повторити матеріал.";
+    } else {
+        grade = "Рекомендуємо ще раз опрацювати теоретичний матеріал.";
+    }
+
+    result.style.background = score >= 5 ? "#e8f7f0" : "#fff5e5";
+    result.style.color = score >= 5 ? "#16845b" : "#9a5a0a";
+
+    result.innerHTML =
+        "Ваш результат: " + score + " із 7.<br>" + grade;
+}
+
+function resetQuiz() {
+    document.querySelectorAll('.quiz-question input').forEach(input => {
+        input.checked = false;
+    });
+
+    const result = document.getElementById("quizResult");
+    result.style.display = "none";
+    result.textContent = "";
+}
+</script>
 
 </body>
 </html>
-
