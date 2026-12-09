@@ -91,10 +91,6 @@ button:disabled {
     background: #334b68;
 }
 
-.danger {
-    background: #a83d48;
-}
-
 .question {
     background: #142b47;
     border: 1px solid #304966;
@@ -228,17 +224,6 @@ button:disabled {
     display: none;
 }
 
-.result {
-    text-align: center;
-    padding: 25px;
-}
-
-.result-score {
-    font-size: 42px;
-    font-weight: bold;
-    color: #68d391;
-}
-
 .small {
     color: #a9bad0;
     font-size: 13px;
@@ -248,6 +233,15 @@ button:disabled {
     margin-top: 15px;
     color: #9ed6ff;
     font-weight: bold;
+}
+
+.completion {
+    text-align: center;
+    padding: 25px;
+}
+
+.completion h2 {
+    color: #68d391;
 }
 
 footer {
@@ -282,10 +276,14 @@ footer {
 <div class="container">
 
 <h1>Підсумковий тест</h1>
-<div class="subtitle">Тема: Редактор презентацій · 48 запитань · Максимум 12 балів</div>
+<div class="subtitle">
+Тема: Редактор презентацій · 48 запитань
+</div>
 
 <!-- РЕЄСТРАЦІЯ -->
+
 <div class="card" id="registration">
+
     <h2>Дані учня</h2>
 
     <label for="surname">Прізвище</label>
@@ -314,14 +312,24 @@ footer {
     </select>
 
     <button onclick="startTest()">Розпочати тест</button>
-    <button class="secondary" onclick="resumeTest()" id="resumeBtn">Продовжити спробу</button>
-    <p class="small">Якщо ви вже починали тест на цьому пристрої, можна продовжити збережену спробу.</p>
+
+    <button class="secondary" onclick="resumeTest()" id="resumeBtn">
+        Продовжити спробу
+    </button>
+
+    <p class="small">
+        Якщо ви вже починали тест на цьому пристрої,
+        можна продовжити збережену спробу.
+    </p>
+
 </div>
 
 <!-- ТЕСТ -->
+
 <div id="testArea" class="hidden">
 
     <div class="card">
+
         <div class="top-info">
             <span id="studentInfo"></span>
             <span id="progressText">Виконано: 0 / 48</span>
@@ -331,38 +339,49 @@ footer {
             <div class="progress" id="progressBar"></div>
         </div>
 
-        <p class="small">Оберіть відповідь. У завданнях із кількома відповідями позначте всі правильні варіанти.</p>
+        <p class="small">
+            Оберіть відповідь. У завданнях із кількома відповідями
+            позначте всі правильні варіанти.
+        </p>
+
     </div>
 
     <div id="questions"></div>
 
     <div class="card">
         <button onclick="finishTest()">Завершити тест</button>
-        <button class="secondary" onclick="saveProgress()">Зберегти відповіді</button>
+        <button class="secondary" onclick="saveProgress()">
+            Зберегти відповіді
+        </button>
     </div>
+
 </div>
 
-<!-- РЕЗУЛЬТАТ -->
-<div id="resultArea" class="hidden">
-    <div class="card result">
-        <h2>Результат тестування</h2>
-        <div class="result-score" id="scoreText">0 / 12</div>
-        <h3 id="gradeText"></h3>
-        <p id="correctText"></p>
-        <p id="percentText"></p>
-        <p class="status" id="sendStatus"></p>
-        <button onclick="location.reload()">Закрити</button>
+<!-- ПОВІДОМЛЕННЯ ПРО ЗАВЕРШЕННЯ -->
+
+<div id="completionArea" class="hidden">
+
+    <div class="card completion">
+        <h2>Тест завершено!</h2>
+        <p>Дякуємо за виконання завдань.</p>
+        <p class="status" id="sendStatus">
+            Надсилаємо результат учителю...
+        </p>
     </div>
+
 </div>
 
-<footer>Інтерактивні матеріали · Підсумковий тест</footer>
+<footer>Інтерактивні матеріали</footer>
+
 </div>
 
 <script>
+
 const SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
 
 const STORAGE_KEY = "presentationSummary_v1";
+
 const TOTAL = 48;
 const MAX_POINTS = 12;
 const POINTS_PER_QUESTION = 0.25;
@@ -378,7 +397,6 @@ let finished = false;
 single — одна правильна відповідь
 multi — декілька правильних відповідей
 tf — так / ні
-visual — завдання із зображенням
 analysis — аналіз ситуації
 */
 
@@ -458,14 +476,24 @@ a:[0]
 {
 type:"single",
 q:"Який режим використовують для послідовної демонстрації слайдів на весь екран?",
-o:["Показ слайдів","Режим читання тексту","Режим сортувальника файлів","Режим формул"],
+o:[
+"Показ слайдів",
+"Режим читання тексту",
+"Режим сортувальника файлів",
+"Режим формул"
+],
 a:[0]
 },
 
 {
 type:"single",
 q:"Який елемент дає змогу швидко змінити загальне оформлення презентації?",
-o:["Тема оформлення","Буфер обміну","Панель формул","Список файлів"],
+o:[
+"Тема оформлення",
+"Буфер обміну",
+"Панель формул",
+"Список файлів"
+],
 a:[0]
 },
 
@@ -515,7 +543,12 @@ a:[1]
 {
 type:"single",
 q:"Яка команда зазвичай використовується для додавання нового слайда?",
-o:["Створити слайд","Видалити файл","Знайти текст","Закрити програму"],
+o:[
+"Створити слайд",
+"Видалити файл",
+"Знайти текст",
+"Закрити програму"
+],
 a:[0]
 },
 
@@ -603,7 +636,12 @@ a:[0,1,2]
 {
 type:"single",
 q:"Що потрібно зробити, щоб зберегти зміни у презентації?",
-o:["Виконати команду Зберегти","Закрити вкладку браузера","Змінити тему","Запустити показ"],
+o:[
+"Виконати команду Зберегти",
+"Закрити вкладку браузера",
+"Змінити тему",
+"Запустити показ"
+],
 a:[0]
 },
 
@@ -691,7 +729,12 @@ a:[1]
 {
 type:"single",
 q:"Який об’єкт найкраще використати для подання послідовності етапів процесу?",
-o:["Схему","Випадковий набір фотографій","Декоративний фон","Набір різних шрифтів"],
+o:[
+"Схему",
+"Випадковий набір фотографій",
+"Декоративний фон",
+"Набір різних шрифтів"
+],
 a:[0]
 },
 
@@ -710,7 +753,12 @@ a:[0]
 {
 type:"multi",
 q:"Які матеріали можуть бути джерелами інформації для презентації?",
-o:["Книги","Надійні вебсайти","Власні дослідження","Неперевірені повідомлення без автора"],
+o:[
+"Книги",
+"Надійні вебсайти",
+"Власні дослідження",
+"Неперевірені повідомлення без автора"
+],
 a:[0,1,2]
 },
 
@@ -791,7 +839,12 @@ a:[1]
 {
 type:"single",
 q:"Який елемент допомагає показати зв’язки між поняттями?",
-o:["Схема","Номер сторінки","Колонтитул","Фоновий колір"],
+o:[
+"Схема",
+"Номер сторінки",
+"Колонтитул",
+"Фоновий колір"
+],
 a:[0]
 },
 
@@ -949,16 +1002,20 @@ a:[0]
 ];
 
 // ПЕРЕВІРКА КІЛЬКОСТІ ЗАПИТАНЬ
+
 if (questions.length !== TOTAL) {
     console.error("Кількість запитань не дорівнює 48:", questions.length);
 }
 
 // ВІДОБРАЖЕННЯ ЗАПИТАНЬ
+
 function renderQuestions() {
+
     const box = document.getElementById("questions");
     box.innerHTML = "";
 
     questions.forEach((q, i) => {
+
         const div = document.createElement("div");
         div.className = "question";
 
@@ -987,6 +1044,7 @@ function renderQuestions() {
         const optionsBox = div.querySelector(`#options${i}`);
 
         q.o.forEach((option, j) => {
+
             const label = document.createElement("label");
             label.className = "option";
 
@@ -996,22 +1054,32 @@ function renderQuestions() {
             input.value = j;
 
             if (q.type === "multi") {
-                input.checked = Array.isArray(answers[i]) && answers[i].includes(j);
+                input.checked =
+                    Array.isArray(answers[i]) &&
+                    answers[i].includes(j);
             } else {
                 input.checked = answers[i] === j;
             }
 
             input.addEventListener("change", () => {
+
                 if (q.type === "multi") {
-                    const selected = [...document.querySelectorAll(`input[name="q${i}"]:checked`)]
-                        .map(el => Number(el.value));
+
+                    const selected = [
+                        ...document.querySelectorAll(
+                            `input[name="q${i}"]:checked`
+                        )
+                    ].map(el => Number(el.value));
+
                     answers[i] = selected;
+
                 } else {
                     answers[i] = j;
                 }
 
                 updateProgress();
                 saveProgress(false);
+
             });
 
             const span = document.createElement("span");
@@ -1019,50 +1087,82 @@ function renderQuestions() {
 
             label.appendChild(input);
             label.appendChild(span);
+
             optionsBox.appendChild(label);
+
         });
 
         box.appendChild(div);
+
     });
 
     updateProgress();
+
 }
 
 // РЕЄСТРАЦІЯ ТА СТАРТ
+
 function startTest() {
-    const surname = document.getElementById("surname").value.trim();
-    const firstname = document.getElementById("firstname").value.trim();
-    const className = document.getElementById("className").value;
+
+    const surname =
+        document.getElementById("surname").value.trim();
+
+    const firstname =
+        document.getElementById("firstname").value.trim();
+
+    const className =
+        document.getElementById("className").value;
 
     if (!surname || !firstname || !className) {
         alert("Заповніть прізвище, ім’я та оберіть клас.");
         return;
     }
 
-    student = { surname, firstname, className };
+    student = {
+        surname,
+        firstname,
+        className
+    };
+
     answers = {};
-    attemptId = "PRES-" + Date.now() + Math.random().toString(36).slice(2, 7);
+
+    attemptId =
+        "PRES-" + Date.now() +
+        Math.random().toString(36).slice(2, 7);
+
     startedAt = Date.now();
     finished = false;
 
     openTest();
     saveProgress(false);
+
 }
 
 // ВІДКРИТТЯ ТЕСТУ
+
 function openTest() {
-    document.getElementById("registration").classList.add("hidden");
-    document.getElementById("testArea").classList.remove("hidden");
+
+    document.getElementById("registration")
+        .classList.add("hidden");
+
+    document.getElementById("testArea")
+        .classList.remove("hidden");
 
     document.getElementById("studentInfo").textContent =
-        student.surname + " " + student.firstname + " · " + student.className;
+        student.surname + " " +
+        student.firstname + " · " +
+        student.className;
 
     renderQuestions();
+
     window.scrollTo(0, 0);
+
 }
 
 // ПРОДОВЖЕННЯ СПРОБИ
+
 function resumeTest() {
+
     const saved = localStorage.getItem(STORAGE_KEY);
 
     if (!saved) {
@@ -1071,6 +1171,7 @@ function resumeTest() {
     }
 
     try {
+
         const data = JSON.parse(saved);
 
         if (!data.student || !data.answers || data.finished) {
@@ -1085,13 +1186,19 @@ function resumeTest() {
         finished = false;
 
         openTest();
+
     } catch (e) {
+
         alert("Не вдалося відновити спробу.");
+
     }
+
 }
 
 // ЗБЕРЕЖЕННЯ
+
 function saveProgress(showMessage = true) {
+
     if (!student.surname) return;
 
     const data = {
@@ -1102,35 +1209,56 @@ function saveProgress(showMessage = true) {
         finished
     };
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(data)
+    );
 
     if (showMessage) {
         alert("Відповіді збережено.");
     }
+
 }
 
 // КІЛЬКІСТЬ ВІДПОВІДЕЙ
+
 function isAnswered(i) {
+
     const a = answers[i];
 
-    if (Array.isArray(a)) return a.length > 0;
+    if (Array.isArray(a)) {
+        return a.length > 0;
+    }
+
     return a !== undefined && a !== null;
+
 }
 
 // ПРОГРЕС
+
 function updateProgress() {
-    const count = questions.filter((q, i) => isAnswered(i)).length;
+
+    const count = questions.filter(
+        (q, i) => isAnswered(i)
+    ).length;
+
     const percent = count / TOTAL * 100;
 
     document.getElementById("progressText").textContent =
         `Виконано: ${count} / ${TOTAL}`;
 
-    document.getElementById("progressBar").style.width = percent + "%";
+    document.getElementById("progressBar").style.width =
+        percent + "%";
+
 }
 
 // ПЕРЕВІРКА ВІДПОВІДІ
+
 function isCorrect(q, answer) {
-    if (answer === undefined || answer === null) return false;
+
+    if (answer === undefined || answer === null) {
+        return false;
+    }
 
     const selected = Array.isArray(answer)
         ? [...answer].sort((a,b) => a-b)
@@ -1138,149 +1266,200 @@ function isCorrect(q, answer) {
 
     const correct = [...q.a].sort((a,b) => a-b);
 
-    if (selected.length !== correct.length) return false;
+    if (selected.length !== correct.length) {
+        return false;
+    }
 
     return selected.every((v, i) => v === correct[i]);
+
 }
 
-// ПІДРАХУНОК БАЛІВ
+// ПІДРАХУНОК БАЛІВ ДЛЯ ЖУРНАЛУ
+
 function calculateScore() {
+
     let correct = 0;
 
     questions.forEach((q, i) => {
+
         if (isCorrect(q, answers[i])) {
             correct++;
         }
+
     });
 
     return {
         correct,
         score: correct * POINTS_PER_QUESTION
     };
-}
 
-// ОЦІНКА
-function getGrade(score) {
-    if (score >= 10.5) return "Відмінний результат!";
-    if (score >= 9) return "Дуже добре!";
-    if (score >= 7.5) return "Добре!";
-    if (score >= 6) return "Задовільно";
-    if (score >= 3) return "Потрібно повторити матеріал";
-    return "Варто ще попрацювати";
 }
 
 // ЗАВЕРШЕННЯ ТЕСТУ
+
 function finishTest() {
+
     if (finished) return;
 
-    const unanswered = questions.filter((q, i) => !isAnswered(i)).length;
+    const unanswered = questions.filter(
+        (q, i) => !isAnswered(i)
+    ).length;
 
     if (unanswered > 0) {
+
         const confirmFinish = confirm(
             `Ви не відповіли на ${unanswered} запитань. Завершити тест?`
         );
 
         if (!confirmFinish) return;
+
     }
 
     finished = true;
 
     const result = calculateScore();
-    const percent = Math.round(result.correct / TOTAL * 100);
 
-    document.getElementById("testArea").classList.add("hidden");
-    document.getElementById("resultArea").classList.remove("hidden");
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+            student,
+            answers,
+            attemptId,
+            startedAt,
+            finished: true
+        })
+    );
 
-    document.getElementById("scoreText").textContent =
-        result.score.toFixed(2) + " / " + MAX_POINTS;
+    // ПРИХОВУЄМО ТЕСТ
 
-    document.getElementById("gradeText").textContent =
-        getGrade(result.score);
+    document.getElementById("testArea")
+        .classList.add("hidden");
 
-    document.getElementById("correctText").textContent =
-        `Правильних відповідей: ${result.correct} із ${TOTAL}`;
+    // ПОКАЗУЄМО ЛИШЕ ПОВІДОМЛЕННЯ ПРО ЗАВЕРШЕННЯ
 
-    document.getElementById("percentText").textContent =
-        `Результат: ${percent}%`;
+    document.getElementById("completionArea")
+        .classList.remove("hidden");
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        student,
-        answers,
-        attemptId,
-        startedAt,
-        finished: true
-    }));
+    window.scrollTo(0, 0);
+
+    // НАДСИЛАЄМО РЕЗУЛЬТАТ
 
     sendResult(result);
+
 }
 
 // НАДСИЛАННЯ РЕЗУЛЬТАТУ
+
 function sendResult(result) {
+
     const duration = startedAt
         ? Math.floor((Date.now() - startedAt) / 1000)
         : "";
 
     const data = {
+
         surname: student.surname,
         firstName: student.firstname,
         studentClass: student.className,
+
         exercise: "Підсумковий тест — Редактор презентацій",
-        completed: questions.filter((q, i) => isAnswered(i)).length,
+
+        completed: questions.filter(
+            (q, i) => isAnswered(i)
+        ).length,
+
         total: TOTAL,
+
         points: result.score,
         maxPoints: MAX_POINTS,
+
         score: result.score,
         maxScore: MAX_POINTS,
+
         duration: duration,
         attemptId: attemptId,
         status: "Завершено",
+
         answers: answers
+
     };
 
     const body = new URLSearchParams();
+
     body.append("data", JSON.stringify(data));
 
     const status = document.getElementById("sendStatus");
-    status.textContent = "Надсилаємо результат у Google Таблиці...";
+
+    status.textContent =
+        "Надсилаємо результат у Google Таблиці...";
 
     fetch(SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
         body: body
     })
+
     .then(() => {
-        status.textContent = "Результат надіслано вчителю";
+
+        status.textContent =
+            "Результат надіслано вчителю";
+
         console.log("Результат надіслано вчителю");
+
     })
+
     .catch(error => {
+
         console.error("Помилка передавання:", error);
+
         status.textContent =
             "Не вдалося надіслати запит. Спробуй повідомити вчителя.";
+
     });
+
 }
 
 // ПЕРЕВІРКА ЗБЕРЕЖЕНОЇ СПРОБИ
+
 window.addEventListener("load", () => {
+
     const saved = localStorage.getItem(STORAGE_KEY);
 
     if (saved) {
+
         try {
+
             const data = JSON.parse(saved);
 
             if (data.student && !data.finished) {
-                document.getElementById("resumeBtn").style.display = "inline-block";
+
+                document.getElementById("resumeBtn")
+                    .style.display = "inline-block";
+
             } else {
-                document.getElementById("resumeBtn").style.display = "none";
+
+                document.getElementById("resumeBtn")
+                    .style.display = "none";
+
             }
+
         } catch (e) {
-            document.getElementById("resumeBtn").style.display = "none";
+
+            document.getElementById("resumeBtn")
+                .style.display = "none";
+
         }
+
     } else {
-        document.getElementById("resumeBtn").style.display = "none";
+
+        document.getElementById("resumeBtn")
+            .style.display = "none";
+
     }
+
 });
+
 </script>
 
 </body>
 </html>
-
