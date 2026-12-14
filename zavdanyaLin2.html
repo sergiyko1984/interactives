@@ -445,8 +445,10 @@ const EXERCISE_NAME = "Python Lab 3 — Лінійні алгоритми";
 
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
 
-const STORAGE_KEY = "zavdanyaLin2_linear_python_v4";
-const OLD_STORAGE_KEY = "zavdanya1_linear_python_v3";
+// Окреме сховище саме для Lab 2. Не використовуємо ключ Lab 1,
+// щоб дані двох практичних робіт не змішувалися.
+const STORAGE_KEY = "zavdanyaLin2_linear_python_v5";
+const PREVIOUS_STORAGE_KEY = "zavdanyaLin2_linear_python_v4";
 
 let pyodide = null;
 let currentTask = 0;
@@ -456,6 +458,7 @@ let database = {
 };
 
 let inputTranscriptShown = false;
+let isBusy = false;
 
 
 // ==========================================
@@ -658,50 +661,43 @@ const tasks = [
 
 function loadDatabase() {
     try {
+        // Переносимо лише попередню версію Lab 2.
+        // Дані Lab 1 ніколи не використовуються на цій сторінці.
         let saved = localStorage.getItem(STORAGE_KEY);
+
+        if (!saved) {
+            saved = localStorage.getItem(PREVIOUS_STORAGE_KEY);
+        }
 
         if (saved) {
             database = JSON.parse(saved);
-        } else {
-            // Перенесення профілів зі старої версії сторінки.
-            // Старі фрагменти коду очищаються, щоб помилково
-            // скопійований код не відображався в інших завданнях.
-            const oldSaved = localStorage.getItem(OLD_STORAGE_KEY);
-
-            if (oldSaved) {
-                database = JSON.parse(oldSaved);
-
-                if (!database.profiles) {
-                    database.profiles = {};
-                }
-
-                Object.values(database.profiles).forEach(profile => {
-                    profile.codes = {};
-                    profile.inputs = {};
-
-                    if (!profile.completed) {
-                        profile.completed = [];
-                    }
-
-                    if (!profile.attemptId) {
-                        profile.attemptId = "LIN-" + Date.now() + "-" +
-                            Math.random().toString(36).substring(2, 8);
-                    }
-                });
-
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(database));
-            }
         }
 
-        if (!database.profiles) {
+        if (!database || !database.profiles || typeof database.profiles !== "object") {
             database = { profiles: {} };
         }
 
+        Object.values(database.profiles).forEach(profile => {
+            if (!Array.isArray(profile.completed)) profile.completed = [];
+            if (!profile.codes || typeof profile.codes !== "object" || Array.isArray(profile.codes)) profile.codes = {};
+            if (!profile.inputs || typeof profile.inputs !== "object" || Array.isArray(profile.inputs)) profile.inputs = {};
+            if (!profile.attemptId) profile.attemptId = createAttemptId();
+            if (!profile.startedAt) profile.startedAt = new Date().toISOString();
+            if (!Number.isInteger(Number(profile.currentTask))) profile.currentTask = 0;
+        });
+
+        saveDatabase();
+
     } catch (error) {
+        console.error("Помилка завантаження локальних даних:", error);
         database = { profiles: {} };
     }
 }
 
+function createAttemptId() {
+    return "LIN2-" + Date.now() + "-" +
+        Math.random().toString(36).substring(2, 8);
+}
 function saveDatabase() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(database));
 }
@@ -727,7 +723,6 @@ function login() {
     ).toLowerCase();
 
     if (!database.profiles[currentProfileKey]) {
-
         database.profiles[currentProfileKey] = {
             surname,
             firstName,
@@ -735,18 +730,26 @@ function login() {
             completed: [],
             codes: {},
             inputs: {},
-            attemptId: "LIN-" + Date.now() + "-" +
-                Math.random().toString(36).substring(2, 8)
+            currentTask: 0,
+            attemptId: createAttemptId(),
+            startedAt: new Date().toISOString()
         };
-
     }
 
-    // Для раніше зареєстрованих учнів
-    if (!database.profiles[currentProfileKey].attemptId) {
-        database.profiles[currentProfileKey].attemptId =
-            "LIN-" + Date.now() + "-" +
-            Math.random().toString(36).substring(2, 8);
-    }
+    const profile = database.profiles[currentProfileKey];
+
+    // Нормалізація профілів, створених у попередніх версіях.
+    profile.surname = surname;
+    profile.firstName = firstName;
+    profile.studentClass = studentClass;
+    if (!Array.isArray(profile.completed)) profile.completed = [];
+    if (!profile.codes || typeof profile.codes !== "object" || Array.isArray(profile.codes)) profile.codes = {};
+    if (!profile.inputs || typeof profile.inputs !== "object" || Array.isArray(profile.inputs)) profile.inputs = {};
+    if (!profile.attemptId) profile.attemptId = createAttemptId();
+    if (!profile.startedAt) profile.startedAt = new Date().toISOString();
+
+    currentTask = Math.min(Math.max(Number(profile.currentTask) || 0, 0), tasks.length - 1);
+    inputTranscriptShown = false;
 
     saveDatabase();
 
@@ -759,26 +762,34 @@ function login() {
     renderTaskList();
     showTask(currentTask);
     updateProgress();
-}
 
+    // Створюємо/оновлюємо запис учня в журналі на початку роботи.
+    sendResultToSheet();
+}
 
 // ==========================================
 // ВИХІД
 // ==========================================
 
-function logout() {
+async function logout() {
+
+    if (isBusy) return;
 
     saveCurrentCode();
     saveCurrentInput();
+
+    const profile = database.profiles[currentProfileKey];
+    if (profile) profile.currentTask = currentTask;
+
     saveDatabase();
+    await sendResultToSheet();
 
     currentProfileKey = "";
+    currentTask = 0;
 
     document.getElementById("mainScreen").classList.add("hidden");
     document.getElementById("loginScreen").classList.remove("hidden");
-
 }
-
 
 // ==========================================
 // СПИСОК ЗАВДАНЬ
@@ -810,9 +821,12 @@ function renderTaskList() {
             task.title;
 
         button.onclick = () => {
+            if (isBusy) return;
             saveCurrentCode();
             saveCurrentInput();
             currentTask = index;
+            profile.currentTask = currentTask;
+            saveDatabase();
             showTask(currentTask);
             renderTaskList();
         };
@@ -870,6 +884,7 @@ function saveCurrentCode() {
 
     profile.codes[currentTask] =
         document.getElementById("codeEditor").value;
+    profile.currentTask = currentTask;
 
     saveDatabase();
 
@@ -890,6 +905,7 @@ function saveCurrentInput() {
 
     profile.inputs[currentTask] =
         document.getElementById("inputData").value;
+    profile.currentTask = currentTask;
 
     saveDatabase();
 
@@ -902,12 +918,16 @@ function saveCurrentInput() {
 
 function nextTask() {
 
+    if (isBusy) return;
+
     if (currentTask < tasks.length - 1) {
 
         saveCurrentCode();
         saveCurrentInput();
 
         currentTask++;
+        database.profiles[currentProfileKey].currentTask = currentTask;
+        saveDatabase();
 
         showTask(currentTask);
         renderTaskList();
@@ -918,12 +938,16 @@ function nextTask() {
 
 function previousTask() {
 
+    if (isBusy) return;
+
     if (currentTask > 0) {
 
         saveCurrentCode();
         saveCurrentInput();
 
         currentTask--;
+        database.profiles[currentProfileKey].currentTask = currentTask;
+        saveDatabase();
 
         showTask(currentTask);
         renderTaskList();
@@ -1025,6 +1049,8 @@ async function executePython(code, input) {
 
 async function runCode() {
 
+    if (isBusy) return;
+
     const code = document.getElementById("codeEditor").value;
     const input = document.getElementById("inputData").value;
 
@@ -1038,6 +1064,7 @@ async function runCode() {
     saveCurrentCode();
     saveCurrentInput();
 
+    isBusy = true;
     document.getElementById("runBtn").disabled = true;
     document.getElementById("checkBtn").disabled = true;
 
@@ -1072,6 +1099,7 @@ async function runCode() {
 
     document.getElementById("runBtn").disabled = false;
     document.getElementById("checkBtn").disabled = false;
+    isBusy = false;
 
 }
 
@@ -1122,6 +1150,10 @@ function compareResults(actual, expected) {
 
 async function checkTask() {
 
+    if (isBusy) return;
+
+    const taskIndex = currentTask;
+    const profileKey = currentProfileKey;
     const code = document.getElementById("codeEditor").value;
 
     if (!code.trim()) {
@@ -1134,6 +1166,7 @@ async function checkTask() {
     saveCurrentCode();
     saveCurrentInput();
 
+    isBusy = true;
     document.getElementById("runBtn").disabled = true;
     document.getElementById("checkBtn").disabled = true;
 
@@ -1147,7 +1180,7 @@ async function checkTask() {
 
     try {
 
-        for (const test of tasks[currentTask].tests) {
+        for (const test of tasks[taskIndex].tests) {
 
             const result = await executePython(code, test.input);
 
@@ -1168,11 +1201,11 @@ async function checkTask() {
 
         if (passed === 3) {
 
-            const profile = database.profiles[currentProfileKey];
+            const profile = database.profiles[profileKey];
 
-            if (!profile.completed.includes(currentTask)) {
+            if (!profile.completed.includes(taskIndex)) {
 
-                profile.completed.push(currentTask);
+                profile.completed.push(taskIndex);
                 profile.completed.sort((a, b) => a - b);
 
             }
@@ -1182,11 +1215,14 @@ async function checkTask() {
 
             document.getElementById("status").className = "status good";
 
-            updateProgress();
             saveDatabase();
-            sendResultToSheet();
-
-            renderTaskList();
+            if (profileKey === currentProfileKey) {
+                updateProgress();
+                renderTaskList();
+                await sendResultToSheet();
+            } else {
+                await sendResultForProfile(profileKey);
+            }
 
         } else {
 
@@ -1211,6 +1247,7 @@ async function checkTask() {
 
     document.getElementById("runBtn").disabled = false;
     document.getElementById("checkBtn").disabled = false;
+    isBusy = false;
 
 }
 
@@ -1244,14 +1281,22 @@ function updateProgress() {
 // ВІДПРАВЛЕННЯ РЕЗУЛЬТАТУ В GOOGLE ТАБЛИЦІ
 // ==========================================
 
-function sendResultToSheet() {
+async function sendResultForProfile(profileKey) {
+    const activeKey = currentProfileKey;
+    currentProfileKey = profileKey;
+    await sendResultToSheet();
+    currentProfileKey = activeKey;
+}
+
+async function sendResultToSheet() {
+
+    if (!currentProfileKey || !database.profiles[currentProfileKey]) return;
 
     const profile = database.profiles[currentProfileKey];
-
-    if (!profile) return;
-
     const completed = profile.completed.length;
     const points = completed * 1.5;
+    const startedAt = Date.parse(profile.startedAt || new Date().toISOString());
+    const duration = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
 
     const data = {
         surname: profile.surname,
@@ -1262,28 +1307,32 @@ function sendResultToSheet() {
         total: tasks.length,
         points: points,
         maxPoints: 12,
-        duration: 0,
+        duration: duration,
         attemptId: profile.attemptId,
         status: completed === tasks.length ? "Завершено" : "У процесі"
     };
 
-    // Передаємо параметр data як звичайну HTML-форму.
-    // Apps Script зможе отримати його через e.parameter.data.
+    // Надсилаємо JSON у параметрі форми data.
+    // У режимі no-cors браузер не дозволяє прочитати відповідь Apps Script,
+    // тому факт запису в таблицю можна перевірити лише в самій таблиці.
     const body = new URLSearchParams();
     body.append("data", JSON.stringify(data));
 
-    fetch(SCRIPT_URL, {
-        method: "POST",
-        mode: "no-cors",
-        body: body
-    }).catch(error => {
-        console.error("Помилка відправлення результату:", error);
-        document.getElementById("status").textContent =
-            "Не вдалося надіслати результат. Перевір підключення до Інтернету.";
-        document.getElementById("status").className = "status bad";
-    });
+    try {
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: body
+        });
+    } catch (error) {
+        console.error("Помилка надсилання результату:", error);
+        const status = document.getElementById("status");
+        if (status) {
+            status.textContent = "Не вдалося надіслати результат. Перевір підключення до Інтернету.";
+            status.className = "status bad";
+        }
+    }
 }
-
 
 // ==========================================
 // АВТОЗБЕРЕЖЕННЯ КОДУ
