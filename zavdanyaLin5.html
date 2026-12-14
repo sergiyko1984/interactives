@@ -1,10 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Python Lab 3 — тестування знань і практичні задачі з обчислень та фрагментів програм.">
+<meta name="description" content="Python Lab 3 — практичні задачі з обчислень та фрагментів програм.">
 <title>Python Lab 3 — Обчислення та фрагменти програм</title>
 <style>
 :root{--bg:#07111f;--panel:#101e30;--panel2:#15263b;--border:#263b54;--text:#e8f0fa;--muted:#9aadc3;--green:#55d68b;--blue:#55aaff;--orange:#ffbd69;--red:#ff7777}
@@ -64,21 +65,8 @@ button.action:hover{transform:translateY(-2px);filter:brightness(1.1)}button.act
 .bottom-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}.info-card{background:var(--panel2);border:1px solid var(--border);border-radius:11px;padding:16px}
 .info-card h3{margin:0 0 9px;font-size:15px}.info-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
 code{color:#ffd58b;font-family:Consolas,monospace}footer{text-align:center;padding:25px 15px;color:#71869d;font-size:12px}
-.quiz-wrap{display:grid;gap:13px}
-.quiz-question{padding:16px;background:#122338;border:1px solid var(--border);border-radius:11px}
-.quiz-question h3{font-size:15px;margin:0 0 10px;line-height:1.5}
-.quiz-question pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#08121e;border:1px solid #263b54;border-radius:8px;padding:12px;color:#d8eaff;font:14px/1.6 Consolas,monospace;margin:9px 0}
-.quiz-question select{width:100%;max-width:560px;min-height:43px;padding:9px 12px;border:1px solid #36516d;border-radius:8px;background:#08121e;color:var(--text);font:inherit}
-.quiz-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
-.quiz-submit{border:0;border-radius:9px;padding:12px 19px;background:var(--green);color:#082218;font-weight:800;cursor:pointer}
-.quiz-result{display:none;margin-top:15px;padding:15px;border-radius:9px;background:#14283e;border:1px solid #3679b7;color:#c9e5ff;line-height:1.6}
 body:not(.started) .intro,body:not(.started) .progress-area,body:not(.started) .workspace{display:none}
 body.started #registrationCard{display:none}
-body.quiz-mode #practicalWorkspace{display:none}
-body.practice-mode #quizWorkspace{display:none}
-body.quiz-mode #quizWorkspace{display:block}
-body.practice-mode #practicalWorkspace{display:grid}
-body:not(.started) #quizWorkspace,body:not(.started) #practicalWorkspace{display:none}
 @media(max-width:850px){.workspace{grid-template-columns:1fr}.mission-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){header{padding:15px 4%}.logo h1{font-size:19px}.container{padding:20px 3%}.task-content{padding:15px}.mission-list{grid-template-columns:1fr}.bottom-info{grid-template-columns:1fr}.registration-card{padding:20px 16px}.registration-grid{grid-template-columns:1fr}textarea.code-editor{font-size:13px;min-height:250px}}
 </style>
@@ -89,7 +77,7 @@ body:not(.started) #quizWorkspace,body:not(.started) #practicalWorkspace{display
         <div class="python-icon">Py</div>
         <div>
             <h1>Python Lab 3 — Обчислення та фрагменти програм</h1>
-            <p>Тест із 12 запитань · 8 практичних задач</p>
+            <p>8 практичних задач · максимум 12 балів</p>
         </div>
     </div>
     <a class="home-link" href="https://sergiyko1984.github.io/interactives/">← На головну</a>
@@ -98,7 +86,7 @@ body:not(.started) #quizWorkspace,body:not(.started) #practicalWorkspace{display
 <div class="container">
     <section class="registration-card" id="registrationCard">
         <h2>Початок роботи</h2>
-        <p>Вкажи свої дані. Спочатку буде короткий тест, а потім — вісім практичних задач. Практична частина відкриється незалежно від результату тесту.</p>
+        <p>Вкажи свої дані, щоб розпочати виконання восьми практичних задач.</p>
         <div class="resume-box" id="resumeBox">
             <strong>Знайдено збережену роботу на цьому пристрої.</strong>
             <div id="resumeInfo"></div>
@@ -139,40 +127,24 @@ body:not(.started) #quizWorkspace,body:not(.started) #practicalWorkspace{display
                 </div>
             </div>
             <button class="registration-submit" type="submit">Почати Python Lab 3 →</button>
-            <div class="registration-note">Відповіді та написані програми автоматично зберігаються в пам’яті цього браузера на цьому пристрої. Після завершення підсумок надсилається до журналу вчителя.</div>
+            <div class="registration-note">Написані програми та результати автоматично зберігаються в пам’яті цього браузера на цьому пристрої. Після завершення підсумок надсилається до журналу вчителя.</div>
         </form>
     </section>
 
     <section class="intro">
         <h2>Python Lab 3</h2>
-        <p>Спочатку дай відповіді на 12 запитань. Потім переходь до восьми практичних задач. Не хвилюйся, якщо тест виявиться неідеальним: практична частина відкриється в будь-якому разі.</p>
+        <p>Виконай вісім практичних задач. Напиши програму, запусти її та перевір результат на контрольних наборах даних. За перші чотири задачі отримуєш по 1 балу, за кожну з наступних чотирьох — по 2 бали. Максимальна оцінка — 12 балів.</p>
     </section>
 
     <section class="progress-area">
         <div class="progress-top">
             <span>Твій прогрес</span>
-            <strong id="progressText">Тест не завершено · 0 балів</strong>
+            <strong id="progressText">Виконано 0 із 8 задач · 0 із 12 балів</strong>
         </div>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
         <div class="save-controls">
-            <span class="save-message" id="saveMessage">Після початку роботи відповіді зберігатимуться автоматично.</span>
+            <span class="save-message" id="saveMessage">Після початку роботи програми зберігатимуться автоматично.</span>
             <button type="button" class="save-button" id="saveButton" onclick="manualSave()" disabled>💾 Зберегти результат</button>
-        </div>
-    </section>
-
-    <section class="main-panel" id="quizWorkspace">
-        <div class="task-header">
-            <div class="task-label">Етап 1 · Тестування</div>
-            <h2>Перевір себе: 12 запитань</h2>
-            <p>У кожному запитанні вибери один варіант зі списку. Відповіді зберігаються автоматично. Після натискання кнопки тест буде оцінено, але практична частина відкриється за будь-якого результату.</p>
-        </div>
-        <div class="task-content">
-            <div class="quiz-wrap" id="quizQuestions"></div>
-            <div class="quiz-actions">
-                <button class="quiz-submit" id="submitQuizButton" type="button" onclick="submitQuiz()">Перевірити тест і перейти до задач →</button>
-                <span class="save-message">1 бал за кожну правильну відповідь · максимум 12 балів</span>
-            </div>
-            <div class="quiz-result" id="quizResult"></div>
         </div>
     </section>
 
@@ -230,7 +202,7 @@ body:not(.started) #quizWorkspace,body:not(.started) #practicalWorkspace{display
 ===================================================== */
 const RESULTS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
 const EXERCISE_NAME = "Python Lab 3 — Обчислення та фрагменти програм";
-const MAX_POINTS = 92;
+const MAX_POINTS = 12;
 const STORAGE_KEY = "python_lab_3_saved_work_v1";
 
 let student = null;
@@ -239,9 +211,6 @@ let attemptId = null;
 let attemptFinished = false;
 let sendingResult = false;
 let saveQueue = Promise.resolve();
-let quizAnswers = {};
-let quizCompleted = false;
-let quizPoints = 0;
 let currentMission = 0;
 let completed = new Set();
 let points = 0;
@@ -250,23 +219,8 @@ let pyodide = null;
 let pyodideLoading = null;
 let savedDraftAvailable = false;
 
-const quizItems = [
- {q:"1. Кіт натиснув на клавіатурі 7 + 3 * 2. Що покаже Python?",options:["20","13","17","Помилка"],answer:"13"},
- {q:"2. Яке значення матиме змінна total?",code:"price = 12\\nquantity = 4\\ntotal = price * quantity",options:["16","48","124","8"],answer:"48"},
- {q:"3. Яка команда перетворить введений текст на ціле число?",options:["str(input())","float(input())","int(input())","print(input())"],answer:"int(input())"},
- {q:"4. Що буде виведено?",code:"a = 10\\nb = 4\\nprint(a - b)",options:["14","6","40","104"],answer:"6"},
- {q:"5. Який тип результату повертає ділення / у Python?",options:["Завжди ціле число","Дійсне число (float)","Текст","Список"],answer:"Дійсне число (float)"},
- {q:"6. Який оператор потрібно вставити, щоб обчислити добуток?",code:"a = 6\\nb = 5\\nresult = a ___ b",options:["+","-","*","/"],answer:"*"},
- {q:"7. Що надрукує програма? Не підказуй коту!",code:"x = 18\\nx = x + 2\\nprint(x)",options:["18","20","182","Помилка"],answer:"20"},
- {q:"8. Який фрагмент правильно обчислює середнє двох чисел a і b?",options:["average = a + b","average = (a + b) / 2","average = a * b / 2","average = a - b / 2"],answer:"average = (a + b) / 2"},
- {q:"9. Яка команда виведе напис «Привіт, Python!» на екран?",options:["input('Привіт, Python!')","print('Привіт, Python!')","int('Привіт, Python!')","float('Привіт, Python!')"],answer:"print('Привіт, Python!')"},
- {q:"10. Яке значення буде в змінній minutes?",code:"seconds = 185\\nminutes = seconds // 60",options:["3","3.08","60","5"],answer:"3"},
- {q:"11. У фрагменті є помилка. Який символ потрібно поставити замість пропуску?",code:"name = input('Як тебе звати?')\\nprint('Привіт, ' ___ name)",options:["+","*","/","-"],answer:"+"},
- {q:"12. Що виведе програма?",code:"a = 17\\nb = 5\\nprint(a // b)\\nprint(a % b)",options:["3 і 2","3.4 і 2","2 і 3","12 і 5"],answer:"3 і 2"}
-];
-
 /* =====================================================
-   ПРАКТИЧНІ ЗАДАЧІ LAB 2
+   ПРАКТИЧНІ ЗАДАЧІ LAB 3
 ===================================================== */
 
 const missions = [
@@ -465,17 +419,34 @@ const missions = [
 }
 ];
 
+/* =====================================================
+   ОЦІНЮВАННЯ: ПЕРШІ 4 ЗАДАЧІ — 1 БАЛ,
+   НАСТУПНІ 4 ЗАДАЧІ — 2 БАЛИ
+===================================================== */
+function getMissionPoints(index){
+ return index<4?1:2;
+}
+
+function getEarnedPoints(){
+ let total=0;
+ completed.forEach(index=>{
+  total+=getMissionPoints(index);
+ });
+ return total;
+}
+
 const editor=document.getElementById("codeEditor");
 const consoleOutput=document.getElementById("consoleOutput");
 const feedback=document.getElementById("feedback");
 const hintBox=document.getElementById("hintBox");
 
 /* =====================================================
-   ЛОКАЛЬНЕ ЗБЕРЕЖЕННЯ ВСІХ ВІДПОВІДЕЙ І ПРОГРАМ
+   ЛОКАЛЬНЕ ЗБЕРЕЖЕННЯ ВСІХ ПРОГРАМ
 ===================================================== */
 function getDraft(){
- return {student,startedAt,attemptId,quizAnswers,quizCompleted,quizPoints,currentMission,completed:Array.from(completed),points,attemptFinished,codes:codeByMission,updatedAt:Date.now()};
+ return {student,startedAt,attemptId,currentMission,completed:Array.from(completed),points:getEarnedPoints(),attemptFinished,codes:codeByMission,updatedAt:Date.now()};
 }
+
 let codeByMission={};
 
 function saveDraft(){
@@ -483,7 +454,7 @@ function saveDraft(){
  try{
   localStorage.setItem(STORAGE_KEY,JSON.stringify(getDraft()));
   const msg=document.getElementById("saveMessage");
-  if(msg)msg.textContent="Відповіді та код автоматично збережено на цьому пристрої.";
+  if(msg)msg.textContent="Програми та результати автоматично збережено на цьому пристрої.";
  }catch(e){
   console.warn("Не вдалося зберегти роботу локально:",e);
   const msg=document.getElementById("saveMessage");
@@ -502,24 +473,24 @@ function readDraft(){
 }
 
 function applyDraft(data){
- student=data.student;startedAt=data.startedAt||Date.now();attemptId=data.attemptId;
- quizAnswers=data.quizAnswers||{};quizCompleted=!!data.quizCompleted;quizPoints=Number(data.quizPoints)||0;
+ student=data.student;
+ startedAt=data.startedAt||Date.now();
+ attemptId=data.attemptId;
  currentMission=Math.min(Math.max(Number(data.currentMission)||0,0),missions.length-1);
- completed=new Set(data.completed||[]);points=Number(data.points)||0;attemptFinished=!!data.attemptFinished;
+ completed=new Set(data.completed||[]);
+ points=getEarnedPoints();
+ attemptFinished=!!data.attemptFinished;
  codeByMission=data.codes||{};
+
  document.body.classList.add("started");
  document.getElementById("saveButton").disabled=false;
- document.body.classList.add(quizCompleted?"practice-mode":"quiz-mode");
- renderQuiz();
+
  renderMissionList();
  updateProgress();
- if(quizCompleted){
-  showQuizResult();
-  editor.value=codeByMission[currentMission]||"";
-  loadMission(currentMission);
- }else{
-  document.getElementById("quizWorkspace").style.display="block";
- }
+
+ editor.value=codeByMission[currentMission]||"";
+ loadMission(currentMission);
+
  document.getElementById("saveMessage").textContent="Відновлено збережену роботу. Продовжуй із того місця, де зупинився.";
 }
 
@@ -556,70 +527,45 @@ function startLab(event){
  event.preventDefault();
  const form=document.getElementById("studentForm");
  if(!form.reportValidity())return;
+
  if(savedDraftAvailable&&readDraft()&&!confirm("Почати нову спробу? Попередня збережена робота буде замінена."))return;
- student={surname:document.getElementById("studentSurname").value.trim(),firstName:document.getElementById("studentFirstName").value.trim(),studentClass:document.getElementById("studentClass").value};
- if(!student.surname||!student.firstName||!student.studentClass){alert("Заповни, будь ласка, усі поля.");return;}
- startedAt=Date.now();attemptId=createAttemptId();attemptFinished=false;
- quizAnswers={};quizCompleted=false;quizPoints=0;currentMission=0;completed=new Set();points=0;completionShown=false;codeByMission={};
- document.body.classList.add("started","quiz-mode");
+
+ student={
+  surname:document.getElementById("studentSurname").value.trim(),
+  firstName:document.getElementById("studentFirstName").value.trim(),
+  studentClass:document.getElementById("studentClass").value
+ };
+
+ if(!student.surname||!student.firstName||!student.studentClass){
+  alert("Заповни, будь ласка, усі поля.");
+  return;
+ }
+
+ startedAt=Date.now();
+ attemptId=createAttemptId();
+ attemptFinished=false;
+ currentMission=0;
+ completed=new Set();
+ points=0;
+ completionShown=false;
+ codeByMission={};
+
+ document.body.classList.add("started");
  document.getElementById("saveButton").disabled=false;
  document.getElementById("registrationCard").style.display="none";
- renderQuiz();renderMissionList();updateProgress();saveDraft();
- document.getElementById("saveMessage").textContent="Роботу розпочато. Відповіді зберігаються автоматично.";
+
+ renderMissionList();
+ updateProgress();
+ loadMission(0);
+ saveDraft();
+
+ document.getElementById("saveMessage").textContent="Роботу розпочато. Програми зберігаються автоматично.";
  sendProgress("У процесі");
 }
 
 function createAttemptId(){
  if(window.crypto&&typeof window.crypto.randomUUID==="function")return window.crypto.randomUUID();
  return "python-lab-3-"+Date.now()+"-"+Math.random().toString(36).substring(2,12);
-}
-
-/* =====================================================
-   ТЕСТ: ВИПАДАЮЧІ СПИСКИ ТА АВТОЗБЕРЕЖЕННЯ
-===================================================== */
-function renderQuiz(){
- const root=document.getElementById("quizQuestions");
- root.innerHTML="";
- quizItems.forEach((item,index)=>{
-  const card=document.createElement("div");card.className="quiz-question";
-  const h=document.createElement("h3");h.textContent=item.q;card.appendChild(h);
-  if(item.code){
-   const pre=document.createElement("pre");pre.textContent=item.code.replace(/\\n/g,"\n");card.appendChild(pre);
-  }
-  const select=document.createElement("select");select.id="quizAnswer"+index;
-  const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Оберіть відповідь";select.appendChild(placeholder);
-  item.options.forEach(option=>{const opt=document.createElement("option");opt.value=option;opt.textContent=option;select.appendChild(opt);});
-  select.value=quizAnswers[index]||"";
-  select.disabled=quizCompleted;
-  select.addEventListener("change",()=>{quizAnswers[index]=select.value;saveDraft();});
-  card.appendChild(select);root.appendChild(card);
- });
- document.getElementById("submitQuizButton").textContent=quizCompleted?"Тест уже перевірено · перейти до задач":"Перевірити тест і перейти до задач →";
-}
-
-function submitQuiz(){
- if(quizCompleted){
-  document.body.classList.remove("quiz-mode");document.body.classList.add("practice-mode");loadMission(currentMission);return;
- }
- const unanswered=quizItems.filter((q,i)=>!quizAnswers[i]);
- if(unanswered.length){
-  if(!confirm("Є запитання без відповіді ("+unanswered.length+"). Перевірити тест із пропущеними відповідями?"))return;
- }
- quizPoints=0;
- quizItems.forEach((item,index)=>{if(quizAnswers[index]===item.answer)quizPoints++;});
- quizCompleted=true;
- points=quizPoints+completed.size*10;
- saveDraft();showQuizResult();updateProgress();
- document.body.classList.remove("quiz-mode");document.body.classList.add("practice-mode");
- loadMission(0);
- sendProgress("У процесі");
-}
-
-function showQuizResult(){
- const box=document.getElementById("quizResult");
- box.style.display="block";
- box.textContent="Тест завершено! Правильних відповідей: "+quizPoints+" із 12. Набрано "+quizPoints+" балів. Тепер переходь до практичних задач — доступ до них не залежить від результату тесту.";
- document.getElementById("submitQuizButton").textContent="Тест уже перевірено · перейти до задач";
 }
 
 /* =====================================================
@@ -633,7 +579,7 @@ function createPayload(status){
   exercise:EXERCISE_NAME,
   completed:completed.size,
   total:missions.length,
-  points:quizPoints+completed.size*10,
+  points:getEarnedPoints(),
   maxPoints:MAX_POINTS,
   duration:Math.max(0,Math.floor((Date.now()-startedAt)/1000)),
   attemptId,
@@ -651,8 +597,12 @@ function sendProgress(status){
 function sendRequest(payload){
  const message=document.getElementById("saveMessage");
  const button=document.getElementById("saveButton");
- sendingResult=true;button.disabled=true;button.textContent="Надсилання...";
+
+ sendingResult=true;
+ button.disabled=true;
+ button.textContent="Надсилання...";
  message.textContent="Надсилаємо підсумок до журналу вчителя...";
+
  const formData=new URLSearchParams();
  formData.append("data",JSON.stringify(payload));
 
@@ -674,7 +624,7 @@ function sendRequest(payload){
 function manualSave(){
  if(!student||!attemptId||sendingResult)return;
  saveDraft();
- sendProgress(attemptFinished?"Завершено":(quizCompleted?"У процесі":"Тестування"));
+ sendProgress(attemptFinished?"Завершено":"У процесі");
 }
 
 /* =====================================================
@@ -683,19 +633,27 @@ function manualSave(){
 async function loadPythonEngine(){
  if(pyodide)return pyodide;
  if(pyodideLoading)return pyodideLoading;
+
  pyodideLoading=(async()=>{
   if(typeof loadPyodide!=="function")throw new Error("Не вдалося завантажити Python. Перевір підключення до Інтернету та онови сторінку.");
   pyodide=await loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.27.2/full/"});
   return pyodide;
  })();
- try{return await pyodideLoading;}catch(error){pyodideLoading=null;throw error;}
+
+ try{return await pyodideLoading;}
+ catch(error){
+  pyodideLoading=null;
+  throw error;
+ }
 }
 
 async function executePython(studentCode,inputValues){
  const engine=await loadPythonEngine();
  const inputsProxy=engine.toPy(inputValues);
+
  engine.globals.set("__student_code",studentCode);
  engine.globals.set("__input_values",inputsProxy);
+
  try{
   const rawResult=engine.runPython(`
 import ast, builtins, contextlib, io, json
@@ -726,6 +684,7 @@ except Exception as __err:
  __result["error"]=type(__err).__name__+": "+str(__err)
 json.dumps(__result,ensure_ascii=False)
 `);
+
   return JSON.parse(rawResult);
  }finally{
   engine.globals.delete("__student_code");
@@ -737,34 +696,43 @@ json.dumps(__result,ensure_ascii=False)
 function valuesMatch(output,expected){
  const matches=output.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?/g)||[];
  if(matches.length!==expected.length)return false;
+
  for(let i=0;i<expected.length;i++){
   const actual=Number(matches[i].replace(",","."));
   if(!Number.isFinite(actual))return false;
   const tolerance=0.00001*Math.max(1,Math.abs(expected[i]));
   if(Math.abs(actual-expected[i])>tolerance)return false;
  }
+
  return true;
 }
 
 async function validateSolution(code,mission){
  const analysis=await executePython(code,mission.tests[0].input);
+
  if(analysis.error)return{ok:false,message:"Під час виконання програми виникла помилка:\n"+analysis.error};
+
  const assigned=new Set(analysis.assigned);
  const used=new Set(analysis.used);
  const missing=mission.variables.filter(name=>!assigned.has(name)||!used.has(name));
+
  if(missing.length)return{ok:false,message:"Перевір назви змінних. Потрібно створити та використати: "+missing.join(", ")+"."};
  if(analysis.input_calls<mission.inputCount)return{ok:false,message:"Програма повинна отримати всі потрібні дані від користувача за допомогою input()."};
  if(analysis.print_calls<1)return{ok:false,message:"Переконайся, що програма виводить результат за допомогою print()."};
+
  const outputs=[analysis.output];
+
  for(let i=1;i<mission.tests.length;i++){
   const result=await executePython(code,mission.tests[i].input);
   if(result.error)return{ok:false,message:"На одному з контрольних наборів даних виникла помилка:\n"+result.error};
   outputs.push(result.output);
  }
+
  for(let i=0;i<mission.tests.length;i++){
   if(!valuesMatch(outputs[i],mission.tests[i].expected))
    return{ok:false,message:"Програма запускається, але результат одного або кількох тестів неправильний. Перевір обчислення та порядок виведення.",details:"Перевірено контрольних наборів: "+mission.tests.length+"."};
  }
+
  return{ok:true,message:"Усі контрольні тести пройдено!",details:"Перевірено "+mission.tests.length+" набори даних. Кількість введень, обчислення та виведення відповідають умові."};
 }
 
@@ -774,80 +742,103 @@ async function validateSolution(code,mission){
 function renderMissionList(){
  const list=document.getElementById("missionList");
  list.innerHTML="";
+
  missions.forEach((mission,index)=>{
   const button=document.createElement("button");
   button.className="mission";
+
   if(index===currentMission)button.classList.add("active");
   if(completed.has(index))button.classList.add("done");
-  button.innerHTML=`<span class="mission-number">${completed.has(index)?"✓":index+1}</span><span><span class="mission-name">${mission.title}</span><span class="mission-status">${completed.has(index)?"Виконано · 10 балів":"Ще не виконано"}</span></span>`;
+
+  const taskPoints=getMissionPoints(index);
+
+  button.innerHTML=`<span class="mission-number">${completed.has(index)?"✓":index+1}</span><span><span class="mission-name">${mission.title}</span><span class="mission-status">${completed.has(index)?"Виконано · "+taskPoints+" "+(taskPoints===1?"бал":"бали"):"Ще не виконано · "+taskPoints+" "+(taskPoints===1?"бал":"бали")}</span></span>`;
+
   button.addEventListener("click",()=>loadMission(index));
   list.appendChild(button);
  });
 }
 
 function loadMission(index){
- if(!quizCompleted)return;
  codeByMission[currentMission]=editor.value;
  currentMission=index;
+
  const mission=missions[index];
- document.getElementById("taskLabel").textContent="Задача "+(index+1)+" із "+missions.length;
+
+ document.getElementById("taskLabel").textContent="Задача "+(index+1)+" із "+missions.length+" · "+getMissionPoints(index)+" "+(getMissionPoints(index)===1?"бал":"бали");
  document.getElementById("taskTitle").textContent=mission.title;
  document.getElementById("taskDescription").textContent=mission.description;
  document.getElementById("taskInstruction").innerHTML=mission.instruction;
+
  editor.value=codeByMission[index]||"";
+
  consoleOutput.textContent="Напиши програму та натисни «Запустити й перевірити».";
  feedback.className="feedback";
  feedback.textContent="";
  hintBox.style.display="none";
+
  renderMissionList();
  updateProgress();
  saveDraft();
 }
 
 function updateProgress(){
- const earned=quizPoints+completed.size*10;
- document.getElementById("progressText").textContent=(quizCompleted?"Тест: "+quizPoints+"/12 · ":"Тест не завершено · ")+completed.size+" із 8 задач · "+earned+" балів";
- document.getElementById("progressFill").style.width=((quizCompleted?(12+completed.size*10):0)/MAX_POINTS*100)+"%";
+ const earned=getEarnedPoints();
+
+ document.getElementById("progressText").textContent="Виконано "+completed.size+" із 8 задач · "+earned+" із "+MAX_POINTS+" балів";
+ document.getElementById("progressFill").style.width=(earned/MAX_POINTS*100)+"%";
 }
 
 async function checkCode(){
  const code=editor.value.trim();
+
  if(!code){
   feedback.className="feedback error";
   feedback.textContent="✗ Спочатку напиши програму в редакторі.";
   return;
  }
+
  codeByMission[currentMission]=editor.value;
  saveDraft();
+
  const runButton=document.getElementById("runButton");
  runButton.disabled=true;
  runButton.textContent="⏳ Виконується...";
+
  consoleOutput.textContent="Завантаження Python та виконання контрольних тестів...";
  feedback.className="feedback info";
  feedback.textContent="Зачекай, перевіряємо програму.";
+
  try{
   const result=await validateSolution(code,missions[currentMission]);
+
   if(result.ok){
    consoleOutput.textContent=result.message;
    feedback.className="feedback success";
    feedback.textContent="✓ "+result.details;
+
    if(!completed.has(currentMission)){
     completed.add(currentMission);
-    points=quizPoints+completed.size*10;
+    points=getEarnedPoints();
+
+    const earnedForTask=getMissionPoints(currentMission);
+
     renderMissionList();
     updateProgress();
     saveDraft();
+
     if(completed.size===missions.length){
      attemptFinished=true;
+
      if(!completionShown){
       completionShown=true;
       feedback.textContent+=" Підсумок: "+points+" із "+MAX_POINTS+" балів.";
       sendProgress("Завершено");
-      alert("Вітаємо! Ти виконав усі вісім задач Python Lab 3. Разом із тестом набрано "+points+" із "+MAX_POINTS+" балів!");
+      alert("Вітаємо! Ти виконав усі вісім задач Python Lab 3. Набрано "+points+" із "+MAX_POINTS+" балів!");
      }
     }else{
      sendProgress("У процесі");
-     feedback.textContent+=" Задачу зараховано — 10 балів. Можеш переходити до наступної.";
+     feedback.textContent+=" Задачу зараховано — "+earnedForTask+" "+(earnedForTask===1?"бал":"бали")+". Можеш переходити до наступної.";
     }
    }else{
     feedback.textContent+=" Цю задачу вже зараховано.";
@@ -877,6 +868,7 @@ function clearCode(){
  editor.value="";
  codeByMission[currentMission]="";
  saveDraft();
+
  consoleOutput.textContent="Редактор очищено. Напиши власну програму.";
  feedback.className="feedback";
  feedback.textContent="";
@@ -884,7 +876,7 @@ function clearCode(){
 }
 
 editor.addEventListener("input",()=>{
- if(!student||!quizCompleted)return;
+ if(!student)return;
  codeByMission[currentMission]=editor.value;
  saveDraft();
 });
@@ -892,10 +884,14 @@ editor.addEventListener("input",()=>{
 editor.addEventListener("keydown",function(event){
  if(event.key==="Tab"){
   event.preventDefault();
-  const start=this.selectionStart,end=this.selectionEnd;
+
+  const start=this.selectionStart;
+  const end=this.selectionEnd;
+
   this.value=this.value.substring(0,start)+"    "+this.value.substring(end);
   this.selectionStart=this.selectionEnd=start+4;
-  if(student&&quizCompleted){
+
+  if(student){
    codeByMission[currentMission]=this.value;
    saveDraft();
   }
@@ -905,7 +901,6 @@ editor.addEventListener("keydown",function(event){
 /* =====================================================
    ПОЧАТКОВИЙ СТАН
 ===================================================== */
-renderQuiz();
 renderMissionList();
 updateProgress();
 checkForSavedDraft();
