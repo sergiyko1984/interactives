@@ -446,9 +446,9 @@ footer {
 
                 <div class="io-section">
                     <div>
-                        <h3>Вхідні дані</h3>
+                        <h3>ВВЕДЕННЯ ДАНИХ</h3>
                         <textarea id="inputData" placeholder="Вводь кожне значення з нового рядка"></textarea>
-                        <div class="small">Якщо програма використовує input(), введи значення тут — кожне з нового рядка.</div>
+                        <div class="small">Введи значення для ручної перевірки програми. Кожне значення вводь з нового рядка. Якщо програма використовує input(), саме ці дані вона отримає під час запуску.</div>
                     </div>
 
                     <div>
@@ -481,6 +481,8 @@ footer {
 
 <script>
 const STORAGE_KEY = "zavdanya1_linear_python_v3";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+const EXERCISE_NAME = "Python Lab 3 — Лінійні алгоритми";
 
 const tasks = [
 {
@@ -645,10 +647,7 @@ let pythonLoading = false;
 
 // Чи показується історія input() замість початкових даних
 let inputTranscriptShown = false;
-
-// Рядки запитів input() для послідовного відображення
-let inputTranscriptLines = [];
-let inputTranscriptIndex = 0;
+let activeRun = null;
 
 function makeStudentKey(surname, firstname, className) {
     return (
@@ -656,6 +655,13 @@ function makeStudentKey(surname, firstname, className) {
         firstname.trim().toLowerCase() + "|" +
         className.trim().toLowerCase()
     );
+}
+
+function createAttemptId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+    }
+    return "attempt-" + Date.now() + "-" + Math.random().toString(16).slice(2);
 }
 
 function createProfile(surname, firstname, className) {
@@ -667,6 +673,8 @@ function createProfile(surname, firstname, className) {
         inputs: {},
         completed: [],
         currentTask: 0,
+        attemptId: createAttemptId(),
+        startedAt: new Date().toISOString(),
         lastVisit: new Date().toISOString()
     };
 }
@@ -724,11 +732,16 @@ function login() {
     profile.firstname = firstname;
     profile.className = className;
 
+    // Додаємо службові поля профілям, створеним у попередній версії сторінки.
+    if (!profile.attemptId) profile.attemptId = createAttemptId();
+    if (!profile.startedAt) profile.startedAt = new Date().toISOString();
+    if (!Array.isArray(profile.completed)) profile.completed = [];
+    if (!profile.codes) profile.codes = {};
+    if (!profile.inputs) profile.inputs = {};
+
     currentTask = Number(profile.currentTask) || 0;
 
     inputTranscriptShown = false;
-    inputTranscriptLines = [];
-    inputTranscriptIndex = 0;
 
     document.getElementById("loginScreen").classList.add("hidden");
     document.getElementById("mainScreen").classList.remove("hidden");
@@ -740,6 +753,7 @@ function login() {
     showTask(currentTask);
     updateProgress();
     saveDatabase();
+    sendResultToSheet();
 }
 
 function logout() {
@@ -747,6 +761,7 @@ function logout() {
         return;
     }
 
+    activeRun = null;
     saveCurrentCode();
     saveCurrentInput();
 
@@ -754,11 +769,10 @@ function logout() {
     profile.currentTask = currentTask;
 
     saveDatabase();
+    sendResultToSheet();
 
     currentProfileKey = null;
     inputTranscriptShown = false;
-    inputTranscriptLines = [];
-    inputTranscriptIndex = 0;
 
     document.getElementById("mainScreen").classList.add("hidden");
     document.getElementById("loginScreen").classList.remove("hidden");
@@ -766,6 +780,48 @@ function logout() {
     document.getElementById("surname").value = "";
     document.getElementById("firstname").value = "";
     document.getElementById("className").value = "";
+}
+
+// НАДСИЛАННЯ ПОТОЧНОГО РЕЗУЛЬТАТУ ДО GOOGLE ТАБЛИЦІ
+// Використовується той самий ID спроби, тому нові рядки-дублікати не створюються.
+async function sendResultToSheet() {
+    if (!currentProfileKey || !database.profiles[currentProfileKey]) return;
+
+    const profile = database.profiles[currentProfileKey];
+    const completed = profile.completed.length;
+    const maxPoints = 12;
+    const points = completed * 1.5;
+    const startedAt = Date.parse(profile.startedAt || new Date().toISOString());
+    const duration = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+
+    const data = {
+        surname: profile.surname,
+        firstName: profile.firstname,
+        studentClass: profile.className,
+        exercise: EXERCISE_NAME,
+        completed: completed,
+        total: tasks.length,
+        points: points,
+        maxPoints: maxPoints,
+        duration: duration,
+        attemptId: profile.attemptId,
+        status: completed === tasks.length ? "Завершено" : "У процесі"
+    };
+
+    try {
+        // URLSearchParams надсилає дані як form-urlencoded;
+        // Apps Script отримує JSON у параметрі e.parameter.data.
+        const body = new URLSearchParams();
+        body.append("data", JSON.stringify(data));
+
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: body
+        });
+    } catch (error) {
+        console.warn("Не вдалося надіслати результат до Google Таблиці:", error);
+    }
 }
 
 function renderTaskList() {
@@ -823,14 +879,17 @@ function saveCurrentInput() {
 function showTask(index) {
     if (index < 0 || index >= tasks.length) return;
 
+    // Перериваємо незавершене інтерактивне введення під час переходу до іншого завдання.
+    activeRun = null;
+    document.getElementById("runBtn").disabled = false;
+    document.getElementById("checkBtn").disabled = false;
+
     if (currentProfileKey) {
         saveCurrentCode();
         saveCurrentInput();
     }
 
     inputTranscriptShown = false;
-    inputTranscriptLines = [];
-    inputTranscriptIndex = 0;
 
     currentTask = index;
 
@@ -924,17 +983,12 @@ async function loadPython() {
     }
 }
 
-// ВИКОНАННЯ PYTHON
-async function executePython(code, inputs) {
+// ПОКРОКОВЕ ВИКОНАННЯ PYTHON З ІНТЕРАКТИВНИМ input()
+async function executePythonStep(code, inputs) {
     const py = await loadPython();
 
-    const values = inputs
-        .split(/\r?\n/)
-        .map(x => x.trim())
-        .filter(x => x !== "");
-
     py.globals.set("__student_code", code);
-    py.globals.set("__input_values", JSON.stringify(values));
+    py.globals.set("__input_values", JSON.stringify(inputs));
 
     const wrapper = `
 import sys
@@ -942,8 +996,8 @@ import io
 import builtins
 import json
 
-__display = io.StringIO()
-__program_output = io.StringIO()
+__input_display = io.StringIO()
+__output_display = io.StringIO()
 
 __old_stdout = sys.stdout
 __old_input = builtins.input
@@ -951,42 +1005,115 @@ __old_input = builtins.input
 __values = json.loads(__input_values)
 __position = 0
 __error = ""
+__waiting = False
+__waiting_prompt = ""
+
+class __InputNeeded(Exception):
+    pass
 
 def __custom_input(prompt=""):
-    global __position
+    global __position, __waiting_prompt
 
     if __position >= len(__values):
-        raise Exception("Недостатньо вхідних даних. Перевір поле «Вхідні дані».")
+        __waiting_prompt = str(prompt)
+        raise __InputNeeded()
 
     value = str(__values[__position])
     __position += 1
-
-    __display.write(str(prompt) + value + "\\n")
+    __input_display.write(str(prompt) + value + "\\n")
     return value
 
-sys.stdout = __program_output
+sys.stdout = __output_display
 builtins.input = __custom_input
 
 try:
     exec(compile(__student_code, "<student>", "exec"), {})
+except __InputNeeded:
+    __waiting = True
 except Exception as e:
     __error = str(e)
 finally:
     sys.stdout = __old_stdout
     builtins.input = __old_input
 
-__actual = __program_output.getvalue()
-
 json.dumps({
-    "input": __display.getvalue(),
-    "output": __actual,
-    "actual": __actual,
+    "waiting": __waiting,
+    "prompt": __waiting_prompt,
+    "input": __input_display.getvalue(),
+    "output": __output_display.getvalue(),
+    "actual": __output_display.getvalue(),
     "error": __error
 }, ensure_ascii=False)
 `;
 
     const result = await py.runPythonAsync(wrapper);
     return JSON.parse(result);
+}
+
+// ВІДОБРАЖЕННЯ НАСТУПНОГО КРОКУ ІНТЕРАКТИВНОЇ ПРОГРАМИ
+async function continueInteractiveRun() {
+    if (!activeRun) return;
+
+    const output = document.getElementById("outputData");
+    const inputArea = document.getElementById("inputData");
+    const status = document.getElementById("taskStatus");
+    const runBtn = document.getElementById("runBtn");
+    const checkBtn = document.getElementById("checkBtn");
+
+    runBtn.disabled = true;
+    checkBtn.disabled = true;
+    status.textContent = "Виконується програма...";
+    status.className = "status info";
+
+    try {
+        const result = await executePythonStep(activeRun.code, activeRun.values);
+
+        output.value = result.output;
+
+        if (result.waiting) {
+            activeRun.waiting = true;
+            activeRun.prompt = result.prompt;
+            activeRun.transcript = result.input;
+
+            inputArea.value = result.input + result.prompt;
+            inputTranscriptShown = true;
+
+            inputArea.focus();
+            inputArea.setSelectionRange(inputArea.value.length, inputArea.value.length);
+
+            status.textContent = "Введи значення після запрошення та натисни Enter.";
+            status.className = "status info";
+
+            runBtn.disabled = false;
+            checkBtn.disabled = false;
+            return;
+        }
+
+        inputArea.value = result.input;
+        inputTranscriptShown = true;
+
+        const profile = database.profiles[currentProfileKey];
+        profile.inputs[currentTask] = activeRun.values.join("\n");
+        saveDatabase();
+
+        activeRun = null;
+
+        if (result.error) {
+            status.textContent = "Помилка виконання: " + result.error;
+            status.className = "status bad";
+        } else {
+            status.textContent = "Програму виконано. Переглянь результат.";
+            status.className = "status good";
+        }
+    } catch (error) {
+        output.value = "";
+        activeRun = null;
+        status.textContent = "Не вдалося виконати програму: " + error.message;
+        status.className = "status bad";
+    }
+
+    runBtn.disabled = false;
+    checkBtn.disabled = false;
 }
 
 // ЗАПУСК ПРОГРАМИ
@@ -1002,69 +1129,52 @@ async function runCurrentCode() {
         return;
     }
 
-    const profile = database.profiles[currentProfileKey];
-
-    // Беремо початкові дані, а не історію запитів input()
-    const inputs = inputTranscriptShown
-        ? (profile.inputs[currentTask] || "")
-        : inputArea.value;
-
     saveCurrentCode();
 
-    if (!inputTranscriptShown) {
-        saveCurrentInput();
-    }
-
-    document.getElementById("runBtn").disabled = true;
-    document.getElementById("checkBtn").disabled = true;
-
-    status.textContent = "Виконується програма...";
-    status.className = "status info";
-
-    try {
-        const result = await executePython(code, inputs);
-
-        // Формуємо список запитів input() для послідовного показу
-        inputTranscriptLines = result.input
+    // Якщо учень заздалегідь записав дані, вони також підтримуються.
+    // Якщо поле порожнє, програма попросить кожне значення окремо.
+    const values = inputTranscriptShown
+        ? []
+        : inputArea.value
             .split(/\r?\n/)
-            .filter(line => line !== "");
+            .map(x => x.trim())
+            .filter(x => x !== "");
 
-        inputTranscriptIndex = 0;
-        inputTranscriptShown = true;
+    activeRun = {
+        code: code,
+        values: values,
+        waiting: false,
+        prompt: "",
+        transcript: ""
+    };
 
-        // Спочатку показуємо тільки перший запит
-        inputArea.value = inputTranscriptLines.length > 0
-            ? inputTranscriptLines[0]
-            : "";
+    inputArea.value = "";
+    output.value = "";
+    inputTranscriptShown = true;
 
-        // Автоматично встановлюємо курсор у кінець поля
-        inputArea.focus();
-
-        inputArea.setSelectionRange(
-            inputArea.value.length,
-            inputArea.value.length
-        );
-
-        // Показуємо тільки результат print()
-        output.value = result.output;
-
-        if (result.error) {
-            status.textContent = "Помилка виконання: " + result.error;
-            status.className = "status bad";
-        } else {
-            status.textContent = "Програму виконано. Переглянь результат.";
-            status.className = "status good";
-        }
-
-    } catch (error) {
-        output.value = "";
-        status.textContent = "Не вдалося виконати програму: " + error.message;
-        status.className = "status bad";
-    }
-
-    document.getElementById("runBtn").disabled = false;
-    document.getElementById("checkBtn").disabled = false;
+    await continueInteractiveRun();
 }
+
+// Enter підтверджує поточне значення input() і запускає наступний крок.
+document.getElementById("inputData").addEventListener("keydown", async (event) => {
+    if (event.key !== "Enter" || !activeRun || !activeRun.waiting) return;
+
+    event.preventDefault();
+
+    const inputArea = document.getElementById("inputData");
+    const currentLineStart = inputArea.value.lastIndexOf("\n") + 1;
+    const typedStart = currentLineStart + activeRun.prompt.length;
+    const value = inputArea.value.slice(typedStart);
+
+    activeRun.values.push(value);
+    activeRun.waiting = false;
+
+    const profile = database.profiles[currentProfileKey];
+    profile.inputs[currentTask] = activeRun.values.join("\n");
+    saveDatabase();
+
+    await continueInteractiveRun();
+});
 
 function getNumbers(text) {
     const matches = text.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi);
@@ -1091,6 +1201,13 @@ function compareResults(actual, expected) {
 // АВТОМАТИЧНА ПЕРЕВІРКА
 async function checkTask() {
     const code = document.getElementById("codeEditor").value;
+
+    if (activeRun) {
+        document.getElementById("taskStatus").textContent =
+            "Спочатку заверши введення даних для запущеної програми.";
+        document.getElementById("taskStatus").className = "status info";
+        return;
+    }
 
     if (!code.trim()) {
         document.getElementById("taskStatus").textContent =
@@ -1144,6 +1261,7 @@ async function checkTask() {
 
             updateProgress();
             saveDatabase();
+            sendResultToSheet();
         } else {
             status.textContent =
                 "Пройдено тестів: " + passed + " із 3.\n" +
@@ -1170,36 +1288,13 @@ document.getElementById("codeEditor").addEventListener("input", () => {
 
 // АВТОЗБЕРЕЖЕННЯ ВХІДНИХ ДАНИХ
 document.getElementById("inputData").addEventListener("input", () => {
+    if (activeRun) return;
+
     if (inputTranscriptShown) {
         inputTranscriptShown = false;
-        inputTranscriptLines = [];
-        inputTranscriptIndex = 0;
     }
 
     saveCurrentInput();
-});
-
-// ПОКАЗ НАСТУПНОГО ЗАПИТУ INPUT() ПІСЛЯ ENTER
-document.getElementById("inputData").addEventListener("keydown", event => {
-    if (event.key === "Enter" && inputTranscriptShown) {
-        event.preventDefault();
-
-        if (inputTranscriptIndex < inputTranscriptLines.length - 1) {
-            inputTranscriptIndex++;
-
-            const inputArea = document.getElementById("inputData");
-
-            inputArea.value += "\n" +
-                inputTranscriptLines[inputTranscriptIndex];
-
-            inputArea.focus();
-
-            inputArea.setSelectionRange(
-                inputArea.value.length,
-                inputArea.value.length
-            );
-        }
-    }
 });
 
 // ЗБЕРЕЖЕННЯ ПЕРЕД ЗАКРИТТЯМ СТОРІНКИ
