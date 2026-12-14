@@ -699,9 +699,18 @@ function login() {
             studentClass,
             completed: [],
             codes: {},
-            inputs: {}
+            inputs: {},
+            attemptId: "LIN-" + Date.now() + "-" +
+                Math.random().toString(36).substring(2, 8)
         };
 
+    }
+
+    // Для раніше зареєстрованих учнів
+    if (!database.profiles[currentProfileKey].attemptId) {
+        database.profiles[currentProfileKey].attemptId =
+            "LIN-" + Date.now() + "-" +
+            Math.random().toString(36).substring(2, 8);
     }
 
     saveDatabase();
@@ -787,9 +796,6 @@ function renderTaskList() {
 function showTask(index) {
 
     const profile = database.profiles[currentProfileKey];
-
-    saveCurrentCode();
-    saveCurrentInput();
 
     document.getElementById("taskTitle").textContent =
         tasks[index].title;
@@ -1221,7 +1227,16 @@ function sendResultToSheet() {
         completed: completed,
         total: tasks.length,
 
-        score: points
+        points: points,
+        maxPoints: 12,
+
+        duration: 0,
+
+        attemptId: profile.attemptId,
+
+        status: completed === tasks.length
+            ? "Завершено"
+            : "У процесі"
 
     };
 
@@ -1231,13 +1246,18 @@ function sendResultToSheet() {
         mode: "no-cors",
 
         headers: {
-            "Content-Type": "application/json"
+            "Content-Type": "text/plain;charset=UTF-8"
         },
 
         body: JSON.stringify(data)
 
     }).catch(error => {
-        console.log("Помилка відправлення результату:", error);
+
+        console.error(
+            "Помилка відправлення результату:",
+            error
+        );
+
     });
 
 }
