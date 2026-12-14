@@ -5,12 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>Python Lab 3 — Лінійні алгоритми (частина 4)</title>
+<title>Python Lab 3 — Лінійні алгоритми · Практична робота 3</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -20,14 +18,8 @@ body {
     color: #e8f0fa;
 }
 
-.container {
-    max-width: 1200px;
-    margin: auto;
-}
-
-header {
-    margin-bottom: 22px;
-}
+.container { max-width: 1200px; margin: auto; }
+header { margin-bottom: 22px; }
 
 header h1 {
     margin: 0 0 8px;
@@ -49,17 +41,9 @@ header p {
     margin-bottom: 18px;
 }
 
-h2, h3 {
-    margin-top: 0;
-}
-
-h2 {
-    color: #75bdff;
-}
-
-h3 {
-    color: #dcecff;
-}
+h2, h3 { margin-top: 0; }
+h2 { color: #75bdff; }
+h3 { color: #dcecff; }
 
 label {
     display: block;
@@ -78,9 +62,7 @@ input, select, textarea {
     font-size: 15px;
 }
 
-input, select {
-    font-family: Arial, sans-serif;
-}
+input, select { font-family: Arial, sans-serif; }
 
 textarea {
     resize: vertical;
@@ -104,34 +86,12 @@ button {
     transition: 0.2s;
 }
 
-button:hover {
-    filter: brightness(1.12);
-}
-
-.primary {
-    background: #1685e5;
-    color: white;
-}
-
-.secondary {
-    background: #294966;
-    color: white;
-}
-
-.success {
-    background: #16865b;
-    color: white;
-}
-
-.warning {
-    background: #a66b20;
-    color: white;
-}
-
-.danger {
-    background: #943d4b;
-    color: white;
-}
+button:hover { filter: brightness(1.12); }
+.primary { background: #1685e5; color: white; }
+.secondary { background: #294966; color: white; }
+.success { background: #16865b; color: white; }
+.warning { background: #a66b20; color: white; }
+.danger { background: #943d4b; color: white; }
 
 button:disabled {
     opacity: 0.4;
@@ -179,9 +139,7 @@ button:disabled {
     border-color: #65b5ff;
 }
 
-.task-button.done {
-    border-left: 5px solid #26bd83;
-}
+.task-button.done { border-left: 5px solid #26bd83; }
 
 .task-button small {
     display: block;
@@ -218,9 +176,7 @@ button:disabled {
     margin-bottom: 14px;
 }
 
-.navigation button {
-    min-width: 140px;
-}
+.navigation button { min-width: 140px; }
 
 .task-condition {
     background: #0a1c31;
@@ -231,37 +187,37 @@ button:disabled {
     margin-bottom: 18px;
 }
 
-.task-condition p {
-    margin: 8px 0;
-}
+.task-condition p { margin: 8px 0; }
+.task-condition ul { margin-top: 8px; padding-left: 22px; }
 
-.task-condition ul {
-    margin-top: 8px;
-    padding-left: 22px;
-}
+.editor-section { margin-top: 20px; }
+.editor-section h3 { margin-bottom: 8px; }
 
-.editor-section {
-    margin-top: 20px;
-}
-
-.editor-section h3 {
-    margin-bottom: 8px;
-}
+/* ВВЕДЕННЯ ТА РЕЗУЛЬТАТ — ДВА СТОВПЦІ */
 
 .io-section {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
     gap: 16px;
     margin-top: 20px;
+    align-items: start;
 }
 
 .io-section > div {
     width: 100%;
+    min-width: 0;
+}
+
+.io-section textarea {
+    height: 260px;
+    min-height: 260px;
+    resize: vertical;
+    line-height: 1.5;
 }
 
 .output-area {
     background: #061321;
-    min-height: 120px;
+    min-height: 260px;
 }
 
 .action-row {
@@ -280,17 +236,9 @@ button:disabled {
     white-space: pre-wrap;
 }
 
-.status.good {
-    border-left: 4px solid #26bd83;
-}
-
-.status.bad {
-    border-left: 4px solid #e36b70;
-}
-
-.status.info {
-    border-left: 4px solid #1685e5;
-}
+.status.good { border-left: 4px solid #26bd83; }
+.status.bad { border-left: 4px solid #e36b70; }
+.status.info { border-left: 4px solid #1685e5; }
 
 .small {
     color: #a9bdd4;
@@ -304,9 +252,7 @@ button:disabled {
     color: #63d6a5;
 }
 
-.hidden {
-    display: none !important;
-}
+.hidden { display: none !important; }
 
 footer {
     text-align: center;
@@ -316,17 +262,10 @@ footer {
 }
 
 @media (max-width: 800px) {
-    body {
-        padding: 12px;
-    }
+    body { padding: 12px; }
 
-    .main-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .sidebar {
-        position: static;
-    }
+    .main-layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
 
     .task-list {
         display: grid;
@@ -337,16 +276,16 @@ footer {
         min-width: 0;
         flex: 1;
     }
+
+    /* На вузьких екранах поля одне під одним */
+    .io-section {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 420px) {
-    .task-list {
-        grid-template-columns: 1fr;
-    }
-
-    .card {
-        padding: 14px;
-    }
+    .task-list { grid-template-columns: 1fr; }
+    .card { padding: 14px; }
 }
 </style>
 </head>
@@ -356,7 +295,7 @@ footer {
 
 <header>
     <h1>Python Lab 3 — Лінійні алгоритми</h1>
-    <p>Практична робота з програмування мовою Python. Виконай 8 складних завдань та перевір свої програми.</p>
+    <p>Практична робота 3. Виконай 8 складніших завдань та перевір свої програми.</p>
 </header>
 
 <!-- РЕЄСТРАЦІЯ -->
@@ -420,15 +359,12 @@ footer {
 
     <div class="main-layout">
 
-        <!-- ЛІВА КОЛОНКА -->
         <aside class="card sidebar">
             <h3>Завдання</h3>
             <div id="taskList" class="task-list"></div>
         </aside>
 
-        <!-- РОБОЧА ОБЛАСТЬ -->
         <main>
-
             <div class="navigation">
                 <button id="prevBtn" class="secondary" onclick="changeTask(-1)">← Попереднє</button>
                 <button id="nextBtn" class="primary" onclick="changeTask(1)">Наступне →</button>
@@ -468,7 +404,6 @@ footer {
                     Виконай завдання та перевір свою програму.
                 </div>
             </section>
-
         </main>
     </div>
 </section>
@@ -481,193 +416,242 @@ footer {
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
 
 <script>
-const STORAGE_KEY = "zavdanyaLin4_linear_python_v1";
+const STORAGE_KEY = "zavdanya2_linear_python_v5";
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
-const EXERCISE_NAME = "Python Lab 3 — Лінійні алгоритми (частина 4)";
+const EXERCISE_NAME = "Python Lab 3 — Лінійні алгоритми (Практична робота 3)";
 
 const tasks = [
+
 {
-    title: "Завдання 1. Розрахунок резервуара для води",
+    title: "1. Планування туристичної подорожі",
     condition: `
-        <p><b>Умова.</b></p>
-        <p>Господарство використовує циліндричний резервуар для зберігання води. Потрібно визначити його місткість, час наповнення та вартість води.</p>
-        <p>Зчитай чотири числа:</p>
+        <p>Турист планує автомобільну подорож на декілька днів. Потрібно заздалегідь розрахувати основні витрати.</p>
+        <p>Відомі відстань маршруту, середня витрата пального автомобілем, ціна одного літра пального, кількість днів подорожі, вартість проживання за день та витрати на харчування за день.</p>
+        <p><b>Завдання:</b></p>
         <ul>
-            <li><b>r</b> — радіус основи резервуара в метрах;</li>
-            <li><b>h</b> — висота резервуара в метрах;</li>
-            <li><b>q</b> — продуктивність насоса в літрах за хвилину;</li>
-            <li><b>p</b> — ціна 1 м³ води.</li>
+            <li>Зчитати відстань маршруту в кілометрах.</li>
+            <li>Зчитати витрату пального автомобілем на 100 км.</li>
+            <li>Зчитати ціну одного літра пального.</li>
+            <li>Зчитати кількість днів подорожі.</li>
+            <li>Зчитати вартість проживання за один день.</li>
+            <li>Зчитати витрати на харчування за один день.</li>
+            <li>Обчислити кількість пального, необхідного для подорожі.</li>
+            <li>Обчислити вартість пального, проживання та харчування.</li>
+            <li>Обчислити загальну вартість подорожі.</li>
+            <li>Вивести п'ять результатів у зазначеному порядку.</li>
         </ul>
-        <p>Використай π = 3.14. Обчисли місткість резервуара в літрах, час його наповнення в хвилинах і вартість повного резервуара.</p>
-        <p>Виведи три числові результати саме в зазначеному порядку. Усі обчислення виконай без розгалужень і циклів.</p>
+        <p><b>Порядок введення:</b> відстань, витрата пального на 100 км, ціна літра, кількість днів, проживання за день, харчування за день.</p>
+        <p><b>Порядок виведення:</b> літри пального, вартість пального, проживання, харчування, загальна вартість.</p>
     `,
     tests: [
-        { input: "1\n2\n40\n32", expected: [6280, 157, 200.96] },
-        { input: "0.5\n2\n20\n30", expected: [1570, 78.5, 47.1] },
-        { input: "1.5\n2\n60\n28", expected: [14130, 235.5, 395.64] }
+        { input: "450\n8\n60\n3\n1200\n500", expected: [36, 2160, 3600, 1500, 7260] },
+        { input: "320\n7.5\n56\n2\n1000\n400", expected: [24, 1344, 2000, 800, 4144] },
+        { input: "600\n9\n58\n4\n900\n350", expected: [54, 3132, 3600, 1400, 8132] }
     ]
 },
+
 {
-    title: "Завдання 2. Ефективність сонячної електростанції",
+    title: "2. Проєктування басейну",
     condition: `
-        <p><b>Умова.</b></p>
-        <p>На даху встановлено сонячні панелі. Потрібно оцінити виробництво електроенергії та грошову економію за певний період.</p>
-        <p>Зчитай шість чисел:</p>
+        <p>Потрібно розрахувати, скільки води необхідно для наповнення прямокутного басейну, скільки часу триватиме наповнення та якою буде вартість води.</p>
+        <p>Відомі довжина, ширина та глибина басейну, продуктивність насоса в літрах за хвилину та вартість одного кубічного метра води.</p>
+        <p><b>Завдання:</b></p>
         <ul>
-            <li>кількість сонячних панелей;</li>
-            <li>потужність однієї панелі у ватах;</li>
-            <li>середню кількість сонячних годин за день;</li>
-            <li>кількість днів;</li>
-            <li>коефіцієнт ефективності у відсотках;</li>
-            <li>вартість 1 кВт·год електроенергії.</li>
+            <li>Зчитати довжину басейну в метрах.</li>
+            <li>Зчитати ширину басейну в метрах.</li>
+            <li>Зчитати глибину басейну в метрах.</li>
+            <li>Зчитати продуктивність насоса в літрах за хвилину.</li>
+            <li>Зчитати вартість одного кубічного метра води.</li>
+            <li>Обчислити об'єм басейну в кубічних метрах.</li>
+            <li>Перевести об'єм води в літри.</li>
+            <li>Обчислити час наповнення басейну в хвилинах.</li>
+            <li>Обчислити вартість води.</li>
+            <li>Вивести чотири результати у зазначеному порядку.</li>
         </ul>
-        <p>Обчисли загальну вироблену електроенергію в кВт·год з урахуванням ефективності та суму заощаджених коштів.</p>
-        <p>Виведи спочатку кількість кВт·год, потім суму економії. Не використовуй розгалуження або цикли.</p>
+        <p><b>Порядок введення:</b> довжина, ширина, глибина, продуктивність насоса, ціна одного кубічного метра води.</p>
+        <p><b>Порядок виведення:</b> об'єм у кубічних метрах, об'єм у літрах, час наповнення в хвилинах, вартість води.</p>
+        <p>Пам'ятай: один кубічний метр дорівнює 1000 літрам.</p>
     `,
     tests: [
-        { input: "10\n450\n4\n30\n80\n4.32", expected: [432, 1866.24] },
-        { input: "8\n500\n3.5\n20\n75\n4", expected: [210, 840] },
-        { input: "12\n400\n5\n25\n90\n4.5", expected: [540, 2430] }
+        { input: "8\n4\n1.5\n600\n35", expected: [48, 48000, 80, 1680] },
+        { input: "10\n5\n2\n800\n32", expected: [100, 100000, 125, 3200] },
+        { input: "6\n3\n1.2\n400\n40", expected: [21.6, 21600, 54, 864] }
     ]
 },
+
 {
-    title: "Завдання 3. Фарбування кімнати",
+    title: "3. Сімейний бюджет",
     condition: `
-        <p><b>Умова.</b></p>
-        <p>Потрібно розрахувати площу стін кімнати, кількість фарби та її вартість. Площа вікон і дверей не фарбується.</p>
-        <p>Зчитай сім чисел:</p>
+        <p>Родина планує місячний бюджет. Потрібно визначити загальний дохід, суму обов'язкових витрат, заощадження та кошти, які залишаться після всіх запланованих витрат.</p>
+        <p>Відомі два місячні доходи родини, витрати на оренду житла, комунальні послуги, харчування, транспорт та відсоток доходу, який планують відкладати.</p>
+        <p><b>Завдання:</b></p>
         <ul>
-            <li>довжину кімнати;</li>
-            <li>ширину кімнати;</li>
-            <li>висоту кімнати;</li>
-            <li>загальну площу вікон;</li>
-            <li>загальну площу дверей;</li>
-            <li>площу, яку можна пофарбувати одним літром фарби, та ціну одного літра.</li>
+            <li>Зчитати перший місячний дохід.</li>
+            <li>Зчитати другий місячний дохід.</li>
+            <li>Зчитати витрати на оренду житла.</li>
+            <li>Зчитати витрати на комунальні послуги.</li>
+            <li>Зчитати витрати на харчування.</li>
+            <li>Зчитати витрати на транспорт.</li>
+            <li>Зчитати відсоток доходу, який родина планує відкладати.</li>
+            <li>Обчислити загальний дохід родини.</li>
+            <li>Обчислити загальну суму обов'язкових витрат.</li>
+            <li>Обчислити суму заощаджень.</li>
+            <li>Обчислити залишок коштів після витрат і заощаджень.</li>
+            <li>Вивести чотири результати у зазначеному порядку.</li>
         </ul>
-        <p>Оскільки останні два параметри — покривність фарби та її ціна — це окремі значення, введи загалом сім чисел.</p>
-        <p>Обчисли площу стін без вікон і дверей, потрібну кількість фарби в літрах та вартість фарби.</p>
-        <p>Виведи три результати в зазначеному порядку. Використовуй лише лінійні обчислення.</p>
+        <p><b>Порядок введення:</b> перший дохід, другий дохід, оренда, комунальні послуги, харчування, транспорт, відсоток заощаджень.</p>
+        <p><b>Порядок виведення:</b> загальний дохід, обов'язкові витрати, заощадження, залишок коштів.</p>
     `,
     tests: [
-        { input: "5\n4\n2.8\n3\n2\n8\n180", expected: [45.4, 5.675, 1021.5] },
-        { input: "6\n5\n3\n4\n2\n10\n200", expected: [60, 6, 1200] },
-        { input: "4\n3\n2.5\n2\n1\n7\n150", expected: [32, 4.5714285714, 685.71428571] }
+        { input: "18000\n12000\n8000\n2500\n6500\n1500\n20", expected: [30000, 18500, 6000, 5500] },
+        { input: "22000\n8000\n7000\n2000\n5000\n1000\n15", expected: [30000, 15000, 4500, 10500] },
+        { input: "15000\n10000\n6000\n1800\n4200\n1000\n10", expected: [25000, 13000, 2500, 9500] }
     ]
 },
+
 {
-    title: "Завдання 4. Розрахунок заробітної плати",
+    title: "4. Виробництво продукції",
     condition: `
-        <p><b>Умова.</b></p>
-        <p>Працівник має звичайні робочі години, понаднормові години з підвищеною оплатою та премію. Із загальної суми утримують податок.</p>
-        <p>Зчитай шість чисел:</p>
+        <p>Невелике підприємство виготовляє певну кількість однакових виробів. Потрібно визначити витрати на матеріали та оплату праці, собівартість одного виробу й загальний прибуток.</p>
+        <p>Відомі кількість виробів, витрата матеріалу на один виріб, ціна одного кілограма матеріалу, час виготовлення одного виробу, оплата праці за годину та ціна продажу одного виробу.</p>
+        <p><b>Завдання:</b></p>
         <ul>
-            <li>кількість звичайних робочих годин;</li>
-            <li>оплату за одну звичайну годину;</li>
-            <li>кількість понаднормових годин;</li>
-            <li>коефіцієнт оплати понаднормової години;</li>
-            <li>суму премії;</li>
-            <li>відсоток податку.</li>
+            <li>Зчитати кількість виробів.</li>
+            <li>Зчитати витрату матеріалу на один виріб у кілограмах.</li>
+            <li>Зчитати ціну одного кілограма матеріалу.</li>
+            <li>Зчитати час виготовлення одного виробу в годинах.</li>
+            <li>Зчитати оплату праці за одну годину.</li>
+            <li>Зчитати ціну продажу одного виробу.</li>
+            <li>Обчислити загальну вартість матеріалів для всієї партії.</li>
+            <li>Обчислити загальну оплату праці за виготовлення партії.</li>
+            <li>Обчислити собівартість одного виробу.</li>
+            <li>Обчислити загальний прибуток від продажу всієї партії.</li>
+            <li>Вивести чотири результати у зазначеному порядку.</li>
         </ul>
-        <p>Обчисли оплату за звичайні години, оплату за понаднормові години, загальну зарплату до оподаткування та суму після утримання податку.</p>
-        <p>Виведи чотири числові результати саме в такому порядку.</p>
+        <p><b>Порядок введення:</b> кількість виробів, матеріал на один виріб, ціна матеріалу за кілограм, час виготовлення одного виробу, оплата за годину, ціна продажу одного виробу.</p>
+        <p><b>Порядок виведення:</b> вартість матеріалів, оплата праці, собівартість одного виробу, загальний прибуток.</p>
     `,
     tests: [
-        { input: "160\n120\n10\n1.5\n800\n18", expected: [19200, 1800, 21800, 17876] },
-        { input: "150\n140\n8\n2\n500\n20", expected: [21000, 2240, 23740, 18992] },
-        { input: "100\n200\n5\n1.5\n1000\n15", expected: [20000, 1500, 22500, 19125] }
+        { input: "100\n2\n80\n0.5\n200\n500", expected: [16000, 10000, 260, 24000] },
+        { input: "50\n1.5\n120\n0.75\n180\n600", expected: [9000, 6750, 315, 14250] },
+        { input: "200\n0.8\n95\n0.4\n220\n300", expected: [15200, 17600, 164, 27200] }
     ]
 },
+
 {
-    title: "Завдання 5. Приготування розчину",
+    title: "5. Сонячна електростанція",
     condition: `
-        <p><b>Умова.</b></p>
-        <p>Для досліду потрібно приготувати розчин заданої маси та концентрації. Відомо масу готового розчину й потрібну масову частку речовини.</p>
-        <p>Зчитай чотири числа:</p>
+        <p>На даху будинку встановлено сонячні панелі. Потрібно розрахувати, скільки електроенергії вони вироблять за певний період, яка частина буде використана будинком, а яка залишиться надлишковою.</p>
+        <p>Відомі кількість панелей, потужність однієї панелі у ватах, середня кількість сонячних годин на день, кількість днів, відсоток електроенергії для власного споживання та тариф за один кіловат-годину.</p>
+        <p><b>Завдання:</b></p>
         <ul>
-            <li>загальну масу готового розчину в грамах;</li>
-            <li>потрібну концентрацію у відсотках;</li>
-            <li>масову частку речовини в наявному концентраті у відсотках;</li>
-            <li>ціну одного грама концентрату.</li>
+            <li>Зчитати кількість сонячних панелей.</li>
+            <li>Зчитати потужність однієї панелі у ватах.</li>
+            <li>Зчитати середню кількість сонячних годин на день.</li>
+            <li>Зчитати кількість днів розрахункового періоду.</li>
+            <li>Зчитати відсоток електроенергії для власного споживання.</li>
+            <li>Зчитати тариф за один кіловат-годину.</li>
+            <li>Обчислити загальну вироблену електроенергію в кіловат-годинах.</li>
+            <li>Обчислити кількість електроенергії для власного споживання.</li>
+            <li>Обчислити надлишок електроенергії.</li>
+            <li>Обчислити вартість електроенергії, яку будинок не повинен буде купувати з мережі.</li>
+            <li>Вивести чотири результати у зазначеному порядку.</li>
         </ul>
-        <p>Обчисли масу чистої речовини, потрібну масу концентрату та його вартість. Для цього масу чистої речовини поділи на масову частку концентрату, виражену десятковим дробом.</p>
-        <p>Виведи три результати в зазначеному порядку. У задачі не потрібно використовувати if або цикли.</p>
+        <p><b>Порядок введення:</b> кількість панелей, потужність однієї панелі, сонячні години на день, кількість днів, відсоток власного споживання, тариф.</p>
+        <p><b>Порядок виведення:</b> вироблена електроенергія, власне споживання, надлишок, вартість власного споживання.</p>
+        <p>Для переведення ватів у кіловати поділи потужність на 1000.</p>
     `,
     tests: [
-        { input: "1000\n12\n40\n0.5", expected: [120, 300, 150] },
-        { input: "500\n8\n20\n0.8", expected: [40, 200, 160] },
-        { input: "2500\n15\n50\n0.3", expected: [375, 750, 225] }
+        { input: "20\n450\n5\n30\n60\n4.32", expected: [1350, 810, 540, 3499.2] },
+        { input: "12\n500\n4\n25\n70\n4.32", expected: [600, 420, 180, 1814.4] },
+        { input: "16\n400\n6\n20\n50\n4.5", expected: [768, 384, 384, 1728] }
     ]
 },
+
 {
-    title: "Завдання 6. Повна вартість автомобільної подорожі",
+    title: "6. Доставка вантажу",
     condition: `
-        <p><b>Умова.</b></p>
-        <p>Потрібно спланувати автомобільну подорож. Врахуй витрати пального, платні дороги та проживання.</p>
-        <p>Зчитай сім чисел:</p>
+        <p>Транспортна компанія має доставити партію однакових коробок на певну відстань. Вартість перевезення залежить від загальної маси вантажу та відстані. Також передбачена додаткова надбавка і фіксована вартість пакування.</p>
+        <p><b>Завдання:</b></p>
         <ul>
-            <li>довжину маршруту в кілометрах;</li>
-            <li>витрату пального на 100 км;</li>
-            <li>ціну одного літра пального;</li>
-            <li>кількість платних ділянок дороги;</li>
-            <li>вартість проїзду однієї платної ділянки;</li>
-            <li>кількість ночей проживання;</li>
-            <li>вартість однієї ночі.</li>
+            <li>Зчитати кількість коробок.</li>
+            <li>Зчитати масу однієї коробки в кілограмах.</li>
+            <li>Зчитати відстань доставки в кілометрах.</li>
+            <li>Зчитати тариф за перевезення одного кілограма на один кілометр.</li>
+            <li>Зчитати відсоток додаткової надбавки.</li>
+            <li>Зчитати вартість пакування всієї партії.</li>
+            <li>Обчислити загальну масу вантажу.</li>
+            <li>Обчислити основну вартість перевезення.</li>
+            <li>Обчислити суму додаткової надбавки.</li>
+            <li>Обчислити загальну вартість доставки з урахуванням пакування.</li>
+            <li>Вивести чотири результати у зазначеному порядку.</li>
         </ul>
-        <p>Обчисли кількість пального, витрати на пальне, витрати на платні дороги, витрати на проживання та загальну вартість подорожі.</p>
-        <p>Виведи п'ять числових результатів саме в такому порядку.</p>
+        <p><b>Порядок введення:</b> кількість коробок, маса однієї коробки, відстань, тариф за кілограм на кілометр, відсоток надбавки, вартість пакування.</p>
+        <p><b>Порядок виведення:</b> загальна маса, основна вартість перевезення, надбавка, загальна вартість доставки.</p>
     `,
     tests: [
-        { input: "600\n8\n60\n3\n150\n2\n900", expected: [48, 2880, 450, 1800, 5130] },
-        { input: "450\n7\n58\n2\n120\n1\n750", expected: [31.5, 1827, 240, 750, 2817] },
-        { input: "800\n9\n55\n4\n100\n3\n800", expected: [72, 3960, 400, 2400, 6760] }
+        { input: "20\n15\n120\n0.08\n10\n500", expected: [300, 2880, 288, 3668] },
+        { input: "12\n25\n80\n0.06\n15\n350", expected: [300, 1440, 216, 2006] },
+        { input: "30\n8\n150\n0.05\n8\n600", expected: [240, 1800, 144, 2544] }
     ]
 },
+
 {
-    title: "Завдання 7. Розрахунок обсягу цифрового архіву",
+    title: "7. Будівництво тераси",
     condition: `
-        <p><b>Умова.</b></p>
-        <p>Потрібно оцінити обсяг цифрового архіву, у якому зберігаються фотографії та відеофайли.</p>
-        <p>Зчитай п'ять чисел:</p>
+        <p>Потрібно розрахувати вартість будівництва дерев'яної тераси прямокутної форми.</p>
+        <p>Відомі довжина та ширина тераси, відсоток додаткового матеріалу для запасу, ціна матеріалу за квадратний метр та вартість роботи за один квадратний метр.</p>
+        <p><b>Завдання:</b></p>
         <ul>
-            <li>кількість фотографій;</li>
-            <li>середній розмір однієї фотографії в мегабайтах;</li>
-            <li>кількість відеофайлів;</li>
-            <li>середній розмір одного відеофайлу в гігабайтах;</li>
-            <li>обсяг накопичувача в гігабайтах.</li>
+            <li>Зчитати довжину тераси в метрах.</li>
+            <li>Зчитати ширину тераси в метрах.</li>
+            <li>Зчитати відсоток додаткового матеріалу для запасу.</li>
+            <li>Зчитати ціну матеріалу за один квадратний метр.</li>
+            <li>Зчитати вартість роботи за один квадратний метр.</li>
+            <li>Обчислити площу тераси.</li>
+            <li>Обчислити площу матеріалу з урахуванням запасу.</li>
+            <li>Обчислити вартість необхідного матеріалу.</li>
+            <li>Обчислити вартість роботи.</li>
+            <li>Обчислити загальну вартість будівництва тераси.</li>
+            <li>Вивести п'ять результатів у зазначеному порядку.</li>
         </ul>
-        <p>Вважай, що 1 ГБ = 1024 МБ. Обчисли загальний обсяг фотографій у МБ, обсяг відео у МБ, загальний обсяг архіву у ГБ та вільне місце на накопичувачі у ГБ.</p>
-        <p>Виведи чотири результати в зазначеному порядку. Не використовуй цикли або розгалуження.</p>
+        <p><b>Порядок введення:</b> довжина, ширина, відсоток запасу, ціна матеріалу за квадратний метр, вартість роботи за квадратний метр.</p>
+        <p><b>Порядок виведення:</b> площа тераси, площа матеріалу із запасом, вартість матеріалу, вартість роботи, загальна вартість.</p>
     `,
     tests: [
-        { input: "1200\n4\n5\n2\n32", expected: [4800, 10240, 14.6875, 17.3125] },
-        { input: "800\n3\n4\n1.5\n20", expected: [2400, 6144, 8.34375, 11.65625] },
-        { input: "2000\n5\n3\n4\n40", expected: [10000, 12288, 21.765625, 18.234375] }
+        { input: "5.5\n3.2\n10\n450\n200", expected: [17.6, 19.36, 8712, 3520, 12232] },
+        { input: "6\n4\n8\n520\n180", expected: [24, 25.92, 13478.4, 4320, 17798.4] },
+        { input: "4.5\n3\n12\n390\n150", expected: [13.5, 15.12, 5896.8, 2025, 7921.8] }
     ]
 },
+
 {
-    title: "Завдання 8. Кошторис шкільного заходу",
+    title: "8. Фінансовий депозит",
     condition: `
-        <p><b>Умова.</b></p>
-        <p>Організатори шкільного заходу складають кошторис. Потрібно врахувати оренду приміщення, харчування учасників, друк матеріалів та резерв коштів.</p>
-        <p>Зчитай сім чисел:</p>
+        <p>Клієнт розміщує певну суму грошей на банківському депозиті. Потрібно розрахувати дохід за весь період, суму податку та кошти, які клієнт отримає після завершення депозиту.</p>
+        <p>Для цього завдання використовується проста схема нарахування відсотків: відсотки обчислюються від початкової суми за весь термін, без додавання нарахованих відсотків до основної суми.</p>
+        <p><b>Завдання:</b></p>
         <ul>
-            <li>вартість оренди приміщення;</li>
-            <li>кількість учасників;</li>
-            <li>вартість харчування для одного учасника;</li>
-            <li>кількість комплектів друкованих матеріалів;</li>
-            <li>вартість одного комплекту;</li>
-            <li>відсоток резерву від проміжної суми;</li>
-            <li>суму спонсорської допомоги.</li>
+            <li>Зчитати початкову суму депозиту.</li>
+            <li>Зчитати річну відсоткову ставку.</li>
+            <li>Зчитати термін депозиту в роках.</li>
+            <li>Зчитати відсоток податку з нарахованого доходу.</li>
+            <li>Обчислити загальний дохід за весь термін депозиту до оподаткування.</li>
+            <li>Обчислити суму податку.</li>
+            <li>Обчислити чистий дохід після сплати податку.</li>
+            <li>Обчислити кінцеву суму, яку отримає клієнт разом із початковим внеском.</li>
+            <li>Вивести чотири результати у зазначеному порядку.</li>
         </ul>
-        <p>Обчисли витрати на харчування, витрати на друк, проміжну суму, резерв коштів та остаточну суму, яку потрібно зібрати після врахування спонсорської допомоги.</p>
-        <p>Виведи п'ять числових результатів саме в такому порядку. Усі обчислення виконай послідовно, без умов і циклів.</p>
+        <p><b>Порядок введення:</b> початкова сума, річна ставка у відсотках, термін у роках, податок у відсотках.</p>
+        <p><b>Порядок виведення:</b> дохід до оподаткування, сума податку, чистий дохід, кінцева сума депозиту.</p>
     `,
     tests: [
-        { input: "3000\n80\n120\n80\n15\n10\n2000", expected: [9600, 1200, 13800, 1380, 13180] },
-        { input: "2500\n50\n100\n50\n20\n8\n1500", expected: [5000, 1000, 8500, 680, 7680] },
-        { input: "4000\n100\n90\n100\n12\n5\n3000", expected: [9000, 1200, 14200, 710, 11910] }
+        { input: "50000\n12\n2\n18", expected: [12000, 2160, 9840, 59840] },
+        { input: "80000\n10\n3\n19.5", expected: [24000, 4680, 19320, 99320] },
+        { input: "35000\n14\n1.5\n18", expected: [7350, 1323, 6027, 41027] }
     ]
 }
+
 ];
 
 let database = { profiles: {} };
@@ -676,8 +660,8 @@ let currentTask = 0;
 let pyodide = null;
 let pythonLoading = false;
 
-// Чи показується історія input() замість початкових даних
 let inputTranscriptShown = false;
+let activeRun = null;
 
 function makeStudentKey(surname, firstname, className) {
     return (
@@ -762,7 +746,6 @@ function login() {
     profile.firstname = firstname;
     profile.className = className;
 
-    // Додаємо службові поля профілям, створеним у попередній версії сторінки.
     if (!profile.attemptId) profile.attemptId = createAttemptId();
     if (!profile.startedAt) profile.startedAt = new Date().toISOString();
     if (!Array.isArray(profile.completed)) profile.completed = [];
@@ -791,6 +774,7 @@ function logout() {
         return;
     }
 
+    activeRun = null;
     saveCurrentCode();
     saveCurrentInput();
 
@@ -812,7 +796,6 @@ function logout() {
 }
 
 // НАДСИЛАННЯ ПОТОЧНОГО РЕЗУЛЬТАТУ ДО GOOGLE ТАБЛИЦІ
-// Використовується той самий ID спроби, тому нові рядки-дублікати не створюються.
 async function sendResultToSheet() {
     if (!currentProfileKey || !database.profiles[currentProfileKey]) return;
 
@@ -838,8 +821,6 @@ async function sendResultToSheet() {
     };
 
     try {
-        // URLSearchParams надсилає дані як form-urlencoded;
-        // Apps Script отримує JSON у параметрі e.parameter.data.
         const body = new URLSearchParams();
         body.append("data", JSON.stringify(data));
 
@@ -908,13 +889,16 @@ function saveCurrentInput() {
 function showTask(index) {
     if (index < 0 || index >= tasks.length) return;
 
+    activeRun = null;
+    document.getElementById("runBtn").disabled = false;
+    document.getElementById("checkBtn").disabled = false;
+
     if (currentProfileKey) {
         saveCurrentCode();
         saveCurrentInput();
     }
 
     inputTranscriptShown = false;
-
     currentTask = index;
 
     const profile = database.profiles[currentProfileKey];
@@ -1007,17 +991,67 @@ async function loadPython() {
     }
 }
 
-// ВИКОНАННЯ PYTHON
+// ВИКОНАННЯ PYTHON ДЛЯ АВТОМАТИЧНОЇ ПЕРЕВІРКИ
 async function executePython(code, inputs) {
     const py = await loadPython();
 
-    const values = inputs
-        .split(/\r?\n/)
-        .map(x => x.trim())
-        .filter(x => x !== "");
+    py.globals.set("__student_code", code);
+    py.globals.set("__input_values", JSON.stringify(
+        inputs.split(/\r?\n/).map(value => value.trim())
+    ));
+
+    const wrapper = `
+import sys
+import io
+import builtins
+import json
+
+__output_display = io.StringIO()
+__old_stdout = sys.stdout
+__old_input = builtins.input
+
+__values = json.loads(__input_values)
+__position = 0
+__error = ""
+
+def __custom_input(prompt=""):
+    global __position
+
+    if __position >= len(__values):
+        raise ValueError("Недостатньо вхідних даних для виконання програми.")
+
+    value = str(__values[__position])
+    __position += 1
+    return value
+
+sys.stdout = __output_display
+builtins.input = __custom_input
+
+try:
+    exec(compile(__student_code, "<student>", "exec"), {})
+except Exception as e:
+    __error = str(e)
+finally:
+    sys.stdout = __old_stdout
+    builtins.input = __old_input
+
+json.dumps({
+    "output": __output_display.getvalue(),
+    "actual": __output_display.getvalue(),
+    "error": __error
+}, ensure_ascii=False)
+`;
+
+    const result = await py.runPythonAsync(wrapper);
+    return JSON.parse(result);
+}
+
+// ПОКРОКОВЕ ВИКОНАННЯ PYTHON З ІНТЕРАКТИВНИМ input()
+async function executePythonStep(code, inputs) {
+    const py = await loadPython();
 
     py.globals.set("__student_code", code);
-    py.globals.set("__input_values", JSON.stringify(values));
+    py.globals.set("__input_values", JSON.stringify(inputs));
 
     const wrapper = `
 import sys
@@ -1034,20 +1068,22 @@ __old_input = builtins.input
 __values = json.loads(__input_values)
 __position = 0
 __error = ""
+__waiting = False
+__waiting_prompt = ""
+
+class __InputNeeded(Exception):
+    pass
 
 def __custom_input(prompt=""):
-    global __position
-
-    __input_display.write(str(prompt))
+    global __position, __waiting_prompt
 
     if __position >= len(__values):
-        raise Exception("Недостатньо вхідних даних. Перевір поле «Вхідні дані».")
+        __waiting_prompt = str(prompt)
+        raise __InputNeeded()
 
     value = str(__values[__position])
     __position += 1
-
-    __input_display.write(value + "\\n")
-
+    __input_display.write(str(prompt) + value + "\\n")
     return value
 
 sys.stdout = __output_display
@@ -1055,6 +1091,8 @@ builtins.input = __custom_input
 
 try:
     exec(compile(__student_code, "<student>", "exec"), {})
+except __InputNeeded:
+    __waiting = True
 except Exception as e:
     __error = str(e)
 finally:
@@ -1062,6 +1100,8 @@ finally:
     builtins.input = __old_input
 
 json.dumps({
+    "waiting": __waiting,
+    "prompt": __waiting_prompt,
     "input": __input_display.getvalue(),
     "output": __output_display.getvalue(),
     "actual": __output_display.getvalue(),
@@ -1071,6 +1111,72 @@ json.dumps({
 
     const result = await py.runPythonAsync(wrapper);
     return JSON.parse(result);
+}
+
+// ВІДОБРАЖЕННЯ НАСТУПНОГО КРОКУ ІНТЕРАКТИВНОЇ ПРОГРАМИ
+async function continueInteractiveRun() {
+    if (!activeRun) return;
+
+    const output = document.getElementById("outputData");
+    const inputArea = document.getElementById("inputData");
+    const status = document.getElementById("taskStatus");
+    const runBtn = document.getElementById("runBtn");
+    const checkBtn = document.getElementById("checkBtn");
+
+    runBtn.disabled = true;
+    checkBtn.disabled = true;
+    status.textContent = "Виконується програма...";
+    status.className = "status info";
+
+    try {
+        const result = await executePythonStep(activeRun.code, activeRun.values);
+
+        output.value = result.output;
+
+        if (result.waiting) {
+            activeRun.waiting = true;
+            activeRun.prompt = result.prompt;
+            activeRun.transcript = result.input;
+
+            inputArea.value = result.input + result.prompt;
+            inputTranscriptShown = true;
+
+            inputArea.focus();
+            inputArea.setSelectionRange(inputArea.value.length, inputArea.value.length);
+
+            status.textContent = "Введи значення після запрошення та натисни Enter.";
+            status.className = "status info";
+
+            runBtn.disabled = false;
+            checkBtn.disabled = false;
+            return;
+        }
+
+        inputArea.value = result.input;
+        inputTranscriptShown = true;
+
+        const profile = database.profiles[currentProfileKey];
+        profile.inputs[currentTask] = activeRun.values.join("\n");
+        saveDatabase();
+
+        activeRun = null;
+
+        if (result.error) {
+            status.textContent = "Помилка виконання: " + result.error;
+            status.className = "status bad";
+        } else {
+            status.textContent = "Програму виконано. Переглянь результат.";
+            status.className = "status good";
+        }
+    } catch (error) {
+        output.value = "";
+        activeRun = null;
+        status.textContent = "Не вдалося виконати програму: " + error.message;
+        status.className = "status bad";
+    }
+
+    runBtn.disabled = false;
+    checkBtn.disabled = false;
 }
 
 // ЗАПУСК ПРОГРАМИ
@@ -1086,49 +1192,50 @@ async function runCurrentCode() {
         return;
     }
 
-    const profile = database.profiles[currentProfileKey];
-
-    const inputs = inputTranscriptShown
-        ? (profile.inputs[currentTask] || "")
-        : inputArea.value;
-
     saveCurrentCode();
 
-    if (!inputTranscriptShown) {
-        saveCurrentInput();
-    }
+    const values = inputTranscriptShown
+        ? []
+        : inputArea.value
+            .split(/\r?\n/)
+            .map(x => x.trim())
+            .filter(x => x !== "");
 
-    document.getElementById("runBtn").disabled = true;
-    document.getElementById("checkBtn").disabled = true;
+    activeRun = {
+        code: code,
+        values: values,
+        waiting: false,
+        prompt: "",
+        transcript: ""
+    };
 
-    status.textContent = "Виконується програма...";
-    status.className = "status info";
+    inputArea.value = "";
+    output.value = "";
+    inputTranscriptShown = true;
 
-    try {
-        const result = await executePython(code, inputs);
-
-        inputArea.value = result.input;
-        inputTranscriptShown = true;
-
-        output.value = result.output;
-
-        if (result.error) {
-            status.textContent = "Помилка виконання: " + result.error;
-            status.className = "status bad";
-        } else {
-            status.textContent = "Програму виконано. Переглянь результат.";
-            status.className = "status good";
-        }
-
-    } catch (error) {
-        output.value = "";
-        status.textContent = "Не вдалося виконати програму: " + error.message;
-        status.className = "status bad";
-    }
-
-    document.getElementById("runBtn").disabled = false;
-    document.getElementById("checkBtn").disabled = false;
+    await continueInteractiveRun();
 }
+
+// Enter підтверджує поточне значення input() і запускає наступний крок.
+document.getElementById("inputData").addEventListener("keydown", async (event) => {
+    if (event.key !== "Enter" || !activeRun || !activeRun.waiting) return;
+
+    event.preventDefault();
+
+    const inputArea = document.getElementById("inputData");
+    const currentLineStart = inputArea.value.lastIndexOf("\n") + 1;
+    const typedStart = currentLineStart + activeRun.prompt.length;
+    const value = inputArea.value.slice(typedStart);
+
+    activeRun.values.push(value);
+    activeRun.waiting = false;
+
+    const profile = database.profiles[currentProfileKey];
+    profile.inputs[currentTask] = activeRun.values.join("\n");
+    saveDatabase();
+
+    await continueInteractiveRun();
+});
 
 function getNumbers(text) {
     const matches = text.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi);
@@ -1155,6 +1262,13 @@ function compareResults(actual, expected) {
 // АВТОМАТИЧНА ПЕРЕВІРКА
 async function checkTask() {
     const code = document.getElementById("codeEditor").value;
+
+    if (activeRun) {
+        document.getElementById("taskStatus").textContent =
+            "Спочатку заверши введення даних для запущеної програми.";
+        document.getElementById("taskStatus").className = "status info";
+        return;
+    }
 
     if (!code.trim()) {
         document.getElementById("taskStatus").textContent =
@@ -1235,6 +1349,8 @@ document.getElementById("codeEditor").addEventListener("input", () => {
 
 // АВТОЗБЕРЕЖЕННЯ ВХІДНИХ ДАНИХ
 document.getElementById("inputData").addEventListener("input", () => {
+    if (activeRun) return;
+
     if (inputTranscriptShown) {
         inputTranscriptShown = false;
     }
