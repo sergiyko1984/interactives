@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -165,34 +166,69 @@ button:disabled {
     gap: 8px;
 }
 
-.task-btn {
+.task-button {
     width: 100%;
     text-align: left;
-    background: #142d49;
+    background: #172f4a;
     color: #dcecff;
     border: 1px solid #294966;
 }
 
-.task-btn.active {
-    background: #1769a8;
+.task-button.active {
+    background: #176cb4;
     border-color: #65b5ff;
 }
 
-.task-btn.completed {
-    border-left: 4px solid #26bd83;
+.task-button.done {
+    border-left: 5px solid #26bd83;
 }
 
-.task-btn:disabled {
-    opacity: 0.65;
+.task-button small {
+    display: block;
+    margin-top: 5px;
+    color: #a9bdd4;
+    font-weight: normal;
 }
 
-.task-content {
-    min-width: 0;
+.student-info {
+    color: #a9bdd4;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.progress-track {
+    height: 10px;
+    background: #071426;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 10px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    background: #26bd83;
+    transition: width 0.3s;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.navigation button {
+    min-width: 140px;
 }
 
 .task-condition {
+    background: #0a1c31;
+    border-left: 4px solid #1685e5;
+    border-radius: 8px;
+    padding: 17px;
     line-height: 1.65;
-    color: #d6e5f5;
+    margin-bottom: 18px;
 }
 
 .task-condition p {
@@ -331,12 +367,12 @@ footer {
     <label for="surname">Прізвище</label>
     <input id="surname" type="text" placeholder="Введи прізвище">
 
-    <label for="firstName">Ім'я</label>
-    <input id="firstName" type="text" placeholder="Введи ім'я">
+    <label for="firstname">Ім’я</label>
+    <input id="firstname" type="text" placeholder="Введи ім’я">
 
-    <label for="studentClass">Клас</label>
-    <select id="studentClass">
-        <option value="">Оберіть клас</option>
+    <label for="className">Клас</label>
+    <select id="className">
+        <option value="">Обери клас</option>
         <option>9-Б</option>
         <option>10-У</option>
         <option>10-К</option>
@@ -353,117 +389,101 @@ footer {
         <option>10-Технології</option>
     </select>
 
-    <button class="primary" onclick="login()">Розпочати роботу</button>
+    <button class="primary" onclick="login()">Увійти до роботи</button>
+    <div id="loginMessage" class="status hidden"></div>
 </section>
 
 <!-- ОСНОВНА ЧАСТИНА -->
 <section id="mainScreen" class="hidden">
 
     <div class="card">
-        <div class="score">
-            Результат: <span id="score">0</span> / 12 балів
+        <div style="display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;align-items:center;">
+            <div>
+                <h3 style="margin-bottom:5px;">Особистий кабінет</h3>
+                <div id="studentInfo" class="student-info"></div>
+            </div>
+            <button class="danger" onclick="logout()">Вийти</button>
         </div>
 
-        <p class="small" id="studentInfo"></p>
-
-        <div style="background:#294966;height:10px;border-radius:10px;overflow:hidden;margin-top:12px;">
-            <div id="progressBar" style="height:100%;width:0%;background:#26bd83;transition:0.3s;"></div>
+        <div style="margin-top:15px;">
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+                <span class="small">Виконано завдань</span>
+                <span id="progressText" class="small">0 із 8</span>
+            </div>
+            <div class="progress-track">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <div class="score" id="scoreText">0 / 12 балів</div>
+            <div class="small">За кожне правильно виконане завдання — 1,5 бала.</div>
         </div>
-
-        <p class="small" id="progressText">Виконано 0 із 8 завдань</p>
     </div>
 
     <div class="main-layout">
 
-        <aside class="sidebar card">
-            <h3>Практичні завдання</h3>
-            <div class="task-list" id="taskList"></div>
-
-            <button class="secondary" onclick="logout()" style="margin-top:15px;width:100%;">
-                Вийти
-            </button>
+        <!-- ЛІВА КОЛОНКА -->
+        <aside class="card sidebar">
+            <h3>Завдання</h3>
+            <div id="taskList" class="task-list"></div>
         </aside>
 
-        <main class="card task-content">
+        <!-- РОБОЧА ОБЛАСТЬ -->
+        <main>
 
-            <h2 id="taskTitle"></h2>
-
-            <div id="taskCondition" class="task-condition"></div>
-
-            <div class="editor-section">
-                <h3>Редактор Python</h3>
-                <textarea id="codeEditor" spellcheck="false" placeholder="Введи програму Python..."></textarea>
+            <div class="navigation">
+                <button id="prevBtn" class="secondary" onclick="changeTask(-1)">← Попереднє</button>
+                <button id="nextBtn" class="primary" onclick="changeTask(1)">Наступне →</button>
             </div>
 
-            <div class="io-section">
+            <section class="card">
+                <h2 id="taskTitle">Завдання 1</h2>
 
-                <div>
-                    <h3>Вхідні дані</h3>
-                    <textarea id="inputData" placeholder="Введи дані для програми..."></textarea>
+                <div id="taskCondition" class="task-condition"></div>
+
+                <div class="editor-section">
+                    <h3>Редактор Python</h3>
+                    <textarea id="codeEditor" spellcheck="false" placeholder="Напиши тут свою програму..."></textarea>
+                    <div class="small">Напиши програму та натисни кнопку «Запустити програму».</div>
                 </div>
 
-                <div>
-                    <h3>Результат виконання</h3>
-                    <textarea id="outputData" class="output-area" readonly></textarea>
+                <div class="io-section">
+                    <div>
+                        <h3>ВВЕДЕННЯ ДАНИХ</h3>
+                        <textarea id="inputData" placeholder="Вводь кожне значення з нового рядка"></textarea>
+                        <div class="small">Введи значення для ручної перевірки програми. Кожне значення вводь з нового рядка. Якщо програма використовує input(), саме ці дані вона отримає під час запуску.</div>
+                    </div>
+
+                    <div>
+                        <h3>Результат виконання</h3>
+                        <textarea id="outputData" class="output-area" readonly placeholder="Тут з’явиться результат роботи програми..."></textarea>
+                    </div>
                 </div>
 
-            </div>
+                <div class="action-row">
+                    <button class="success" id="runBtn" onclick="runCurrentCode()">▶ Запустити програму</button>
+                    <button class="primary" id="checkBtn" onclick="checkTask()">✓ Перевірити завдання</button>
+                    <button class="secondary" onclick="clearOutput()">Очистити результат</button>
+                </div>
 
-            <div class="action-row">
-                <button class="primary" id="runBtn" onclick="runCode()">▶ Запустити</button>
-                <button class="success" id="checkBtn" onclick="checkTask()">✓ Перевірити</button>
-                <button class="secondary" onclick="clearCode()">Очистити код</button>
-                <button class="secondary" onclick="previousTask()">← Попереднє</button>
-                <button class="secondary" onclick="nextTask()">Наступне →</button>
-            </div>
-
-            <div id="status" class="status info">
-                Напиши програму та натисни «Запустити».
-            </div>
+                <div id="taskStatus" class="status info">
+                    Виконай завдання та перевір свою програму.
+                </div>
+            </section>
 
         </main>
-
     </div>
-
 </section>
 
 <footer>
-    Інтерактивні матеріали з інформатики
+    Інтерактивні навчальні матеріали · Python
 </footer>
-
 </div>
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
 
 <script>
-
-// ==========================================
-// НАЛАШТУВАННЯ
-// ==========================================
-
+const STORAGE_KEY = "zavdanya1_linear_python_v3";
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
 const EXERCISE_NAME = "Python Lab 3 — Лінійні алгоритми";
-
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
-
-// Окреме сховище саме для Lab 2. Не використовуємо ключ Lab 1,
-// щоб дані двох практичних робіт не змішувалися.
-const STORAGE_KEY = "zavdanyaLin2_linear_python_v5";
-const PREVIOUS_STORAGE_KEY = "zavdanyaLin2_linear_python_v4";
-
-let pyodide = null;
-let currentTask = 0;
-let currentProfileKey = "";
-let database = {
-    profiles: {}
-};
-
-let inputTranscriptShown = false;
-let isBusy = false;
-
-
-// ==========================================
-// ЗАВДАННЯ
-// ==========================================
 
 const tasks = [
 
@@ -654,197 +674,263 @@ const tasks = [
 
 ];
 
+let database = { profiles: {} };
+let currentProfileKey = null;
+let currentTask = 0;
+let pyodide = null;
+let pythonLoading = false;
 
-// ==========================================
-// РОБОТА З БАЗОЮ ДАНИХ
-// ==========================================
+// Чи показується історія input() замість початкових даних
+let inputTranscriptShown = false;
+let activeRun = null;
+
+function makeStudentKey(surname, firstname, className) {
+    return (
+        surname.trim().toLowerCase() + "|" +
+        firstname.trim().toLowerCase() + "|" +
+        className.trim().toLowerCase()
+    );
+}
+
+function createAttemptId() {
+    if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+    }
+    return "attempt-" + Date.now() + "-" + Math.random().toString(16).slice(2);
+}
+
+function createProfile(surname, firstname, className) {
+    return {
+        surname,
+        firstname,
+        className,
+        codes: {},
+        inputs: {},
+        completed: [],
+        currentTask: 0,
+        attemptId: createAttemptId(),
+        startedAt: new Date().toISOString(),
+        lastVisit: new Date().toISOString()
+    };
+}
 
 function loadDatabase() {
     try {
-        // Переносимо лише попередню версію Lab 2.
-        // Дані Lab 1 ніколи не використовуються на цій сторінці.
-        let saved = localStorage.getItem(STORAGE_KEY);
-
-        if (!saved) {
-            saved = localStorage.getItem(PREVIOUS_STORAGE_KEY);
-        }
+        const saved = localStorage.getItem(STORAGE_KEY);
 
         if (saved) {
             database = JSON.parse(saved);
         }
 
-        if (!database || !database.profiles || typeof database.profiles !== "object") {
+        if (!database.profiles) {
             database = { profiles: {} };
         }
-
-        Object.values(database.profiles).forEach(profile => {
-            if (!Array.isArray(profile.completed)) profile.completed = [];
-            if (!profile.codes || typeof profile.codes !== "object" || Array.isArray(profile.codes)) profile.codes = {};
-            if (!profile.inputs || typeof profile.inputs !== "object" || Array.isArray(profile.inputs)) profile.inputs = {};
-            if (!profile.attemptId) profile.attemptId = createAttemptId();
-            if (!profile.startedAt) profile.startedAt = new Date().toISOString();
-            if (!Number.isInteger(Number(profile.currentTask))) profile.currentTask = 0;
-        });
-
-        saveDatabase();
-
-    } catch (error) {
-        console.error("Помилка завантаження локальних даних:", error);
+    } catch (e) {
         database = { profiles: {} };
     }
 }
 
-function createAttemptId() {
-    return "LIN2-" + Date.now() + "-" +
-        Math.random().toString(36).substring(2, 8);
-}
 function saveDatabase() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(database));
-}
-
-
-// ==========================================
-// РЕЄСТРАЦІЯ
-// ==========================================
-
-function login() {
-
-    const surname = document.getElementById("surname").value.trim();
-    const firstName = document.getElementById("firstName").value.trim();
-    const studentClass = document.getElementById("studentClass").value;
-
-    if (!surname || !firstName || !studentClass) {
-        alert("Заповни всі поля!");
+    if (!currentProfileKey || !database.profiles[currentProfileKey]) {
         return;
     }
 
-    currentProfileKey = (
-        surname + "_" + firstName + "_" + studentClass
-    ).toLowerCase();
+    database.profiles[currentProfileKey].lastVisit =
+        new Date().toISOString();
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(database));
+}
+
+function login() {
+    const surname = document.getElementById("surname").value.trim();
+    const firstname = document.getElementById("firstname").value.trim();
+    const className = document.getElementById("className").value;
+
+    const message = document.getElementById("loginMessage");
+
+    if (!surname || !firstname || !className) {
+        message.textContent = "Заповни всі поля реєстрації.";
+        message.className = "status bad";
+        return;
+    }
+
+    currentProfileKey = makeStudentKey(surname, firstname, className);
 
     if (!database.profiles[currentProfileKey]) {
-        database.profiles[currentProfileKey] = {
-            surname,
-            firstName,
-            studentClass,
-            completed: [],
-            codes: {},
-            inputs: {},
-            currentTask: 0,
-            attemptId: createAttemptId(),
-            startedAt: new Date().toISOString()
-        };
+        database.profiles[currentProfileKey] =
+            createProfile(surname, firstname, className);
     }
 
     const profile = database.profiles[currentProfileKey];
 
-    // Нормалізація профілів, створених у попередніх версіях.
     profile.surname = surname;
-    profile.firstName = firstName;
-    profile.studentClass = studentClass;
-    if (!Array.isArray(profile.completed)) profile.completed = [];
-    if (!profile.codes || typeof profile.codes !== "object" || Array.isArray(profile.codes)) profile.codes = {};
-    if (!profile.inputs || typeof profile.inputs !== "object" || Array.isArray(profile.inputs)) profile.inputs = {};
+    profile.firstname = firstname;
+    profile.className = className;
+
+    // Додаємо службові поля профілям, створеним у попередній версії сторінки.
     if (!profile.attemptId) profile.attemptId = createAttemptId();
     if (!profile.startedAt) profile.startedAt = new Date().toISOString();
+    if (!Array.isArray(profile.completed)) profile.completed = [];
+    if (!profile.codes) profile.codes = {};
+    if (!profile.inputs) profile.inputs = {};
 
-    currentTask = Math.min(Math.max(Number(profile.currentTask) || 0, 0), tasks.length - 1);
+    currentTask = Number(profile.currentTask) || 0;
+
     inputTranscriptShown = false;
-
-    saveDatabase();
 
     document.getElementById("loginScreen").classList.add("hidden");
     document.getElementById("mainScreen").classList.remove("hidden");
 
     document.getElementById("studentInfo").textContent =
-        surname + " " + firstName + " · " + studentClass;
+        surname + " " + firstname + " · " + className;
 
     renderTaskList();
     showTask(currentTask);
     updateProgress();
-
-    // Створюємо/оновлюємо запис учня в журналі на початку роботи.
+    saveDatabase();
     sendResultToSheet();
 }
 
-// ==========================================
-// ВИХІД
-// ==========================================
+function logout() {
+    if (!confirm("Вийти з особистого кабінету? Прогрес буде збережено.")) {
+        return;
+    }
 
-async function logout() {
-
-    if (isBusy) return;
-
+    activeRun = null;
     saveCurrentCode();
     saveCurrentInput();
 
     const profile = database.profiles[currentProfileKey];
-    if (profile) profile.currentTask = currentTask;
+    profile.currentTask = currentTask;
 
     saveDatabase();
-    await sendResultToSheet();
+    sendResultToSheet();
 
-    currentProfileKey = "";
-    currentTask = 0;
+    currentProfileKey = null;
+    inputTranscriptShown = false;
 
     document.getElementById("mainScreen").classList.add("hidden");
     document.getElementById("loginScreen").classList.remove("hidden");
+
+    document.getElementById("surname").value = "";
+    document.getElementById("firstname").value = "";
+    document.getElementById("className").value = "";
 }
 
-// ==========================================
-// СПИСОК ЗАВДАНЬ
-// ==========================================
-
-function renderTaskList() {
-
-    const list = document.getElementById("taskList");
-    list.innerHTML = "";
+// НАДСИЛАННЯ ПОТОЧНОГО РЕЗУЛЬТАТУ ДО GOOGLE ТАБЛИЦІ
+// Використовується той самий ID спроби, тому нові рядки-дублікати не створюються.
+async function sendResultToSheet() {
+    if (!currentProfileKey || !database.profiles[currentProfileKey]) return;
 
     const profile = database.profiles[currentProfileKey];
+    const completed = profile.completed.length;
+    const maxPoints = 12;
+    const points = completed * 1.5;
+    const startedAt = Date.parse(profile.startedAt || new Date().toISOString());
+    const duration = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+
+    const data = {
+        surname: profile.surname,
+        firstName: profile.firstname,
+        studentClass: profile.className,
+        exercise: EXERCISE_NAME,
+        completed: completed,
+        total: tasks.length,
+        points: points,
+        maxPoints: maxPoints,
+        duration: duration,
+        attemptId: profile.attemptId,
+        status: completed === tasks.length ? "Завершено" : "У процесі"
+    };
+
+    try {
+        // URLSearchParams надсилає дані як form-urlencoded;
+        // Apps Script отримує JSON у параметрі e.parameter.data.
+        const body = new URLSearchParams();
+        body.append("data", JSON.stringify(data));
+
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            body: body
+        });
+    } catch (error) {
+        console.warn("Не вдалося надіслати результат до Google Таблиці:", error);
+    }
+}
+
+function renderTaskList() {
+    const list = document.getElementById("taskList");
+    const profile = database.profiles[currentProfileKey];
+
+    list.innerHTML = "";
 
     tasks.forEach((task, index) => {
-
         const button = document.createElement("button");
 
-        button.className = "task-btn";
+        button.className = "task-button";
 
         if (index === currentTask) {
             button.classList.add("active");
         }
 
         if (profile.completed.includes(index)) {
-            button.classList.add("completed");
+            button.classList.add("done");
         }
 
-        button.textContent =
-            (profile.completed.includes(index) ? "✓ " : "") +
-            task.title;
+        button.innerHTML =
+            "Завдання " + (index + 1) +
+            (profile.completed.includes(index) ? " ✓" : "") +
+            "<small>1,5 бала</small>";
 
-        button.onclick = () => {
-            if (isBusy) return;
-            saveCurrentCode();
-            saveCurrentInput();
-            currentTask = index;
-            profile.currentTask = currentTask;
-            saveDatabase();
-            showTask(currentTask);
-            renderTaskList();
-        };
+        button.onclick = () => showTask(index);
 
         list.appendChild(button);
-
     });
-
 }
 
-
-// ==========================================
-// ПОКАЗ ЗАВДАННЯ
-// ==========================================
-
-function showTask(index) {
+function saveCurrentCode() {
+    if (!currentProfileKey) return;
 
     const profile = database.profiles[currentProfileKey];
+
+    profile.codes[currentTask] =
+        document.getElementById("codeEditor").value;
+
+    saveDatabase();
+}
+
+function saveCurrentInput() {
+    if (!currentProfileKey || inputTranscriptShown) return;
+
+    const profile = database.profiles[currentProfileKey];
+
+    profile.inputs[currentTask] =
+        document.getElementById("inputData").value;
+
+    saveDatabase();
+}
+
+function showTask(index) {
+    if (index < 0 || index >= tasks.length) return;
+
+    // Перериваємо незавершене інтерактивне введення під час переходу до іншого завдання.
+    activeRun = null;
+    document.getElementById("runBtn").disabled = false;
+    document.getElementById("checkBtn").disabled = false;
+
+    if (currentProfileKey) {
+        saveCurrentCode();
+        saveCurrentInput();
+    }
+
+    inputTranscriptShown = false;
+
+    currentTask = index;
+
+    const profile = database.profiles[currentProfileKey];
+
+    profile.currentTask = currentTask;
 
     document.getElementById("taskTitle").textContent =
         tasks[index].title;
@@ -860,335 +946,387 @@ function showTask(index) {
 
     document.getElementById("outputData").value = "";
 
-    document.getElementById("status").textContent =
-        "Напиши програму та натисни «Запустити».";
+    document.getElementById("taskStatus").textContent =
+        profile.completed.includes(index)
+            ? "Це завдання вже зараховано. Можеш переглянути або змінити свій код."
+            : "Виконай завдання та перевір свою програму.";
 
-    document.getElementById("status").className = "status info";
+    document.getElementById("taskStatus").className =
+        "status info";
 
-    inputTranscriptShown = false;
+    document.getElementById("prevBtn").disabled = index === 0;
+    document.getElementById("nextBtn").disabled = index === tasks.length - 1;
 
+    renderTaskList();
+    saveDatabase();
 }
 
+function changeTask(direction) {
+    const next = currentTask + direction;
 
-// ==========================================
-// ЗБЕРЕЖЕННЯ КОДУ
-// ==========================================
+    if (next >= 0 && next < tasks.length) {
+        showTask(next);
+    }
+}
 
-function saveCurrentCode() {
-
+function updateProgress() {
     if (!currentProfileKey) return;
 
     const profile = database.profiles[currentProfileKey];
+    const completed = profile.completed.length;
+    const score = completed * 1.5;
 
-    if (!profile) return;
+    document.getElementById("progressText").textContent =
+        completed + " із 8";
 
-    profile.codes[currentTask] =
-        document.getElementById("codeEditor").value;
-    profile.currentTask = currentTask;
+    document.getElementById("progressFill").style.width =
+        (completed / 8 * 100) + "%";
 
-    saveDatabase();
+    document.getElementById("scoreText").textContent =
+        score.toLocaleString("uk-UA") + " / 12 балів";
 
+    renderTaskList();
 }
 
-
-// ==========================================
-// ЗБЕРЕЖЕННЯ ВХІДНИХ ДАНИХ
-// ==========================================
-
-function saveCurrentInput() {
-
-    if (!currentProfileKey) return;
-
-    const profile = database.profiles[currentProfileKey];
-
-    if (!profile) return;
-
-    profile.inputs[currentTask] =
-        document.getElementById("inputData").value;
-    profile.currentTask = currentTask;
-
-    saveDatabase();
-
-}
-
-
-// ==========================================
-// ПЕРЕХІД МІЖ ЗАВДАННЯМИ
-// ==========================================
-
-function nextTask() {
-
-    if (isBusy) return;
-
-    if (currentTask < tasks.length - 1) {
-
-        saveCurrentCode();
-        saveCurrentInput();
-
-        currentTask++;
-        database.profiles[currentProfileKey].currentTask = currentTask;
-        saveDatabase();
-
-        showTask(currentTask);
-        renderTaskList();
-
-    }
-
-}
-
-function previousTask() {
-
-    if (isBusy) return;
-
-    if (currentTask > 0) {
-
-        saveCurrentCode();
-        saveCurrentInput();
-
-        currentTask--;
-        database.profiles[currentProfileKey].currentTask = currentTask;
-        saveDatabase();
-
-        showTask(currentTask);
-        renderTaskList();
-
-    }
-
-}
-
-
-// ==========================================
-// ОЧИЩЕННЯ КОДУ
-// ==========================================
-
-function clearCode() {
-
-    document.getElementById("codeEditor").value = "";
-
-    saveCurrentCode();
-
+function clearOutput() {
     document.getElementById("outputData").value = "";
-
-    document.getElementById("status").textContent =
-        "Редактор очищено.";
-
-    document.getElementById("status").className = "status info";
-
 }
 
+async function loadPython() {
+    if (pyodide) return pyodide;
 
-// ==========================================
-// ЗАПУСК PYTHON
-// ==========================================
+    if (pythonLoading) {
+        while (pythonLoading && !pyodide) {
+            await new Promise(resolve => setTimeout(resolve, 200));
+        }
 
-async function getPyodide() {
-
-    if (!pyodide) {
-
-        document.getElementById("status").textContent =
-            "Завантаження Python...";
-
-        pyodide = await loadPyodide();
-
+        if (pyodide) return pyodide;
     }
 
-    return pyodide;
+    pythonLoading = true;
 
-}
-
-
-async function executePython(code, input) {
-
-    const py = await getPyodide();
-
-    let output = "";
-
-    const inputLines = input.split("\n");
-    let inputIndex = 0;
-
-    py.setStdout({
-        batched: (text) => {
-            output += text + "\n";
-        }
-    });
-
-    py.setStdin({
-        stdin: () => {
-            if (inputIndex < inputLines.length) {
-                return inputLines[inputIndex++];
-            }
-
-            return "";
-        }
-    });
+    document.getElementById("taskStatus").textContent =
+        "Завантаження Python. Зачекай, будь ласка...";
 
     try {
-
-        await py.runPythonAsync(code);
-
-        return {
-            actual: output,
-            error: null
-        };
-
+        pyodide = await loadPyodide();
+        pythonLoading = false;
+        return pyodide;
     } catch (error) {
-
-        return {
-            actual: output,
-            error: error.message
-        };
-
+        pythonLoading = false;
+        throw error;
     }
-
 }
 
+// ВИКОНАННЯ PYTHON ДЛЯ АВТОМАТИЧНОЇ ПЕРЕВІРКИ
+async function executePython(code, inputs) {
+    const py = await loadPython();
 
-// ==========================================
+    py.globals.set("__student_code", code);
+    py.globals.set("__input_values", JSON.stringify(
+        inputs.split(/\r?\n/).map(value => value.trim())
+    ));
+
+    const wrapper = `
+import sys
+import io
+import builtins
+import json
+
+__output_display = io.StringIO()
+__old_stdout = sys.stdout
+__old_input = builtins.input
+
+__values = json.loads(__input_values)
+__position = 0
+__error = ""
+
+def __custom_input(prompt=""):
+    global __position
+
+    if __position >= len(__values):
+        raise ValueError("Недостатньо вхідних даних для виконання програми.")
+
+    value = str(__values[__position])
+    __position += 1
+    return value
+
+sys.stdout = __output_display
+builtins.input = __custom_input
+
+try:
+    exec(compile(__student_code, "<student>", "exec"), {})
+except Exception as e:
+    __error = str(e)
+finally:
+    sys.stdout = __old_stdout
+    builtins.input = __old_input
+
+json.dumps({
+    "output": __output_display.getvalue(),
+    "actual": __output_display.getvalue(),
+    "error": __error
+}, ensure_ascii=False)
+`;
+
+    const result = await py.runPythonAsync(wrapper);
+    return JSON.parse(result);
+}
+
+// ПОКРОКОВЕ ВИКОНАННЯ PYTHON З ІНТЕРАКТИВНИМ input()
+async function executePythonStep(code, inputs) {
+    const py = await loadPython();
+
+    py.globals.set("__student_code", code);
+    py.globals.set("__input_values", JSON.stringify(inputs));
+
+    const wrapper = `
+import sys
+import io
+import builtins
+import json
+
+__input_display = io.StringIO()
+__output_display = io.StringIO()
+
+__old_stdout = sys.stdout
+__old_input = builtins.input
+
+__values = json.loads(__input_values)
+__position = 0
+__error = ""
+__waiting = False
+__waiting_prompt = ""
+
+class __InputNeeded(Exception):
+    pass
+
+def __custom_input(prompt=""):
+    global __position, __waiting_prompt
+
+    if __position >= len(__values):
+        __waiting_prompt = str(prompt)
+        raise __InputNeeded()
+
+    value = str(__values[__position])
+    __position += 1
+    __input_display.write(str(prompt) + value + "\\n")
+    return value
+
+sys.stdout = __output_display
+builtins.input = __custom_input
+
+try:
+    exec(compile(__student_code, "<student>", "exec"), {})
+except __InputNeeded:
+    __waiting = True
+except Exception as e:
+    __error = str(e)
+finally:
+    sys.stdout = __old_stdout
+    builtins.input = __old_input
+
+json.dumps({
+    "waiting": __waiting,
+    "prompt": __waiting_prompt,
+    "input": __input_display.getvalue(),
+    "output": __output_display.getvalue(),
+    "actual": __output_display.getvalue(),
+    "error": __error
+}, ensure_ascii=False)
+`;
+
+    const result = await py.runPythonAsync(wrapper);
+    return JSON.parse(result);
+}
+
+// ВІДОБРАЖЕННЯ НАСТУПНОГО КРОКУ ІНТЕРАКТИВНОЇ ПРОГРАМИ
+async function continueInteractiveRun() {
+    if (!activeRun) return;
+
+    const output = document.getElementById("outputData");
+    const inputArea = document.getElementById("inputData");
+    const status = document.getElementById("taskStatus");
+    const runBtn = document.getElementById("runBtn");
+    const checkBtn = document.getElementById("checkBtn");
+
+    runBtn.disabled = true;
+    checkBtn.disabled = true;
+    status.textContent = "Виконується програма...";
+    status.className = "status info";
+
+    try {
+        const result = await executePythonStep(activeRun.code, activeRun.values);
+
+        output.value = result.output;
+
+        if (result.waiting) {
+            activeRun.waiting = true;
+            activeRun.prompt = result.prompt;
+            activeRun.transcript = result.input;
+
+            inputArea.value = result.input + result.prompt;
+            inputTranscriptShown = true;
+
+            inputArea.focus();
+            inputArea.setSelectionRange(inputArea.value.length, inputArea.value.length);
+
+            status.textContent = "Введи значення після запрошення та натисни Enter.";
+            status.className = "status info";
+
+            runBtn.disabled = false;
+            checkBtn.disabled = false;
+            return;
+        }
+
+        inputArea.value = result.input;
+        inputTranscriptShown = true;
+
+        const profile = database.profiles[currentProfileKey];
+        profile.inputs[currentTask] = activeRun.values.join("\n");
+        saveDatabase();
+
+        activeRun = null;
+
+        if (result.error) {
+            status.textContent = "Помилка виконання: " + result.error;
+            status.className = "status bad";
+        } else {
+            status.textContent = "Програму виконано. Переглянь результат.";
+            status.className = "status good";
+        }
+    } catch (error) {
+        output.value = "";
+        activeRun = null;
+        status.textContent = "Не вдалося виконати програму: " + error.message;
+        status.className = "status bad";
+    }
+
+    runBtn.disabled = false;
+    checkBtn.disabled = false;
+}
+
 // ЗАПУСК ПРОГРАМИ
-// ==========================================
-
-async function runCode() {
-
-    if (isBusy) return;
-
+async function runCurrentCode() {
     const code = document.getElementById("codeEditor").value;
-    const input = document.getElementById("inputData").value;
+    const output = document.getElementById("outputData");
+    const inputArea = document.getElementById("inputData");
+    const status = document.getElementById("taskStatus");
 
     if (!code.trim()) {
-
-        alert("Спочатку напиши програму!");
+        status.textContent = "Спочатку напиши програму в редакторі Python.";
+        status.className = "status bad";
         return;
-
     }
 
     saveCurrentCode();
-    saveCurrentInput();
 
-    isBusy = true;
-    document.getElementById("runBtn").disabled = true;
-    document.getElementById("checkBtn").disabled = true;
+    // Якщо учень заздалегідь записав дані, вони також підтримуються.
+    // Якщо поле порожнє, програма попросить кожне значення окремо.
+    const values = inputTranscriptShown
+        ? []
+        : inputArea.value
+            .split(/\r?\n/)
+            .map(x => x.trim())
+            .filter(x => x !== "");
 
-    document.getElementById("status").textContent =
-        "Виконання програми...";
+    activeRun = {
+        code: code,
+        values: values,
+        waiting: false,
+        prompt: "",
+        transcript: ""
+    };
 
-    document.getElementById("status").className = "status info";
+    inputArea.value = "";
+    output.value = "";
+    inputTranscriptShown = true;
 
-    const result = await executePython(code, input);
-
-    if (result.error) {
-
-        document.getElementById("outputData").value =
-            result.actual + "\n" + result.error;
-
-        document.getElementById("status").textContent =
-            "Під час виконання програми виникла помилка.";
-
-        document.getElementById("status").className = "status bad";
-
-    } else {
-
-        document.getElementById("outputData").value =
-            result.actual;
-
-        document.getElementById("status").textContent =
-            "Програму виконано. Перевір результат.";
-
-        document.getElementById("status").className = "status good";
-
-    }
-
-    document.getElementById("runBtn").disabled = false;
-    document.getElementById("checkBtn").disabled = false;
-    isBusy = false;
-
+    await continueInteractiveRun();
 }
 
+// Enter підтверджує поточне значення input() і запускає наступний крок.
+document.getElementById("inputData").addEventListener("keydown", async (event) => {
+    if (event.key !== "Enter" || !activeRun || !activeRun.waiting) return;
 
-// ==========================================
-// ОТРИМАННЯ ЧИСЕЛ ІЗ РЕЗУЛЬТАТУ
-// ==========================================
+    event.preventDefault();
+
+    const inputArea = document.getElementById("inputData");
+    const currentLineStart = inputArea.value.lastIndexOf("\n") + 1;
+    const typedStart = currentLineStart + activeRun.prompt.length;
+    const value = inputArea.value.slice(typedStart);
+
+    activeRun.values.push(value);
+    activeRun.waiting = false;
+
+    const profile = database.profiles[currentProfileKey];
+    profile.inputs[currentTask] = activeRun.values.join("\n");
+    saveDatabase();
+
+    await continueInteractiveRun();
+});
 
 function getNumbers(text) {
-
-    const matches = text.match(
-        /[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi
-    );
+    const matches = text.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi);
 
     if (!matches) return [];
 
-    return matches.map(Number);
-
+    return matches.map(Number).filter(Number.isFinite);
 }
 
-
-// ==========================================
-// ПОРІВНЯННЯ РЕЗУЛЬТАТІВ
-// ==========================================
-
 function compareResults(actual, expected) {
-
     if (actual.length !== expected.length) {
         return false;
     }
 
     for (let i = 0; i < expected.length; i++) {
-
         if (Math.abs(actual[i] - expected[i]) > 0.0001) {
             return false;
         }
-
     }
 
     return true;
-
 }
 
-
-// ==========================================
-// ПЕРЕВІРКА ЗАВДАННЯ
-// ==========================================
-
+// АВТОМАТИЧНА ПЕРЕВІРКА
 async function checkTask() {
-
-    if (isBusy) return;
-
-    const taskIndex = currentTask;
-    const profileKey = currentProfileKey;
     const code = document.getElementById("codeEditor").value;
 
-    if (!code.trim()) {
-
-        alert("Спочатку напиши програму!");
+    if (activeRun) {
+        document.getElementById("taskStatus").textContent =
+            "Спочатку заверши введення даних для запущеної програми.";
+        document.getElementById("taskStatus").className = "status info";
         return;
+    }
 
+    if (!code.trim()) {
+        document.getElementById("taskStatus").textContent =
+            "Спочатку напиши програму.";
+        document.getElementById("taskStatus").className = "status bad";
+        return;
     }
 
     saveCurrentCode();
     saveCurrentInput();
 
-    isBusy = true;
+    const status = document.getElementById("taskStatus");
+
     document.getElementById("runBtn").disabled = true;
     document.getElementById("checkBtn").disabled = true;
 
-    document.getElementById("status").textContent =
-        "Перевірка завдання...";
-
-    document.getElementById("status").className = "status info";
+    status.textContent = "Перевірка програми на трьох тестах...";
+    status.className = "status info";
 
     let passed = 0;
     let errorMessage = "";
 
     try {
-
-        for (const test of tasks[taskIndex].tests) {
-
+        for (const test of tasks[currentTask].tests) {
             const result = await executePython(code, test.input);
 
             if (result.error) {
-
                 errorMessage = result.error;
                 break;
-
             }
 
             const numbers = getNumbers(result.actual);
@@ -1196,189 +1334,69 @@ async function checkTask() {
             if (compareResults(numbers, test.expected)) {
                 passed++;
             }
-
         }
 
         if (passed === 3) {
+            const profile = database.profiles[currentProfileKey];
 
-            const profile = database.profiles[profileKey];
-
-            if (!profile.completed.includes(taskIndex)) {
-
-                profile.completed.push(taskIndex);
+            if (!profile.completed.includes(currentTask)) {
+                profile.completed.push(currentTask);
                 profile.completed.sort((a, b) => a - b);
-
             }
 
-            document.getElementById("status").textContent =
+            status.textContent =
                 "Чудово! Усі 3 тести пройдено. Завдання зараховано — 1,5 бала.";
 
-            document.getElementById("status").className = "status good";
+            status.className = "status good";
 
+            updateProgress();
             saveDatabase();
-            if (profileKey === currentProfileKey) {
-                updateProgress();
-                renderTaskList();
-                await sendResultToSheet();
-            } else {
-                await sendResultForProfile(profileKey);
-            }
-
+            sendResultToSheet();
         } else {
-
-            document.getElementById("status").textContent =
+            status.textContent =
                 "Пройдено тестів: " + passed + " із 3.\n" +
                 (errorMessage
                     ? "Помилка у програмі: " + errorMessage
                     : "Перевір формули, порядок виведення та результати програми.");
 
-            document.getElementById("status").className = "status bad";
-
+            status.className = "status bad";
         }
 
     } catch (error) {
-
-        document.getElementById("status").textContent =
-            "Помилка перевірки: " + error.message;
-
-        document.getElementById("status").className = "status bad";
-
+        status.textContent = "Помилка перевірки: " + error.message;
+        status.className = "status bad";
     }
 
     document.getElementById("runBtn").disabled = false;
     document.getElementById("checkBtn").disabled = false;
-    isBusy = false;
-
 }
 
-
-// ==========================================
-// ОНОВЛЕННЯ ПРОГРЕСУ
-// ==========================================
-
-function updateProgress() {
-
-    const profile = database.profiles[currentProfileKey];
-
-    const completed = profile.completed.length;
-    const total = tasks.length;
-
-    const points = completed * 1.5;
-
-    document.getElementById("score").textContent =
-        points.toFixed(1);
-
-    document.getElementById("progressText").textContent =
-        "Виконано " + completed + " із " + total + " завдань";
-
-    document.getElementById("progressBar").style.width =
-        (completed / total * 100) + "%";
-
-}
-
-
-// ==========================================
-// ВІДПРАВЛЕННЯ РЕЗУЛЬТАТУ В GOOGLE ТАБЛИЦІ
-// ==========================================
-
-async function sendResultForProfile(profileKey) {
-    const activeKey = currentProfileKey;
-    currentProfileKey = profileKey;
-    await sendResultToSheet();
-    currentProfileKey = activeKey;
-}
-
-async function sendResultToSheet() {
-
-    if (!currentProfileKey || !database.profiles[currentProfileKey]) return;
-
-    const profile = database.profiles[currentProfileKey];
-    const completed = profile.completed.length;
-    const points = completed * 1.5;
-    const startedAt = Date.parse(profile.startedAt || new Date().toISOString());
-    const duration = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
-
-    const data = {
-        surname: profile.surname,
-        firstName: profile.firstName,
-        studentClass: profile.studentClass,
-        exercise: EXERCISE_NAME,
-        completed: completed,
-        total: tasks.length,
-        points: points,
-        maxPoints: 12,
-        duration: duration,
-        attemptId: profile.attemptId,
-        status: completed === tasks.length ? "Завершено" : "У процесі"
-    };
-
-    // Надсилаємо JSON у параметрі форми data.
-    // У режимі no-cors браузер не дозволяє прочитати відповідь Apps Script,
-    // тому факт запису в таблицю можна перевірити лише в самій таблиці.
-    const body = new URLSearchParams();
-    body.append("data", JSON.stringify(data));
-
-    try {
-        await fetch(SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            body: body
-        });
-    } catch (error) {
-        console.error("Помилка надсилання результату:", error);
-        const status = document.getElementById("status");
-        if (status) {
-            status.textContent = "Не вдалося надіслати результат. Перевір підключення до Інтернету.";
-            status.className = "status bad";
-        }
-    }
-}
-
-// ==========================================
 // АВТОЗБЕРЕЖЕННЯ КОДУ
-// ==========================================
-
 document.getElementById("codeEditor").addEventListener("input", () => {
-
     saveCurrentCode();
-
 });
 
-
-// ==========================================
 // АВТОЗБЕРЕЖЕННЯ ВХІДНИХ ДАНИХ
-// ==========================================
-
 document.getElementById("inputData").addEventListener("input", () => {
+    if (activeRun) return;
 
     if (inputTranscriptShown) {
         inputTranscriptShown = false;
     }
 
     saveCurrentInput();
-
 });
 
-
-// ==========================================
 // ЗБЕРЕЖЕННЯ ПЕРЕД ЗАКРИТТЯМ СТОРІНКИ
-// ==========================================
-
 window.addEventListener("beforeunload", () => {
-
     if (currentProfileKey) {
-
         saveCurrentCode();
         saveCurrentInput();
         saveDatabase();
-
     }
-
 });
 
-
 loadDatabase();
-
 </script>
 </body>
 </html>
