@@ -445,7 +445,8 @@ const EXERCISE_NAME = "Python Lab 3 — Лінійні алгоритми";
 
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
 
-const STORAGE_KEY = "zavdanya1_linear_python_v3";
+const STORAGE_KEY = "zavdanyaLin2_linear_python_v4";
+const OLD_STORAGE_KEY = "zavdanya1_linear_python_v3";
 
 let pyodide = null;
 let currentTask = 0;
@@ -657,11 +658,45 @@ const tasks = [
 
 function loadDatabase() {
     try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        let saved = localStorage.getItem(STORAGE_KEY);
 
         if (saved) {
             database = JSON.parse(saved);
+        } else {
+            // Перенесення профілів зі старої версії сторінки.
+            // Старі фрагменти коду очищаються, щоб помилково
+            // скопійований код не відображався в інших завданнях.
+            const oldSaved = localStorage.getItem(OLD_STORAGE_KEY);
+
+            if (oldSaved) {
+                database = JSON.parse(oldSaved);
+
+                if (!database.profiles) {
+                    database.profiles = {};
+                }
+
+                Object.values(database.profiles).forEach(profile => {
+                    profile.codes = {};
+                    profile.inputs = {};
+
+                    if (!profile.completed) {
+                        profile.completed = [];
+                    }
+
+                    if (!profile.attemptId) {
+                        profile.attemptId = "LIN-" + Date.now() + "-" +
+                            Math.random().toString(36).substring(2, 8);
+                    }
+                });
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(database));
+            }
         }
+
+        if (!database.profiles) {
+            database = { profiles: {} };
+        }
+
     } catch (error) {
         database = { profiles: {} };
     }
@@ -1213,53 +1248,40 @@ function sendResultToSheet() {
 
     const profile = database.profiles[currentProfileKey];
 
+    if (!profile) return;
+
     const completed = profile.completed.length;
     const points = completed * 1.5;
 
     const data = {
-
         surname: profile.surname,
         firstName: profile.firstName,
         studentClass: profile.studentClass,
-
         exercise: EXERCISE_NAME,
-
         completed: completed,
         total: tasks.length,
-
         points: points,
         maxPoints: 12,
-
         duration: 0,
-
         attemptId: profile.attemptId,
-
-        status: completed === tasks.length
-            ? "Завершено"
-            : "У процесі"
-
+        status: completed === tasks.length ? "Завершено" : "У процесі"
     };
 
-    fetch(SCRIPT_URL, {
+    // Передаємо параметр data як звичайну HTML-форму.
+    // Apps Script зможе отримати його через e.parameter.data.
+    const body = new URLSearchParams();
+    body.append("data", JSON.stringify(data));
 
+    fetch(SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
-
-        headers: {
-            "Content-Type": "text/plain;charset=UTF-8"
-        },
-
-        body: JSON.stringify(data)
-
+        body: body
     }).catch(error => {
-
-        console.error(
-            "Помилка відправлення результату:",
-            error
-        );
-
+        console.error("Помилка відправлення результату:", error);
+        document.getElementById("status").textContent =
+            "Не вдалося надіслати результат. Перевір підключення до Інтернету.";
+        document.getElementById("status").className = "status bad";
     });
-
 }
 
 
