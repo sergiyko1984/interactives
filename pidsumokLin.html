@@ -8,9 +8,7 @@
 <title>Підсумковий тест — Лінійні алгоритми</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -78,26 +76,17 @@ button {
     margin-top: 15px;
 }
 
-button:hover {
-    background: #249ceF;
-}
+button:hover { background: #249cef; }
 
 button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
-.secondary {
-    background: #405a75;
-}
+.secondary { background: #405a75; }
+.secondary:hover { background: #526f8d; }
 
-.secondary:hover {
-    background: #526f8d;
-}
-
-.hidden {
-    display: none !important;
-}
+.hidden { display: none !important; }
 
 .progress-box {
     background: #071a30;
@@ -133,13 +122,17 @@ button:disabled {
     font-size: 17px;
 }
 
-.question p {
-    line-height: 1.5;
-}
+.question p { line-height: 1.5; }
 
-/* ==========================================
-   ВАРІАНТИ ВІДПОВІДЕЙ
-   ========================================== */
+.question-type {
+    display: inline-block;
+    color: #9fc8e8;
+    font-size: 13px;
+    margin-bottom: 8px;
+    padding: 5px 9px;
+    background: #0b2038;
+    border-radius: 6px;
+}
 
 .option {
     display: flex;
@@ -185,9 +178,7 @@ button:disabled {
     box-shadow: 0 0 0 1px #35adf5;
 }
 
-.option:has(input:checked) span {
-    color: #ffffff;
-}
+.option:has(input:checked) span { color: #ffffff; }
 
 .option:has(input:focus-visible) {
     outline: 2px solid #80caff;
@@ -204,30 +195,6 @@ pre {
     line-height: 1.5;
 }
 
-.match-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    align-items: center;
-    margin: 10px 0;
-}
-
-.match-row span {
-    color: #e1efff;
-}
-
-.match-row select {
-    min-width: 0;
-}
-
-.order-row {
-    display: grid;
-    grid-template-columns: 1fr 130px;
-    gap: 12px;
-    align-items: center;
-    margin: 10px 0;
-}
-
 .notice {
     padding: 15px;
     background: #183b54;
@@ -241,9 +208,7 @@ pre {
     padding: 35px 20px;
 }
 
-.success h2 {
-    color: #78e0a2;
-}
+.success h2 { color: #78e0a2; }
 
 .footer {
     text-align: center;
@@ -253,18 +218,8 @@ pre {
 }
 
 @media(max-width: 650px) {
-    body {
-        padding: 10px;
-    }
-
-    .card {
-        padding: 15px;
-    }
-
-    .match-row,
-    .order-row {
-        grid-template-columns: 1fr;
-    }
+    body { padding: 10px; }
+    .card { padding: 15px; }
 }
 </style>
 </head>
@@ -276,7 +231,6 @@ pre {
     <h1>Підсумковий тест</h1>
     <div class="subtitle">Тема: Лінійні алгоритми в Python</div>
 
-    <!-- РЕЄСТРАЦІЯ -->
     <section class="card" id="registration">
         <h2>Дані учня</h2>
 
@@ -306,9 +260,14 @@ pre {
         </select>
 
         <div class="notice" style="margin-top:20px">
-            Тест містить 24 запитання різних типів.
+            Тест містить 48 запитань.
             Максимальна оцінка — 12 балів.
-            Після завершення тесту відповіді буде передано вчителю.
+            За кожне запитання можна отримати до 0,25 бала.
+
+            <p><b>Увага!</b> У деяких запитаннях правильних відповідей декілька.
+            Уважно читайте умову та позначайте всі правильні варіанти.</p>
+
+            <p>Після завершення тесту відповіді буде передано вчителю.</p>
         </div>
 
         <button onclick="startTest()">Розпочати тест</button>
@@ -316,13 +275,12 @@ pre {
                 onclick="newAttempt()">Почати нову спробу</button>
     </section>
 
-    <!-- ТЕСТ -->
     <section class="card hidden" id="testSection">
 
         <h2>Виконання тесту</h2>
 
         <div class="progress-text" id="progressText">
-            Опрацьовано 0 із 24 запитань
+            Опрацьовано 0 із 48 запитань
         </div>
 
         <div class="progress-box">
@@ -336,7 +294,6 @@ pre {
         </button>
     </section>
 
-    <!-- РЕЗУЛЬТАТ -->
     <section class="card hidden success" id="resultSection">
         <h2>Тест завершено!</h2>
         <p>Ваші відповіді збережено.</p>
@@ -361,9 +318,9 @@ pre {
 const SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
 
-const STORAGE_KEY = "pidsumokLin_python_v1";
+const STORAGE_KEY = "pidsumokLin_python_v3";
 
-const TOTAL = 24;
+const TOTAL = 48;
 const MAX_POINTS = 12;
 
 let student = {};
@@ -376,259 +333,562 @@ let finished = false;
 // ЗАПИТАННЯ
 // ==========================================
 
+// single — одна правильна відповідь
+// multi — декілька правильних відповідей
+// Кожне запитання оцінюється максимум у 0,25 бала.
+
 const questions = [
 
 {
     type: "single",
     points: 0.25,
-    text: "Що таке лінійний алгоритм?",
+    text: "Що характеризує лінійний алгоритм?",
     options: [
-        "Алгоритм із повторенням команд",
-        "Алгоритм, у якому команди виконуються послідовно",
-        "Алгоритм із розгалуженням",
-        "Алгоритм, який не має початку"
-    ],
-    correct: 1
-},
-
-{
-    type: "single",
-    points: 0.25,
-    text: "Яка команда використовується для виведення інформації в Python?",
-    options: ["input()", "print()", "int()", "str()"],
-    correct: 1
-},
-
-{
-    type: "single",
-    points: 0.25,
-    text: "Яка команда дає змогу отримати дані від користувача?",
-    options: ["print()", "random()", "input()", "round()"],
-    correct: 2
-},
-
-{
-    type: "single",
-    points: 0.25,
-    text: "Який тип даних повертає команда input()?",
-    options: ["int", "float", "str", "bool"],
-    correct: 2
-},
-
-{
-    type: "single",
-    points: 0.25,
-    text: "Яка операція використовується для піднесення числа до степеня?",
-    options: ["*", "**", "//", "%"],
-    correct: 1
-},
-
-{
-    type: "single",
-    points: 0.25,
-    text: "Яка команда перетворює значення на ціле число?",
-    options: ["str()", "float()", "int()", "print()"],
-    correct: 2
-},
-
-{
-    type: "multi",
-    points: 0.5,
-    text: "Оберіть усі команди, які можуть використовуватися для введення та виведення даних.",
-    options: ["input()", "print()", "int()", "float()"],
-    correct: [0, 1]
-},
-
-{
-    type: "multi",
-    points: 0.5,
-    text: "Які з наведених операторів є арифметичними?",
-    options: ["+", "-", "*", "and", "/"],
-    correct: [0, 1, 2, 4]
-},
-
-{
-    type: "multi",
-    points: 0.5,
-    text: "Оберіть правильні твердження про лінійні алгоритми.",
-    options: [
-        "Команди виконуються послідовно",
-        "Обов'язково містять цикл",
-        "Можуть містити обчислення",
-        "Можуть містити введення та виведення"
-    ],
-    correct: [0, 2, 3]
-},
-
-{
-    type: "multi",
-    points: 0.5,
-    text: "Які команди перетворюють дані на числовий тип?",
-    options: ["int()", "float()", "str()", "input()"],
-    correct: [0, 1]
-},
-
-{
-    type: "bool",
-    points: 0.25,
-    text: "Команда print() використовується для виведення даних.",
-    correct: true
-},
-
-{
-    type: "bool",
-    points: 0.25,
-    text: "Команда input() автоматично перетворює введене значення на ціле число.",
-    correct: false
-},
-
-{
-    type: "bool",
-    points: 0.25,
-    text: "У лінійному алгоритмі команди виконуються одна за одною.",
-    correct: true
-},
-
-{
-    type: "output",
-    points: 0.75,
-    text: "Що буде виведено на екран?",
-    code: "a = 5\nb = 3\nprint(a + b)",
-    options: ["2", "8", "15", "53"],
-    correct: 1
-},
-
-{
-    type: "output",
-    points: 0.75,
-    text: "Яке значення матиме змінна c?",
-    code: "a = 12\nb = 4\nc = a / b\nprint(c)",
-    options: ["3", "3.0", "8", "48"],
-    correct: 1
-},
-
-{
-    type: "output",
-    points: 0.75,
-    text: "Що буде виведено на екран?",
-    code: "x = 7\ny = 2\nprint(x * y + 1)",
-    options: ["15", "16", "17", "18"],
-    correct: 1
-},
-
-{
-    type: "output",
-    points: 0.75,
-    text: "Визначте результат виконання програми.",
-    code: "a = 17\nb = 5\nprint(a // b)\nprint(a % b)",
-    options: [
-        "3 і 2",
-        "3 і 3",
-        "2 і 3",
-        "3.4 і 2"
+        "Команди виконуються у заданій послідовності",
+        "Команди повторюються декілька разів",
+        "Виконання залежить від умови",
+        "Команди виконуються у випадковому порядку"
     ],
     correct: 0
 },
 
 {
-    type: "output",
-    points: 0.75,
-    text: "Що буде виведено на екран?",
-    code: "a = 2\nb = 3\nc = a + b * 2\nprint(c)",
-    options: ["10", "8", "12", "7"],
+    type: "single",
+    points: 0.25,
+    text: "Яка функція виводить інформацію на екран?",
+    options: ["input()", "print()", "int()", "type()"],
     correct: 1
 },
 
 {
-    type: "match",
-    points: 1,
-    text: "Установіть відповідність між командою та її призначенням.",
-    pairs: [
-        ["print()", "Виведення даних"],
-        ["input()", "Введення даних"],
-        ["int()", "Перетворення на ціле число"],
-        ["str()", "Перетворення на рядок"]
-    ],
+    type: "single",
+    points: 0.25,
+    text: "Яке значення повертає функція input() без додаткового перетворення?",
+    options: ["Ціле число", "Дійсне число", "Рядок", "Логічне значення"],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яка функція перетворює значення на ціле число?",
+    options: ["str()", "float()", "int()", "print()"],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яка функція перетворює значення на дійсне число?",
+    options: ["float()", "int()", "input()", "round()"],
+    correct: 0
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яка функція перетворює значення на рядок?",
+    options: ["int()", "str()", "float()", "type()"],
+    correct: 1
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Оберіть усі арифметичні оператори Python.",
+    options: ["+", "-", "*", "and", "/"],
+    correct: [0, 1, 2, 4]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Який оператор виконує піднесення до степеня?",
+    options: ["^", "//", "**", "%"],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Що повертає оператор // для двох додатних цілих чисел?",
     options: [
-        "Введення даних",
-        "Виведення даних",
-        "Перетворення на рядок",
-        "Перетворення на ціле число"
-    ]
+        "Залишок від ділення",
+        "Цілу частину частки",
+        "Звичайну частку",
+        "Добуток"
+    ],
+    correct: 1
 },
 
 {
-    type: "match",
-    points: 1,
-    text: "Установіть відповідність між оператором та його призначенням.",
-    pairs: [
-        ["+", "Додавання"],
-        ["-", "Віднімання"],
-        ["*", "Множення"],
-        ["/", "Ділення"]
-    ],
+    type: "single",
+    points: 0.25,
+    text: "Для чого використовують оператор %?",
     options: [
-        "Множення",
-        "Ділення",
-        "Додавання",
-        "Віднімання"
-    ]
-},
-
-{
-    type: "match",
-    points: 1,
-    text: "Установіть відповідність між виразом та результатом.",
-    pairs: [
-        ["10 + 5", "15"],
-        ["10 - 5", "5"],
-        ["10 * 5", "50"],
-        ["10 / 5", "2.0"]
+        "Для знаходження остачі від ділення",
+        "Для піднесення до степеня",
+        "Для звичайного ділення",
+        "Для перетворення на рядок"
     ],
-    options: ["50", "2.0", "15", "5"]
+    correct: 0
 },
 
 {
-    type: "sequence",
-    points: 1/3,
-    text: "Розташуйте команди у правильній послідовності для введення двох чисел та виведення їх суми.",
-    items: [
-        "a = int(input('Перше число: '))",
-        "b = int(input('Друге число: '))",
-        "c = a + b",
-        "print(c)"
+    type: "multi",
+    points: 0.25,
+    text: "Які з наведених значень належать до числових типів Python?",
+    options: ["15", "3.14", "'25'", "True"],
+    correct: [0, 1]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Який тип даних матиме результат виразу 8 / 2 у Python?",
+    options: ["int", "str", "float", "bool"],
+    correct: 2
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які функції використовують для перетворення типів даних?",
+    options: ["int()", "float()", "str()", "print()"],
+    correct: [0, 1, 2]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яка функція дає змогу дізнатися тип значення?",
+    options: ["len()", "type()", "input()", "round()"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено на екран?",
+    code: "a = 8\nb = 5\nprint(a + b)",
+    options: ["13", "3", "85", "40"],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Яке значення буде виведено?",
+    code: "x = 14\ny = 6\nprint(x - y)",
+    options: ["20", "8", "84", "-8"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Визначте результат виконання програми.",
+    code: "a = 7\nb = 4\nprint(a * b)",
+    options: ["11", "28", "74", "3"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено?",
+    code: "a = 20\nb = 4\nprint(a / b)",
+    options: ["5", "5.0", "16", "80"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Який результат буде виведено?",
+    code: "print(17 // 5)",
+    options: ["3.4", "2", "3", "4"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде результатом виконання команди?",
+    code: "print(17 % 5)",
+    options: ["3", "2", "3.4", "5"],
+    correct: 1
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які з наведених фрагментів коду виведуть число 10?",
+    code: "Зверніть увагу на порядок виконання операцій.",
+    options: [
+        "print(5 + 5)",
+        "print(2 * 5)",
+        "print(20 // 2)",
+        "print(15 - 5)",
+        "print(3 * 3)"
     ],
     correct: [0, 1, 2, 3]
 },
 
 {
-    type: "sequence",
-    points: 1/3,
-    text: "Розташуйте команди у правильній послідовності для обчислення площі прямокутника.",
-    items: [
-        "a = float(input('Довжина: '))",
-        "b = float(input('Ширина: '))",
-        "s = a * b",
-        "print(s)"
-    ],
-    correct: [0, 1, 2, 3]
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено з урахуванням пріоритету операцій?",
+    code: "a = 4\nb = 3\nprint(a + b * 2)",
+    options: ["14", "10", "11", "24"],
+    correct: 1
 },
 
 {
-    type: "sequence",
-    points: 1/3,
-    text: "Розташуйте команди у правильній послідовності для обчислення середнього арифметичного трьох чисел.",
-    items: [
-        "a = float(input('Перше число: '))",
-        "b = float(input('Друге число: '))",
-        "c = float(input('Третє число: '))",
-        "m = (a + b + c) / 3",
-        "print(m)"
+    type: "output",
+    points: 0.25,
+    text: "Яке значення отримаємо?",
+    code: "print((4 + 3) * 2)",
+    options: ["11", "14", "18", "20"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що виведе програма?",
+    code: "a = 25\nb = 4\nprint(a // b, a % b)",
+    options: ["6 1", "6 2", "6.25 1", "5 5"],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Яке значення матиме змінна c після виконання коду?",
+    code: "a = 9\nb = 2\nc = a + b * 3\nprint(c)",
+    options: ["33", "15", "27", "11"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що виведе програма?",
+    code: "x = 10\nx = x + 5\nprint(x)",
+    options: ["10", "5", "15", "105"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Яке значення буде виведено?",
+    code: "x = 5\ny = 2\nprint(x / y)",
+    options: ["2", "2.5", "3", "2.0"],
+    correct: 1
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Оберіть усі вирази, результатом яких буде ціле число 3.",
+    options: [
+        "17 // 5",
+        "10 // 3",
+        "15 % 4",
+        "20 // 6",
+        "9 % 3"
+    ],
+    correct: [0, 1, 3]
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Визначте результат обчислення.",
+    code: "print(30 // 7 + 30 % 7)",
+    options: ["4", "5", "6", "7"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Який результат буде виведено?",
+    code: "a = 3\nb = 4\nc = a ** 2 + b ** 2\nprint(c)",
+    options: ["25", "49", "12", "7"],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що виведе цей фрагмент коду?",
+    code: "x = 10\ny = 3\nz = x % y\nprint(x - z)",
+    options: ["1", "7", "9", "10"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Який рядок буде виведено?",
+    code: "a = '12'\nb = '3'\nprint(a + b)",
+    options: ["15", "123", "12 3", "Помилка"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що виведе програма після перетворення типів?",
+    code: "a = '12'\nb = '3'\nprint(int(a) + int(b))",
+    options: ["123", "15", "9", "Помилка"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Визначте результат виконання коду.",
+    code: "a = 7.8\nb = int(a)\nprint(b)",
+    options: ["7.8", "8", "7", "Помилка"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено?",
+    code: "a = 5\nb = float(a)\nprint(b)",
+    options: ["5", "5.0", "'5.0'", "Помилка"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Який результат отримаємо?",
+    code: "a = 9\nb = 4\nc = (a + b) / 2\nprint(c)",
+    options: ["6", "6.5", "13", "4.5"],
+    correct: 1
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які з наведених команд виведуть результат 25?",
+    options: [
+        "print(5 ** 2)",
+        "print(100 // 4)",
+        "print(20 + 5)",
+        "print(5 * 5)",
+        "print(30 - 5)"
     ],
     correct: [0, 1, 2, 3, 4]
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що виведе програма?",
+    code: "x = 2\ny = 3\nz = 4\nprint(x + y * z - 1)",
+    options: ["19", "20", "13", "9"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Який результат буде виведено?",
+    code: "a = 16\nb = 3\nprint(a // b * b + a % b)",
+    options: ["15", "16", "18", "5"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Які два значення виведе програма?",
+    code: "a = 4\nb = a + 3\na = b * 2\nprint(a, b)",
+    options: ["14 7", "14 4", "7 14", "8 7"],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено після виконання всіх команд?",
+    code: "x = 18\ny = x // 5\nx = x % 5\nprint(y + x)",
+    options: ["3", "6", "8", "18"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Який результат обчислення буде виведено?",
+    code: "a = 2\nb = 5\nc = (a + b) ** 2\nprint(c // 7)",
+    options: ["7", "49", "5", "3"],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Який рядок виведе програма?",
+    code: "name = 'Іра'\nage = 15\nprint(name, age)",
+    options: ["Іра15", "name age", "Іра 15", "'Іра', '15'"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Якщо користувач введе число 6, що виведе програма?",
+    code: "x = int(input())\nprint(x * 3 + 1)",
+    options: ["18", "19", "631", "7"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Якщо користувач введе 2.5, яке значення буде виведено?",
+    code: "x = float(input())\nprint(x * 2)",
+    options: ["2.5", "4", "5.0", "25"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено?",
+    code: "a = 5\nb = 2\nc = a / b\nprint(type(c).__name__)",
+    options: ["int", "float", "str", "bool"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Яке значення буде виведено?",
+    code: "a = 3\nb = 2\nprint(a ** b + a * b)",
+    options: ["15", "12", "18", "36"],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Визначте результат виконання програми.",
+    code: "x = 23\na = x // 10\nb = x % 10\nprint(a + b)",
+    options: ["23", "5", "13", "2"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що виведе програма?",
+    code: "a = 10\nb = 3\nc = a - b\nd = c * 2\nprint(d + a)",
+    options: ["14", "24", "20", "17"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Який результат буде виведено?",
+    code: "x = 5\ny = 2\nz = 10 / (x - y)\nprint(z)",
+    options: ["3", "3.0", "3.3333333333333335", "2.5"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що виведе остання команда?",
+    code: "a = 4\nb = 6\nc = a * b\na = c // 5\nb = c % 5\nprint(a, b)",
+    options: ["4 4", "4 24", "24 4", "5 4"],
+    correct: 0
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які з наведених фрагментів правильно перетворюють введене число на числовий тип?",
+    options: [
+        "x = int(input())",
+        "x = float(input())",
+        "x = input()",
+        "x = str(input())"
+    ],
+    correct: [0, 1]
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які фрагменти коду виведуть результат 12?",
+    options: [
+        "print(3 * 4)",
+        "print(15 - 3)",
+        "print(24 // 2)",
+        "print(8 + 4)",
+        "print(3 ** 2)"
+    ],
+    correct: [0, 1, 2, 3]
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Оберіть усі правильні твердження щодо цього коду.",
+    code: "a = 5\nb = 2\nc = a / b",
+    options: [
+        "Змінна a має тип int",
+        "Змінна b має тип int",
+        "Змінна c має тип float",
+        "Змінна c має тип str",
+        "Змінна c дорівнює 2.5"
+    ],
+    correct: [0, 1, 2, 4]
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які вирази дадуть результат 1?",
+    options: [
+        "10 % 3",
+        "7 % 2",
+        "9 % 2",
+        "8 % 4",
+        "11 % 5"
+    ],
+    correct: [0, 1, 2, 4]
 }
 
 ];
+
+
+// ==========================================
+// ПЕРЕВІРКА СТРУКТУРИ ТЕСТУ
+// ==========================================
+
+if (questions.length !== TOTAL) {
+    console.error("Помилка: кількість запитань не дорівнює 48.");
+}
+
+questions.forEach((q, i) => {
+    if (q.type === "multi") {
+        if (!Array.isArray(q.correct) || q.correct.length < 2) {
+            console.error("Перевірте ключі запитання", i + 1);
+        }
+    }
+});
 
 
 // ==========================================
@@ -646,90 +906,32 @@ function renderQuestions() {
         div.className = "question";
 
         let html = `<h3>Запитання ${index + 1}</h3>`;
-        html += `<p>${q.text}</p>`;
-
-        if (q.type === "single" || q.type === "output") {
-
-            if (q.code) {
-                html += `<pre>${escapeHTML(q.code)}</pre>`;
-            }
-
-            q.options.forEach((option, i) => {
-                html += `
-                <label class="option">
-                    <input type="radio"
-                        name="q${index}"
-                        value="${i}"
-                        onchange="saveAnswer(${index})">
-                    <span>${escapeHTML(option)}</span>
-                </label>`;
-            });
-        }
 
         if (q.type === "multi") {
+            html += `<div class="question-type">Оберіть усі правильні відповіді</div>`;
+        } else {
+            html += `<div class="question-type">Оберіть одну правильну відповідь</div>`;
+        }
 
-            q.options.forEach((option, i) => {
-                html += `
+        html += `<p>${escapeHTML(q.text)}</p>`;
+
+        if (q.code) {
+            html += `<pre>${escapeHTML(q.code)}</pre>`;
+        }
+
+        q.options.forEach((option, i) => {
+
+            const inputType = q.type === "multi" ? "checkbox" : "radio";
+
+            html += `
                 <label class="option">
-                    <input type="checkbox"
+                    <input type="${inputType}"
                         name="q${index}"
                         value="${i}"
                         onchange="saveAnswer(${index})">
                     <span>${escapeHTML(option)}</span>
                 </label>`;
-            });
-        }
-
-        if (q.type === "bool") {
-
-            html += `
-            <label class="option">
-                <input type="radio" name="q${index}" value="true"
-                    onchange="saveAnswer(${index})">
-                <span>Так</span>
-            </label>
-            <label class="option">
-                <input type="radio" name="q${index}" value="false"
-                    onchange="saveAnswer(${index})">
-                <span>Ні</span>
-            </label>`;
-        }
-
-        if (q.type === "match") {
-
-            q.pairs.forEach((pair, i) => {
-
-                html += `
-                <div class="match-row">
-                    <span>${escapeHTML(pair[0])}</span>
-                    <select data-match="${i}"
-                        onchange="saveAnswer(${index})">
-                        <option value="">Оберіть відповідь</option>
-                        ${q.options.map((opt, j) =>
-                            `<option value="${j}">${escapeHTML(opt)}</option>`
-                        ).join("")}
-                    </select>
-                </div>`;
-            });
-        }
-
-        if (q.type === "sequence") {
-
-            q.items.forEach((item, i) => {
-
-                html += `
-                <div class="order-row">
-                    <span>${escapeHTML(item)}</span>
-                    <select data-order="${i}"
-                        onchange="saveAnswer(${index})">
-                        <option value="">Місце</option>
-                        ${q.items.map((_, j) =>
-                            `<option value="${j}">${j + 1}</option>`
-                        ).join("")}
-                    </select>
-                </div>`;
-            });
-        }
+        });
 
         div.innerHTML = html;
         box.appendChild(div);
@@ -763,15 +965,6 @@ function getAnswer(index) {
 
     const q = questions[index];
 
-    if (q.type === "single" || q.type === "output") {
-
-        const selected = document.querySelector(
-            `input[name="q${index}"]:checked`
-        );
-
-        return selected ? Number(selected.value) : null;
-    }
-
     if (q.type === "multi") {
 
         return Array.from(
@@ -779,34 +972,11 @@ function getAnswer(index) {
         ).map(el => Number(el.value));
     }
 
-    if (q.type === "bool") {
+    const selected = document.querySelector(
+        `input[name="q${index}"]:checked`
+    );
 
-        const selected = document.querySelector(
-            `input[name="q${index}"]:checked`
-        );
-
-        return selected ? selected.value === "true" : null;
-    }
-
-    if (q.type === "match") {
-
-        return Array.from(
-            document.querySelectorAll(
-                `#questions .question:nth-child(${index + 1}) [data-match]`
-            )
-        ).map(el => el.value === "" ? null : Number(el.value));
-    }
-
-    if (q.type === "sequence") {
-
-        return Array.from(
-            document.querySelectorAll(
-                `#questions .question:nth-child(${index + 1}) [data-order]`
-            )
-        ).map(el => el.value === "" ? null : Number(el.value));
-    }
-
-    return null;
+    return selected ? Number(selected.value) : null;
 }
 
 
@@ -831,51 +1001,24 @@ function restoreAnswers() {
 
         const answer = answers[index];
 
-        if (q.type === "single" || q.type === "output") {
-
-            if (answer !== null) {
-                const el = document.querySelector(
-                    `input[name="q${index}"][value="${answer}"]`
-                );
-                if (el) el.checked = true;
-            }
-        }
-
         if (q.type === "multi" && Array.isArray(answer)) {
 
             answer.forEach(value => {
+
                 const el = document.querySelector(
                     `input[name="q${index}"][value="${value}"]`
                 );
+
                 if (el) el.checked = true;
             });
-        }
 
-        if (q.type === "bool" && answer !== null) {
+        } else if (answer !== null && answer !== undefined) {
 
             const el = document.querySelector(
                 `input[name="q${index}"][value="${answer}"]`
             );
 
             if (el) el.checked = true;
-        }
-
-        if (q.type === "match" && Array.isArray(answer)) {
-
-            document.querySelectorAll(
-                `#questions .question:nth-child(${index + 1}) [data-match]`
-            ).forEach((el, i) => {
-                el.value = answer[i] === null ? "" : answer[i];
-            });
-        }
-
-        if (q.type === "sequence" && Array.isArray(answer)) {
-
-            document.querySelectorAll(
-                `#questions .question:nth-child(${index + 1}) [data-order]`
-            ).forEach((el, i) => {
-                el.value = answer[i] === null ? "" : answer[i];
-            });
         }
     });
 }
@@ -887,24 +1030,12 @@ function restoreAnswers() {
 
 function isAnswered(index) {
 
-    const q = questions[index];
     const a = answers[index];
 
     if (a === undefined || a === null) return false;
 
-    if (q.type === "multi") {
+    if (questions[index].type === "multi") {
         return Array.isArray(a) && a.length > 0;
-    }
-
-    if (q.type === "match" || q.type === "sequence") {
-
-        const expected = q.type === "match"
-            ? q.pairs.length
-            : q.items.length;
-
-        return Array.isArray(a) &&
-            a.length === expected &&
-            a.every(x => x !== null && x !== undefined && x !== "");
     }
 
     return true;
@@ -913,7 +1044,9 @@ function isAnswered(index) {
 
 function updateProgress() {
 
-    const count = questions.filter((q, i) => isAnswered(i)).length;
+    const count = questions.filter(
+        (q, i) => isAnswered(i)
+    ).length;
 
     document.getElementById("progressText").textContent =
         `Опрацьовано ${count} із ${TOTAL} запитань`;
@@ -977,6 +1110,7 @@ function startTest() {
     if (saved && saved.finished) {
 
         document.getElementById("newAttemptBtn").classList.remove("hidden");
+
         alert("Попередню спробу вже завершено. Для нового проходження натисніть «Почати нову спробу».");
         return;
     }
@@ -1074,13 +1208,6 @@ function calculateScore() {
             }
         }
 
-        if (q.type === "bool") {
-
-            if (a === q.correct) {
-                score += q.points;
-            }
-        }
-
         if (q.type === "multi") {
 
             const correct = q.correct;
@@ -1090,6 +1217,7 @@ function calculateScore() {
             let wrong = 0;
 
             selected.forEach(value => {
+
                 if (correct.includes(value)) {
                     right++;
                 } else {
@@ -1097,6 +1225,9 @@ function calculateScore() {
                 }
             });
 
+            // Часткове нарахування:
+            // правильні позначення додають частину бала;
+            // неправильні позначення зменшують результат.
             const result = Math.max(
                 0,
                 (right - wrong) / correct.length
@@ -1104,38 +1235,13 @@ function calculateScore() {
 
             score += q.points * result;
         }
-
-        if (q.type === "match") {
-
-            let right = 0;
-
-            q.pairs.forEach((pair, i) => {
-
-                if (a[i] !== null &&
-                    q.options[a[i]] === pair[1]) {
-                    right++;
-                }
-            });
-
-            score += q.points * right / q.pairs.length;
-        }
-
-        if (q.type === "sequence") {
-
-            let right = 0;
-
-            q.correct.forEach((value, i) => {
-
-                if (a[i] === value) {
-                    right++;
-                }
-            });
-
-            score += q.points * right / q.correct.length;
-        }
     });
 
-    return Math.round(score * 100) / 100;
+    // Максимальна оцінка — 12 балів.
+    return Math.min(
+        MAX_POINTS,
+        Math.round(score * 100) / 100
+    );
 }
 
 
@@ -1153,14 +1259,15 @@ function sendStatus(status, score = "") {
 
         exercise: "Підсумковий тест — Лінійні алгоритми",
 
-        completed: questions.filter((q, i) => isAnswered(i)).length,
+        completed: questions.filter(
+            (q, i) => isAnswered(i)
+        ).length,
+
         total: TOTAL,
 
-        // Основні поля для таблиці
         points: score,
         maxPoints: MAX_POINTS,
 
-        // Додаткові поля для сумісності
         score: score,
         maxScore: MAX_POINTS,
 
@@ -1226,7 +1333,7 @@ function finishTest() {
 
 
 // ==========================================
-// ПЕРЕВІРКА ЗБЕРЕЖЕНОЇ СПРОБИ ПРИ ЗАВАНТАЖЕННІ
+// ПЕРЕВІРКА ЗБЕРЕЖЕНОЇ СПРОБИ
 // ==========================================
 
 window.addEventListener("load", function() {
