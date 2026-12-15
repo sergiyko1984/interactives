@@ -8,9 +8,7 @@
 <title>Підсумковий тест — Умовний оператор</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -79,7 +77,7 @@ button {
 }
 
 button:hover {
-    background: #249ceF;
+    background: #249cef;
 }
 
 button:disabled {
@@ -137,10 +135,6 @@ button:disabled {
     line-height: 1.5;
 }
 
-/* ==========================================
-   ВАРІАНТИ ВІДПОВІДЕЙ
-   ========================================== */
-
 .option {
     display: flex;
     align-items: center;
@@ -161,8 +155,6 @@ button:disabled {
     border-color: #4c91c2;
 }
 
-/* Кружечок або квадратик */
-
 .option input {
     width: 19px;
     height: 19px;
@@ -174,8 +166,6 @@ button:disabled {
     flex-shrink: 0;
 }
 
-/* Текст варіанта */
-
 .option span {
     display: block;
     flex: 1;
@@ -183,21 +173,15 @@ button:disabled {
     cursor: pointer;
 }
 
-/* Підсвічування вибраної відповіді */
-
 .option:has(input:checked) {
     background: #16466b;
     border-color: #35adf5;
     box-shadow: 0 0 0 1px #35adf5;
 }
 
-/* Виділення тексту вибраної відповіді */
-
 .option:has(input:checked) span {
     color: #ffffff;
 }
-
-/* Фокус із клавіатури */
 
 .option:has(input:focus-visible) {
     outline: 2px solid #80caff;
@@ -263,13 +247,8 @@ pre {
 }
 
 @media(max-width: 650px) {
-    body {
-        padding: 10px;
-    }
-
-    .card {
-        padding: 15px;
-    }
+    body { padding: 10px; }
+    .card { padding: 15px; }
 
     .match-row,
     .order-row {
@@ -287,7 +266,9 @@ pre {
     <div class="subtitle">Тема: Умовний оператор у Python</div>
 
     <!-- РЕЄСТРАЦІЯ -->
+
     <section class="card" id="registration">
+
         <h2>Дані учня</h2>
 
         <label for="surname">Прізвище</label>
@@ -297,6 +278,7 @@ pre {
         <input id="firstname" type="text" placeholder="Введіть ім’я">
 
         <label for="studentClass">Клас</label>
+
         <select id="studentClass">
             <option value="">Оберіть клас</option>
             <option>9-Б</option>
@@ -316,23 +298,30 @@ pre {
         </select>
 
         <div class="notice" style="margin-top:20px">
-            Тест містить 24 запитання різних типів.
+            Тест містить 48 запитань різних типів.
+            Кожне запитання оцінюється в 0,25 бала.
             Максимальна оцінка — 12 балів.
             Після завершення тесту відповіді буде передано вчителю.
         </div>
 
         <button onclick="startTest()">Розпочати тест</button>
+
         <button class="secondary hidden" id="newAttemptBtn"
-                onclick="newAttempt()">Почати нову спробу</button>
+                onclick="newAttempt()">
+            Почати нову спробу
+        </button>
+
     </section>
 
+
     <!-- ТЕСТ -->
+
     <section class="card hidden" id="testSection">
 
         <h2>Виконання тесту</h2>
 
         <div class="progress-text" id="progressText">
-            Опрацьовано 0 із 24 запитань
+            Опрацьовано 0 із 48 запитань
         </div>
 
         <div class="progress-box">
@@ -344,16 +333,25 @@ pre {
         <button onclick="finishTest()" id="finishBtn">
             Завершити тест
         </button>
+
     </section>
 
+
     <!-- РЕЗУЛЬТАТ -->
+
     <section class="card hidden success" id="resultSection">
+
         <h2>Тест завершено!</h2>
+
         <p>Ваші відповіді збережено.</p>
         <p>Результати передано вчителю.</p>
         <p>Дякуємо за виконання роботи!</p>
+
         <a href="https://sergiyko1984.github.io/interactives/"
-           style="color:#80caff">Повернутися на головну сторінку</a>
+           style="color:#80caff">
+            Повернутися на головну сторінку
+        </a>
+
     </section>
 
     <div class="footer">
@@ -361,6 +359,7 @@ pre {
     </div>
 
 </div>
+
 
 <script>
 
@@ -371,9 +370,9 @@ pre {
 const SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
 
-const STORAGE_KEY = "pidsumokRoz_python_v1";
+const STORAGE_KEY = "pidsumokRoz_python_v2";
 
-const TOTAL = 24;
+const TOTAL = 48;
 const MAX_POINTS = 12;
 
 let student = {};
@@ -384,9 +383,14 @@ let finished = false;
 
 // ==========================================
 // ЗАПИТАННЯ
+// УСІ ЗАПИТАННЯ — 0,25 БАЛА
 // ==========================================
 
 const questions = [
+
+/* ==========================================
+   1–16. ЗНАННЯ СИНТАКСИСУ ТА ПРАВИЛ
+   ========================================== */
 
 {
     type: "single",
@@ -404,7 +408,7 @@ const questions = [
 {
     type: "single",
     points: 0.25,
-    text: "Яке ключове слово використовується для виконання альтернативної гілки, якщо умова if хибна?",
+    text: "Яке ключове слово виконує альтернативну гілку, якщо умова if хибна?",
     options: ["for", "while", "else", "input"],
     correct: 2
 },
@@ -412,7 +416,7 @@ const questions = [
 {
     type: "single",
     points: 0.25,
-    text: "Яке ключове слово дає змогу перевірити додаткову умову?",
+    text: "Яке ключове слово використовують для перевірки додаткової умови?",
     options: ["elif", "print", "int", "range"],
     correct: 0
 },
@@ -428,37 +432,143 @@ const questions = [
 {
     type: "single",
     points: 0.25,
-    text: "Яке значення має логічний вираз 7 > 3?",
-    options: ["False", "True", "7", "3"],
+    text: "Який оператор означає «не дорівнює»?",
+    options: ["=", "==", "!=", "<="],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Який символ обов'язково ставиться після умови if?",
+    options: ["Крапка", "Кома", "Двокрапка", "Крапка з комою"],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Як називається відступ перед командами всередині умовної конструкції?",
+    options: [
+        "Коментар",
+        "Індентація",
+        "Змінна",
+        "Аргумент"
+    ],
     correct: 1
 },
 
 {
     type: "single",
     points: 0.25,
-    text: "Який символ обов'язково ставиться після умови в конструкції if?",
-    options: ["Крапка", "Крапка з комою", "Двокрапка", "Кома"],
+    text: "Який логічний оператор означає «І»?",
+    options: ["or", "not", "and", "else"],
     correct: 2
 },
 
 {
+    type: "single",
+    points: 0.25,
+    text: "Який логічний оператор означає «АБО»?",
+    options: ["and", "or", "not", "elif"],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Який логічний оператор виконує заперечення умови?",
+    options: ["not", "and", "or", "if"],
+    correct: 0
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яке значення повертає логічний вираз 12 >= 12?",
+    options: ["False", "True", "12", "0"],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Який результат порівняння 8 != 8?",
+    options: ["True", "8", "False", "Помилка"],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Що називають вкладеним умовним оператором?",
+    options: [
+        "Умову, записану всередині іншої умовної конструкції",
+        "Умову без двокрапки",
+        "Умову після циклу for",
+        "Умову, яка завжди істинна"
+    ],
+    correct: 0
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Який запис правильно реалізує скорочену умовну конструкцію в Python?",
+    options: [
+        "if a > 0 then print(a)",
+        "if a > 0: print(a)",
+        "if (a > 0) print(a)",
+        "if a > 0; print(a)"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Чи може конструкція if використовуватися без блоку else?",
+    options: [
+        "Ні, else обов'язковий",
+        "Так, else необов'язковий",
+        "Тільки разом із while",
+        "Тільки з функціями"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яка гілка виконується, якщо жодна з умов if та elif не є істинною, але присутній else?",
+    options: ["if", "elif", "else", "for"],
+    correct: 2
+},
+
+
+/* ==========================================
+   17–24. КІЛЬКА ПРАВИЛЬНИХ ВІДПОВІДЕЙ
+   ========================================== */
+
+{
     type: "multi",
-    points: 0.5,
+    points: 0.25,
     text: "Оберіть усі оператори порівняння Python.",
     options: [
         ">",
         "<",
         "==",
         "!=",
-        "and"
+        "and",
+        "or"
     ],
     correct: [0, 1, 2, 3]
 },
 
 {
     type: "multi",
-    points: 0.5,
-    text: "Оберіть логічні оператори Python.",
+    points: 0.25,
+    text: "Оберіть усі логічні оператори Python.",
     options: [
         "and",
         "or",
@@ -471,29 +581,89 @@ const questions = [
 
 {
     type: "multi",
-    points: 0.5,
-    text: "Які з наведених записів умов є правильними?",
+    points: 0.25,
+    text: "Оберіть усі правильні записи умов у Python.",
     options: [
         "if a > 5:",
         "if a == 5:",
         "if a != 5:",
-        "if a = 5:"
+        "if a = 5:",
+        "if a < 5:"
+    ],
+    correct: [0, 1, 2, 4]
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які твердження про умовний оператор правильні?",
+    options: [
+        "Умова має логічне значення",
+        "Після if записують умову",
+        "Команди гілки мають відступ",
+        "У кожній конструкції обов'язково потрібен else"
     ],
     correct: [0, 1, 2]
 },
 
 {
     type: "multi",
-    points: 0.5,
-    text: "Які твердження про умовний оператор є правильними?",
+    points: 0.25,
+    text: "Які з наведених виразів мають значення True?",
     options: [
-        "Умова може мати значення True або False",
-        "Після if записують умову",
-        "Команди всередині гілки мають відступ",
-        "У конструкції if завжди обов'язково має бути else"
+        "5 > 2",
+        "4 == 4",
+        "3 != 3",
+        "7 < 1",
+        "9 >= 9"
+    ],
+    correct: [0, 1, 4]
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які записи використовують для перевірки парності числа a?",
+    options: [
+        "a % 2 == 0",
+        "a % 2 != 1",
+        "a / 2 == 0",
+        "a // 2 == 0"
+    ],
+    correct: [0, 1]
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Оберіть правильні твердження про оператор elif.",
+    options: [
+        "Дозволяє перевірити додаткову умову",
+        "Може використовуватися після if",
+        "Може бути кілька elif в одній конструкції",
+        "Завжди виконується незалежно від умови",
+        "Замінює обов'язково всі оператори if"
     ],
     correct: [0, 1, 2]
 },
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які умови перевіряють, чи належить число x проміжку від 1 до 10 включно?",
+    options: [
+        "x >= 1 and x <= 10",
+        "1 <= x <= 10",
+        "x >= 1 or x <= 10",
+        "x > 1 and x < 10"
+    ],
+    correct: [0, 1]
+},
+
+
+/* ==========================================
+   25–28. ТАК / НІ
+   ========================================== */
 
 {
     type: "bool",
@@ -505,7 +675,7 @@ const questions = [
 {
     type: "bool",
     points: 0.25,
-    text: "У Python після умови if потрібно ставити двокрапку.",
+    text: "У Python після умови if обов'язково потрібно ставити двокрапку.",
     correct: true
 },
 
@@ -517,8 +687,20 @@ const questions = [
 },
 
 {
+    type: "bool",
+    points: 0.25,
+    text: "У Python оператор and повертає істинний результат, якщо обидві умови істинні.",
+    correct: true
+},
+
+
+/* ==========================================
+   29–42. АНАЛІЗ ФРАГМЕНТІВ КОДУ
+   ========================================== */
+
+{
     type: "output",
-    points: 0.75,
+    points: 0.25,
     text: "Що буде виведено на екран?",
     code: "a = 7\nif a > 5:\n    print('Так')\nelse:\n    print('Ні')",
     options: ["Так", "Ні", "7", "Помилка"],
@@ -527,7 +709,7 @@ const questions = [
 
 {
     type: "output",
-    points: 0.75,
+    points: 0.25,
     text: "Яке число буде виведено на екран?",
     code: "a = 4\nb = 9\nif a > b:\n    print(a)\nelse:\n    print(b)",
     options: ["4", "5", "9", "13"],
@@ -536,49 +718,125 @@ const questions = [
 
 {
     type: "output",
-    points: 0.75,
+    points: 0.25,
     text: "Що буде виведено на екран?",
     code: "x = 10\nif x % 2 == 0:\n    print('Парне')\nelse:\n    print('Непарне')",
-    options: [
-        "Непарне",
-        "Парне",
-        "10",
-        "0"
-    ],
+    options: ["Непарне", "Парне", "10", "0"],
     correct: 1
 },
 
 {
     type: "output",
-    points: 0.75,
+    points: 0.25,
     text: "Що буде виведено на екран?",
     code: "x = 3\nif x > 5:\n    print('Велике')\nelif x > 0:\n    print('Додатне')\nelse:\n    print('Інше')",
-    options: [
-        "Велике",
-        "Додатне",
-        "Інше",
-        "3"
-    ],
+    options: ["Велике", "Додатне", "Інше", "3"],
     correct: 1
 },
 
 {
     type: "output",
-    points: 0.75,
+    points: 0.25,
     text: "Що буде виведено на екран?",
     code: "a = 5\nb = 5\nif a > b:\n    print('A')\nelif a < b:\n    print('B')\nelse:\n    print('Рівні')",
+    options: ["A", "B", "Рівні", "5"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено на екран?",
+    code: "x = 8\nif x > 5 and x < 10:\n    print('Так')\nelse:\n    print('Ні')",
+    options: ["Так", "Ні", "8", "Помилка"],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено на екран?",
+    code: "a = 4\nif a < 3 or a > 6:\n    print('A')\nelse:\n    print('B')",
+    options: ["A", "B", "4", "Помилка"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Яке значення буде виведено?",
+    code: "x = 6\nif not x > 5:\n    print(1)\nelse:\n    print(2)",
+    options: ["1", "2", "6", "False"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено на екран?",
+    code: "a = 12\nif a % 3 == 0:\n    print('Так')\nelse:\n    print('Ні')",
+    options: ["Ні", "Так", "3", "0"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено на екран?",
+    code: "x = 15\nif x >= 20:\n    print('A')\nelif x >= 10:\n    print('B')\nelif x >= 5:\n    print('C')\nelse:\n    print('D')",
+    options: ["A", "B", "C", "D"],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено на екран?",
+    code: "a = 3\nb = 7\nif a < b:\n    if b > 5:\n        print('Так')\n    else:\n        print('Ні')\nelse:\n    print('Інше')",
+    options: ["Так", "Ні", "Інше", "3"],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено на екран?",
+    code: "x = 4\nif x > 0:\n    print('A')\nif x > 3:\n    print('B')",
     options: [
-        "A",
-        "B",
-        "Рівні",
-        "5"
+        "Тільки A",
+        "Тільки B",
+        "A і B",
+        "Нічого"
     ],
     correct: 2
 },
 
 {
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено на екран?",
+    code: "a = 10\nif a % 2 == 0:\n    a = a + 5\nelse:\n    a = a - 5\nprint(a)",
+    options: ["5", "10", "15", "20"],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено на екран?",
+    code: "x = 9\nif x > 10:\n    print('A')\nelif x > 5:\n    print('B')\nelif x > 0:\n    print('C')\nelse:\n    print('D')",
+    options: ["A", "B", "C", "D"],
+    correct: 1
+},
+
+
+/* ==========================================
+   43–46. УСТАНОВЛЕННЯ ВІДПОВІДНОСТІ
+   ========================================== */
+
+{
     type: "match",
-    points: 1,
+    points: 0.25,
     text: "Установіть відповідність між оператором порівняння та його призначенням.",
     pairs: [
         [">", "Більше"],
@@ -596,7 +854,7 @@ const questions = [
 
 {
     type: "match",
-    points: 1,
+    points: 0.25,
     text: "Установіть відповідність між логічним оператором та його призначенням.",
     pairs: [
         ["and", "І — обидві умови істинні"],
@@ -610,68 +868,59 @@ const questions = [
     ]
 },
 
-{
-    type: "match",
-    points: 1,
-    text: "Установіть відповідність між конструкцією та її призначенням.",
-    pairs: [
-        ["if", "Перевірка першої умови"],
-        ["elif", "Перевірка додаткової умови"],
-        ["else", "Альтернативна гілка"]
-    ],
-    options: [
-        "Альтернативна гілка",
-        "Перевірка додаткової умови",
-        "Перевірка першої умови"
-    ]
-},
+
+/* ==========================================
+   47–48. ПОСЛІДОВНІСТЬ КОМАНД
+   ========================================== */
 
 {
     type: "sequence",
-    points: 1/3,
+    points: 0.25,
     text: "Розташуйте команди у правильній послідовності для перевірки, чи є число додатним.",
     items: [
-        "a = int(input('Число: '))",
-        "if a > 0:",
         "    print('Додатне')",
-        "else:",
-        "    print('Не додатне')"
+        "a = int(input('Число: '))",
+        "    print('Не додатне')",
+        "if a > 0:",
+        "else:"
     ],
-    correct: [0, 1, 2, 3, 4]
+    correct: [2, 0, 4, 1, 3]
 },
 
 {
     type: "sequence",
-    points: 1/3,
-    text: "Розташуйте команди у правильній послідовності для визначення більшого з двох чисел.",
+    points: 0.25,
+    text: "Розташуйте команди у правильній послідовності для визначення, чи є число додатним, від'ємним або нулем.",
     items: [
-        "a = int(input('Перше число: '))",
-        "b = int(input('Друге число: '))",
-        "if a > b:",
-        "    print(a)",
         "else:",
-        "    print(b)"
+        "    print('Нуль')",
+        "x = int(input('Число: '))",
+        "    print('Від’ємне')",
+        "elif x == 0:",
+        "    print('Додатне')",
+        "if x > 0:"
     ],
-    correct: [0, 1, 2, 3, 4, 5]
-},
-
-{
-    type: "sequence",
-    points: 1/3,
-    text: "Розташуйте команди у правильній послідовності для визначення оцінки за кількістю балів: від 10 — «Високий», від 7 — «Достатній», інакше — «Початковий».",
-    items: [
-        "a = int(input('Бали: '))",
-        "if a >= 10:",
-        "    print('Високий')",
-        "elif a >= 7:",
-        "    print('Достатній')",
-        "else:",
-        "    print('Початковий')"
-    ],
-    correct: [0, 1, 2, 3, 4, 5, 6]
+    correct: [5, 4, 0, 6, 3, 2, 1]
 }
 
 ];
+
+
+// ==========================================
+// ПЕРЕВІРКА КІЛЬКОСТІ ТА БАЛІВ
+// ==========================================
+
+if (questions.length !== TOTAL) {
+    console.error("Помилка: кількість запитань не дорівнює 48!");
+}
+
+const calculatedMax = questions.reduce(
+    (sum, q) => sum + q.points, 0
+);
+
+if (Math.abs(calculatedMax - MAX_POINTS) > 0.000001) {
+    console.error("Помилка в максимальній кількості балів:", calculatedMax);
+}
 
 
 // ==========================================
@@ -689,7 +938,7 @@ function renderQuestions() {
         div.className = "question";
 
         let html = `<h3>Запитання ${index + 1}</h3>`;
-        html += `<p>${q.text}</p>`;
+        html += `<p>${escapeHTML(q.text)}</p>`;
 
         if (q.type === "single" || q.type === "output") {
 
@@ -698,6 +947,7 @@ function renderQuestions() {
             }
 
             q.options.forEach((option, i) => {
+
                 html += `
                 <label class="option">
                     <input type="radio"
@@ -712,6 +962,7 @@ function renderQuestions() {
         if (q.type === "multi") {
 
             q.options.forEach((option, i) => {
+
                 html += `
                 <label class="option">
                     <input type="checkbox"
@@ -731,6 +982,7 @@ function renderQuestions() {
                     onchange="saveAnswer(${index})">
                 <span>Так</span>
             </label>
+
             <label class="option">
                 <input type="radio" name="q${index}" value="false"
                     onchange="saveAnswer(${index})">
@@ -745,12 +997,16 @@ function renderQuestions() {
                 html += `
                 <div class="match-row">
                     <span>${escapeHTML(pair[0])}</span>
+
                     <select data-match="${i}"
                         onchange="saveAnswer(${index})">
+
                         <option value="">Оберіть відповідь</option>
+
                         ${q.options.map((opt, j) =>
                             `<option value="${j}">${escapeHTML(opt)}</option>`
                         ).join("")}
+
                     </select>
                 </div>`;
             });
@@ -763,12 +1019,16 @@ function renderQuestions() {
                 html += `
                 <div class="order-row">
                     <span>${escapeHTML(item)}</span>
+
                     <select data-order="${i}"
                         onchange="saveAnswer(${index})">
+
                         <option value="">Місце</option>
+
                         ${q.items.map((_, j) =>
                             `<option value="${j}">${j + 1}</option>`
                         ).join("")}
+
                     </select>
                 </div>`;
             });
@@ -866,6 +1126,10 @@ function saveAnswer(index) {
 }
 
 
+// ==========================================
+// ВІДНОВЛЕННЯ ВІДПОВІДЕЙ
+// ==========================================
+
 function restoreAnswers() {
 
     questions.forEach((q, index) => {
@@ -877,9 +1141,11 @@ function restoreAnswers() {
         if (q.type === "single" || q.type === "output") {
 
             if (answer !== null) {
+
                 const el = document.querySelector(
                     `input[name="q${index}"][value="${answer}"]`
                 );
+
                 if (el) el.checked = true;
             }
         }
@@ -887,9 +1153,11 @@ function restoreAnswers() {
         if (q.type === "multi" && Array.isArray(answer)) {
 
             answer.forEach(value => {
+
                 const el = document.querySelector(
                     `input[name="q${index}"][value="${value}"]`
                 );
+
                 if (el) el.checked = true;
             });
         }
@@ -908,6 +1176,7 @@ function restoreAnswers() {
             document.querySelectorAll(
                 `#questions .question:nth-child(${index + 1}) [data-match]`
             ).forEach((el, i) => {
+
                 el.value = answer[i] === null ? "" : answer[i];
             });
         }
@@ -917,6 +1186,7 @@ function restoreAnswers() {
             document.querySelectorAll(
                 `#questions .question:nth-child(${index + 1}) [data-order]`
             ).forEach((el, i) => {
+
                 el.value = answer[i] === null ? "" : answer[i];
             });
         }
@@ -956,7 +1226,9 @@ function isAnswered(index) {
 
 function updateProgress() {
 
-    const count = questions.filter((q, i) => isAnswered(i)).length;
+    const count = questions.filter(
+        (q, i) => isAnswered(i)
+    ).length;
 
     document.getElementById("progressText").textContent =
         `Опрацьовано ${count} із ${TOTAL} запитань`;
@@ -979,7 +1251,10 @@ function saveLocal() {
         finished
     };
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(data)
+    );
 }
 
 
@@ -1006,9 +1281,14 @@ function loadLocal() {
 
 function startTest() {
 
-    const surname = document.getElementById("surname").value.trim();
-    const firstname = document.getElementById("firstname").value.trim();
-    const className = document.getElementById("studentClass").value;
+    const surname =
+        document.getElementById("surname").value.trim();
+
+    const firstname =
+        document.getElementById("firstname").value.trim();
+
+    const className =
+        document.getElementById("studentClass").value;
 
     if (!surname || !firstname || !className) {
         alert("Заповніть усі поля!");
@@ -1019,8 +1299,14 @@ function startTest() {
 
     if (saved && saved.finished) {
 
-        document.getElementById("newAttemptBtn").classList.remove("hidden");
-        alert("Попередню спробу вже завершено. Для нового проходження натисніть «Почати нову спробу».");
+        document.getElementById("newAttemptBtn")
+            .classList.remove("hidden");
+
+        alert(
+            "Попередню спробу вже завершено. " +
+            "Для нового проходження натисніть «Почати нову спробу»."
+        );
+
         return;
     }
 
@@ -1046,12 +1332,20 @@ function startTest() {
         saveLocal();
     }
 
-    document.getElementById("surname").value = student.surname;
-    document.getElementById("firstname").value = student.firstname;
-    document.getElementById("studentClass").value = student.className;
+    document.getElementById("surname").value =
+        student.surname;
 
-    document.getElementById("registration").classList.add("hidden");
-    document.getElementById("testSection").classList.remove("hidden");
+    document.getElementById("firstname").value =
+        student.firstname;
+
+    document.getElementById("studentClass").value =
+        student.className;
+
+    document.getElementById("registration")
+        .classList.add("hidden");
+
+    document.getElementById("testSection")
+        .classList.remove("hidden");
 
     renderQuestions();
 }
@@ -1063,7 +1357,9 @@ function startTest() {
 
 function newAttempt() {
 
-    if (!confirm("Почати нову спробу? Попередні відповіді буде замінено.")) {
+    if (!confirm(
+        "Почати нову спробу? Попередні відповіді буде замінено."
+    )) {
         return;
     }
 
@@ -1081,9 +1377,14 @@ function newAttempt() {
 
     saveLocal();
 
-    document.getElementById("newAttemptBtn").classList.add("hidden");
-    document.getElementById("registration").classList.add("hidden");
-    document.getElementById("testSection").classList.remove("hidden");
+    document.getElementById("newAttemptBtn")
+        .classList.add("hidden");
+
+    document.getElementById("registration")
+        .classList.add("hidden");
+
+    document.getElementById("testSection")
+        .classList.remove("hidden");
 
     renderQuestions();
 }
@@ -1133,6 +1434,7 @@ function calculateScore() {
             let wrong = 0;
 
             selected.forEach(value => {
+
                 if (correct.includes(value)) {
                     right++;
                 } else {
@@ -1156,6 +1458,7 @@ function calculateScore() {
 
                 if (a[i] !== null &&
                     q.options[a[i]] === pair[1]) {
+
                     right++;
                 }
             });
@@ -1196,14 +1499,15 @@ function sendStatus(status, score = "") {
 
         exercise: "Підсумковий тест — Умовний оператор",
 
-        completed: questions.filter((q, i) => isAnswered(i)).length,
+        completed: questions.filter(
+            (q, i) => isAnswered(i)
+        ).length,
+
         total: TOTAL,
 
-        // Основні поля для таблиці
         points: score,
         maxPoints: MAX_POINTS,
 
-        // Додаткові поля для сумісності
         score: score,
         maxScore: MAX_POINTS,
 
@@ -1215,6 +1519,7 @@ function sendStatus(status, score = "") {
     };
 
     const body = new URLSearchParams();
+
     body.append("data", JSON.stringify(data));
 
     fetch(SCRIPT_URL, {
@@ -1222,7 +1527,11 @@ function sendStatus(status, score = "") {
         mode: "no-cors",
         body: body
     }).catch(error => {
-        console.log("Помилка надсилання результату:", error);
+
+        console.log(
+            "Помилка надсилання результату:",
+            error
+        );
     });
 }
 
@@ -1258,18 +1567,24 @@ function finishTest() {
 
     saveLocal();
 
-    // Оцінка передається вчителю, але не показується учню.
+    // Оцінка передається вчителю,
+    // але учневі не показується.
+
     sendStatus("Завершено", score);
 
-    document.getElementById("testSection").classList.add("hidden");
-    document.getElementById("resultSection").classList.remove("hidden");
+    document.getElementById("testSection")
+        .classList.add("hidden");
 
-    document.getElementById("registration").classList.add("hidden");
+    document.getElementById("resultSection")
+        .classList.remove("hidden");
+
+    document.getElementById("registration")
+        .classList.add("hidden");
 }
 
 
 // ==========================================
-// ПЕРЕВІРКА ЗБЕРЕЖЕНОЇ СПРОБИ ПРИ ЗАВАНТАЖЕННІ
+// ПЕРЕВІРКА ЗБЕРЕЖЕНОЇ СПРОБИ
 // ==========================================
 
 window.addEventListener("load", function() {
@@ -1289,7 +1604,8 @@ window.addEventListener("load", function() {
         document.getElementById("studentClass").value =
             saved.student?.className || "";
 
-        document.getElementById("newAttemptBtn").classList.remove("hidden");
+        document.getElementById("newAttemptBtn")
+            .classList.remove("hidden");
 
         return;
     }
