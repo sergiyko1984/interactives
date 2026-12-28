@@ -1,1 +1,1506 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Підсумковий тест — Лінійні алгоритми та розгалуження</title>
 
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: #eaf2ff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #70c5ff;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #b7c9df;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #10243d;
+    border: 1px solid #294663;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #80caff;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #dceaff;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #42617f;
+    background: #071a30;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 22px;
+    background: #1685d4;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover { background: #249cef; }
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.secondary { background: #405a75; }
+.secondary:hover { background: #526f8d; }
+
+.hidden { display: none !important; }
+
+.progress-box {
+    background: #071a30;
+    border-radius: 20px;
+    height: 12px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #25a5ee;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    color: #b9d8f2;
+    font-size: 14px;
+}
+
+.question {
+    background: #132c49;
+    border: 1px solid #345575;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.question h3 {
+    margin-top: 0;
+    color: #8ed1ff;
+    font-size: 17px;
+}
+
+.question p { line-height: 1.5; }
+
+.question-type {
+    display: inline-block;
+    color: #9fc8e8;
+    font-size: 13px;
+    margin-bottom: 8px;
+    padding: 5px 9px;
+    background: #0b2038;
+    border-radius: 6px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin: 7px 0;
+    background: #0b2038;
+    border: 1px solid #294663;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    color: #eaf2ff;
+    user-select: none;
+}
+
+.option:hover {
+    background: #173957;
+    border-color: #4c91c2;
+}
+
+.option input {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    accent-color: #29a9f2;
+    flex-shrink: 0;
+}
+
+.option span {
+    display: block;
+    flex: 1;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.option:has(input:checked) {
+    background: #16466b;
+    border-color: #35adf5;
+    box-shadow: 0 0 0 1px #35adf5;
+}
+
+.option:has(input:checked) span { color: #ffffff; }
+
+.option:has(input:focus-visible) {
+    outline: 2px solid #80caff;
+    outline-offset: 2px;
+}
+
+pre {
+    background: #061321;
+    color: #b9edc5;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.notice {
+    padding: 15px;
+    background: #183b54;
+    border-left: 4px solid #32a9ed;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.success {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.success h2 { color: #78e0a2; }
+
+.footer {
+    text-align: center;
+    color: #8fa9c4;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+@media(max-width: 650px) {
+    body { padding: 10px; }
+    .card { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Підсумковий тест</h1>
+    <div class="subtitle">Тема: Лінійні алгоритми та розгалуження в Python</div>
+
+    <section class="card" id="registration">
+        <h2>Дані учня</h2>
+
+        <label for="surname">Прізвище</label>
+        <input id="surname" type="text" placeholder="Введіть прізвище">
+
+        <label for="firstname">Ім’я</label>
+        <input id="firstname" type="text" placeholder="Введіть ім’я">
+
+        <label for="studentClass">Клас</label>
+        <select id="studentClass">
+            <option value="">Оберіть клас</option>
+            <option>9-Б</option>
+            <option>10-У</option>
+            <option>10-К</option>
+            <option>10-А/П</option>
+            <option>10-П/П</option>
+            <option>10-Т/П</option>
+            <option>11-А</option>
+            <option>11-І</option>
+            <option>11-К</option>
+            <option>11-У</option>
+            <option>11-П</option>
+            <option>11-М</option>
+            <option>11-Х</option>
+            <option>10-Технології</option>
+        </select>
+
+        <div class="notice" style="margin-top:20px">
+            Тест містить 48 запитань.
+            Максимальна оцінка — 12 балів.
+            За кожне запитання можна отримати до 0,25 бала.
+
+            <p><b>Увага!</b> У деяких запитаннях правильних відповідей декілька.
+            Уважно читайте умову та позначайте всі правильні варіанти.</p>
+
+            <p>Після завершення тесту відповіді буде передано вчителю.</p>
+        </div>
+
+        <button onclick="startTest()">Розпочати тест</button>
+        <button class="secondary hidden" id="newAttemptBtn"
+                onclick="newAttempt()">Почати нову спробу</button>
+    </section>
+
+    <section class="card hidden" id="testSection">
+
+        <h2>Виконання тесту</h2>
+
+        <div class="progress-text" id="progressText">
+            Опрацьовано 0 із 48 запитань
+        </div>
+
+        <div class="progress-box">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="questions"></div>
+
+        <button onclick="finishTest()" id="finishBtn">
+            Завершити тест
+        </button>
+    </section>
+
+    <section class="card hidden success" id="resultSection">
+        <h2>Тест завершено!</h2>
+        <p>Ваші відповіді збережено.</p>
+        <p>Результати передано вчителю.</p>
+        <p>Дякуємо за виконання роботи!</p>
+        <a href="https://sergiyko1984.github.io/interactives/"
+           style="color:#80caff">Повернутися на головну сторінку</a>
+    </section>
+
+    <div class="footer">
+        Інтерактивні матеріали · Інформатика
+    </div>
+
+</div>
+
+<script>
+
+// ==========================================
+// НАЛАШТУВАННЯ
+// ==========================================
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+
+const STORAGE_KEY = "pidsumokLin_python_v3";
+
+const TOTAL = 48;
+const MAX_POINTS = 12;
+
+let student = {};
+let answers = {};
+let attemptId = "";
+let finished = false;
+
+// ==========================================
+// ЗАПИТАННЯ
+// ==========================================
+
+// single — одна правильна відповідь
+// multi — декілька правильних відповідей
+// Кожне запитання оцінюється максимум у 0,25 бала.
+
+const questions = [
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Мандрівник записав маршрут до маяка: спочатку пройти 2 км, потім повернути ліворуч, далі пройти 500 м. Яка властивість алгоритму тут описана?",
+    "options": [
+        "Команди виконуються у визначеній послідовності",
+        "Команди повторюються до виконання умови",
+        "Наступна команда залежить від перевірки умови",
+        "Команди виконуються випадково"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "У майстерні винахідник створює програму для обчислення площі прямокутного прапора. Які дані потрібно ввести, щоб обчислити площу?",
+    "options": [
+        "Довжину та ширину",
+        "Довжину та периметр",
+        "Лише довжину",
+        "Ширину та колір"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Золота рибка попросила ввести довжину сторони квадрата. Який вираз правильно обчислює його периметр?",
+    "options": [
+        "a * a",
+        "4 * a",
+        "a + 4",
+        "a / 4"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "Мандрівник має 3 м мотузки, а потім знаходить ще 2. Що виведе програма?",
+    "code": "a = 3\nb = 2\nc = a + b\nprint(c)",
+    "options": [
+        "5",
+        "6",
+        "1",
+        "32"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "У шкільній їдальні купили 4 соки по 18 грн. Яку суму виведе програма?",
+    "code": "price = 18\nn = 4\nprint(price * n)",
+    "options": [
+        "22",
+        "72",
+        "14",
+        "184"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "На острові треба поділити 35 кокосів порівну між 5 мандрівниками. Що виведе програма?",
+    "code": "c = 35\nn = 5\nprint(c / n)",
+    "options": [
+        "7",
+        "7.0",
+        "30",
+        "175"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Яку функцію потрібно використати, щоб число, введене з клавіатури, стало дійсним числом?",
+    "options": [
+        "int(input())",
+        "float(input())",
+        "str(input())",
+        "print(input())"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "multi",
+    "points": 0.25,
+    "text": "У щоденнику дослідника записано кілька команд. Оберіть усі команди, що виконують перетворення типу даних.",
+    "options": [
+        "int(x)",
+        "float(x)",
+        "str(x)",
+        "print(x)",
+        "input(x)"
+    ],
+    "correct": [
+        0,
+        1,
+        2
+    ]
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "Золотій рибці потрібно обчислити середнє арифметичне чисел 8 і 12. Який результат буде виведено?",
+    "code": "a = 8\nb = 12\nprint((a + b) / 2)",
+    "options": [
+        "10",
+        "20",
+        "10.0",
+        "96"
+    ],
+    "correct": 2
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "У крамниці чарівника товар коштує 240 грн. Покупець має купон на знижку 25%. Яку суму знижки обчислить код?",
+    "code": "price = 240\np = 25\nd = price * p / 100\nprint(d)",
+    "options": [
+        "25",
+        "60",
+        "180",
+        "215"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Для обчислення кількості повних коробок із 29 яблук, якщо в одну коробку кладуть по 6 яблук, який оператор доречний?",
+    "options": [
+        "/",
+        "%",
+        "//",
+        "**"
+    ],
+    "correct": 2
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "На острові знайшли 29 перлин. У кожну скриньку кладуть по 6 перлин. Скільки перлин залишиться?",
+    "code": "print(29 % 6)",
+    "options": [
+        "4",
+        "5",
+        "6",
+        "23"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "multi",
+    "points": 0.25,
+    "text": "Які з наведених виразів у Python дадуть значення 12?",
+    "options": [
+        "3 * 4",
+        "18 - 6",
+        "36 // 3",
+        "2 ** 3",
+        "20 % 8"
+    ],
+    "correct": [
+        0,
+        1,
+        2
+    ]
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "У школі рахують середній бал за три контрольні: 8, 10 і 12. Що виведе програма?",
+    "code": "a = 8\nb = 10\nc = 12\nprint((a + b + c) / 3)",
+    "options": [
+        "10",
+        "30",
+        "10.0",
+        "9"
+    ],
+    "correct": 2
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Який оператор у Python використовується для піднесення числа до квадрату?",
+    "options": [
+        "^ 2",
+        "** 2",
+        "// 2",
+        "% 2"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "Мандрівник подолав 18 км за 3 години. Яку середню швидкість виведе програма?",
+    "code": "distance = 18\ntime = 3\nprint(distance / time)",
+    "options": [
+        "6",
+        "15",
+        "54",
+        "6.0"
+    ],
+    "correct": 3
+},
+
+{
+    "type": "multi",
+    "points": 0.25,
+    "text": "Які команди виведуть число 7?",
+    "options": [
+        "print(10 - 3)",
+        "print(21 // 3)",
+        "print(2 + 5)",
+        "print(14 % 7)",
+        "print(3 * 2)"
+    ],
+    "correct": [
+        0,
+        1,
+        2
+    ]
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "У програмі потрібно зберегти назву острова. Який тип даних найкраще підходить?",
+    "options": [
+        "int",
+        "float",
+        "str",
+        "bool"
+    ],
+    "correct": 2
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "Чарівник ввів число 4. Яке значення виведе програма?",
+    "code": "x = int(input())\nprint(x ** 2 + 3)",
+    "options": [
+        "16",
+        "19",
+        "7",
+        "43"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "У бібліотеці було 125 книжок. Привезли ще 37, а 18 видали читачам. Що виведе програма?",
+    "code": "a = 125\nb = 37\nc = 18\nprint(a + b - c)",
+    "options": [
+        "144",
+        "180",
+        "126",
+        "162"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Який результат має вираз 17 // 4?",
+    "options": [
+        "4.25",
+        "1",
+        "4",
+        "5"
+    ],
+    "correct": 2
+},
+
+{
+    "type": "multi",
+    "points": 0.25,
+    "text": "Які твердження про команду input() правильні?",
+    "options": [
+        "Отримує дані від користувача",
+        "Без перетворення повертає рядок",
+        "Автоматично перетворює введення на число",
+        "Може використовуватися для введення тексту"
+    ],
+    "correct": [
+        0,
+        1,
+        3
+    ]
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "У магазині купили 3 зошити по 24 грн і ручку за 18 грн. Яку суму виведе код?",
+    "code": "total = 3 * 24 + 18\nprint(total)",
+    "options": [
+        "90",
+        "72",
+        "96",
+        "114"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Що означає запис x = x + 5 у Python?",
+    "options": [
+        "Змінній x присвоюється її попереднє значення, збільшене на 5",
+        "Змінна x стає рівною 5 завжди",
+        "Змінна x ділиться на 5",
+        "Створюється нова змінна без значення"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "На острові є міст, який можна перейти, якщо рівень води нижчий за 3 метри. Яка конструкція Python дає змогу виконати різні дії залежно від цієї умови?",
+    "options": [
+        "if",
+        "for",
+        "while",
+        "def"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Одного разу в школі вчитель перевіряє оцінку. Який оператор порівняння означає «не дорівнює»?",
+    "options": [
+        "=",
+        "==",
+        "!=",
+        "<="
+    ],
+    "correct": 2
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "Золота рибка загадала число. Якщо x дорівнює 7, програма має вивести «Так». Що буде виведено для x = 7?",
+    "code": "x = 7\nif x == 7:\n    print('Так')\nelse:\n    print('Ні')",
+    "options": [
+        "Так",
+        "Ні",
+        "7",
+        "Помилка"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "Мандрівник має 80 монет. Якщо монет не менше 50, він може купити карту. Що виведе код?",
+    "code": "coins = 80\nif coins >= 50:\n    print('Карта')\nelse:\n    print('Без карти')",
+    "options": [
+        "Карта",
+        "Без карти",
+        "80",
+        "Помилка"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Який оператор логіки означає, що обидві умови мають бути істинними?",
+    "options": [
+        "or",
+        "not",
+        "and",
+        "if"
+    ],
+    "correct": 2
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Який оператор логіки означає, що достатньо істинності хоча б однієї з двох умов?",
+    "options": [
+        "and",
+        "or",
+        "not",
+        "elif"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Що перевіряє вираз not (x > 10)?",
+    "options": [
+        "x більше 10",
+        "x дорівнює 10",
+        "x не більше 10",
+        "x менше 10 обов’язково"
+    ],
+    "correct": 2
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "У чарівному магазині знижка діє, якщо покупка від 500 грн. Сума покупки — 650 грн. Що виведе програма?",
+    "code": "price = 650\nif price >= 500:\n    print('Знижка')\nelse:\n    print('Без знижки')",
+    "options": [
+        "Знижка",
+        "Без знижки",
+        "650",
+        "Помилка"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "У школі учень отримує повідомлення «Зараховано», якщо набрав не менше 7 балів. Він набрав 6. Що виведе код?",
+    "code": "points = 6\nif points >= 7:\n    print('Зараховано')\nelse:\n    print('Перездати')",
+    "options": [
+        "Зараховано",
+        "Перездати",
+        "6",
+        "7"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Для чого використовують elif у розгалуженні?",
+    "options": [
+        "Для перевірки додаткової умови, якщо попередня не виконалася",
+        "Для завершення програми",
+        "Для введення даних",
+        "Для повторення команд"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "Золотій рибці загадали число 0. Яке повідомлення виведе код?",
+    "code": "x = 0\nif x > 0:\n    print('Додатне')\nelif x < 0:\n    print('Від’ємне')\nelse:\n    print('Нуль')",
+    "options": [
+        "Додатне",
+        "Від’ємне",
+        "Нуль",
+        "0"
+    ],
+    "correct": 2
+},
+
+{
+    "type": "multi",
+    "points": 0.25,
+    "text": "Які з наведених виразів є правильними умовами Python?",
+    "options": [
+        "x > 5",
+        "x == 5",
+        "x = 5",
+        "x != 5",
+        "x => 5"
+    ],
+    "correct": [
+        0,
+        1,
+        3
+    ]
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "На острові скарб відкривається, якщо пароль дорівнює 314. Введено 300. Що буде виведено?",
+    "code": "password = 300\nif password == 314:\n    print('Скарб відкрито')\nelse:\n    print('Спробуй ще')",
+    "options": [
+        "Скарб відкрито",
+        "Спробуй ще",
+        "314",
+        "300"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "У шкільному конкурсі: 10 і більше балів — «Перемога», від 7 до 9 — «Фіналіст», менше 7 — «Учасник». Що виведе код для 8 балів?",
+    "code": "p = 8\nif p >= 10:\n    print('Перемога')\nelif p >= 7:\n    print('Фіналіст')\nelse:\n    print('Учасник')",
+    "options": [
+        "Перемога",
+        "Фіналіст",
+        "Учасник",
+        "8"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Який запис правильно перевіряє, що число x знаходиться в межах від 1 до 10 включно?",
+    "options": [
+        "x >= 1 and x <= 10",
+        "x >= 1 or x <= 10",
+        "x > 1 and x > 10",
+        "x == 1 and x == 10"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "multi",
+    "points": 0.25,
+    "text": "Мандрівник може пройти в печеру, якщо має ліхтар і ключ. Які умови правильно описують цю ситуацію?",
+    "options": [
+        "lamp == True and key == True",
+        "lamp and key",
+        "lamp or key",
+        "not lamp and key"
+    ],
+    "correct": [
+        0,
+        1
+    ]
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "У крамниці ціна товару 1200 грн. Якщо сума від 1000 грн, знижка 10%, інакше знижки немає. Яку ціну виведе програма?",
+    "code": "price = 1200\nif price >= 1000:\n    total = price * 0.9\nelse:\n    total = price\nprint(total)",
+    "options": [
+        "1200",
+        "1080.0",
+        "1100",
+        "120.0"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "У казці герой отримує нагороду: за 100 і більше балів — 3 зірки, за 70–99 — 2, інакше — 1. Що виведе код для 65 балів?",
+    "code": "p = 65\nif p >= 100:\n    print(3)\nelif p >= 70:\n    print(2)\nelse:\n    print(1)",
+    "options": [
+        "3",
+        "2",
+        "1",
+        "65"
+    ],
+    "correct": 2
+},
+
+{
+    "type": "multi",
+    "points": 0.25,
+    "text": "Які оператори порівняння можна використати в умовах Python?",
+    "options": [
+        "<",
+        ">",
+        "==",
+        "!=",
+        "+="
+    ],
+    "correct": [
+        0,
+        1,
+        2,
+        3
+    ]
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "На острові човен вирушає, якщо вітер не сильніший за 20 км/год і немає дощу. Вітер 15, дощу немає (rain = False). Що виведе код?",
+    "code": "wind = 15\nrain = False\nif wind <= 20 and not rain:\n    print('Вирушаємо')\nelse:\n    print('Чекаємо')",
+    "options": [
+        "Вирушаємо",
+        "Чекаємо",
+        "15",
+        "False"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "Одного разу в школі перевіряли, чи є число парним. Яке повідомлення виведе програма для 18?",
+    "code": "n = 18\nif n % 2 == 0:\n    print('Парне')\nelse:\n    print('Непарне')",
+    "options": [
+        "Парне",
+        "Непарне",
+        "18",
+        "0"
+    ],
+    "correct": 0
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Який результат має вираз (5 > 2) and (3 == 4)?",
+    "options": [
+        "True",
+        "False",
+        "5",
+        "Помилка"
+    ],
+    "correct": 1
+},
+
+{
+    "type": "single",
+    "points": 0.25,
+    "text": "Яка частина конструкції if виконується, коли жодна з попередніх умов не істинна?",
+    "options": [
+        "if",
+        "elif",
+        "else",
+        "and"
+    ],
+    "correct": 2
+},
+
+{
+    "type": "output",
+    "points": 0.25,
+    "text": "Золота рибка дає 2 монети, якщо бажання скромне (level = 1), і 5 монет в іншому випадку. Що виведе код для level = 2?",
+    "code": "level = 2\nif level == 1:\n    print(2)\nelse:\n    print(5)",
+    "options": [
+        "1",
+        "2",
+        "5",
+        "7"
+    ],
+    "correct": 2
+}
+
+];
+
+// ==========================================
+// ПЕРЕВІРКА СТРУКТУРИ ТЕСТУ
+// ==========================================
+
+if (questions.length !== TOTAL) {
+    console.error("Помилка: кількість запитань не дорівнює 48.");
+}
+
+questions.forEach((q, i) => {
+    if (q.type === "multi") {
+        if (!Array.isArray(q.correct) || q.correct.length < 2) {
+            console.error("Перевірте ключі запитання", i + 1);
+        }
+    }
+});
+
+// ==========================================
+// ВІДОБРАЖЕННЯ ЗАПИТАНЬ
+// ==========================================
+
+function renderQuestions() {
+
+    const box = document.getElementById("questions");
+    box.innerHTML = "";
+
+    questions.forEach((q, index) => {
+
+        const div = document.createElement("div");
+        div.className = "question";
+
+        let html = `<h3>Запитання ${index + 1}</h3>`;
+
+        if (q.type === "multi") {
+            html += `<div class="question-type">Оберіть усі правильні відповіді</div>`;
+        } else {
+            html += `<div class="question-type">Оберіть одну правильну відповідь</div>`;
+        }
+
+        html += `<p>${escapeHTML(q.text)}</p>`;
+
+        if (q.code) {
+            html += `<pre>${escapeHTML(q.code)}</pre>`;
+        }
+
+        q.options.forEach((option, i) => {
+
+            const inputType = q.type === "multi" ? "checkbox" : "radio";
+
+            html += `
+                <label class="option">
+                    <input type="${inputType}"
+                        name="q${index}"
+                        value="${i}"
+                        onchange="saveAnswer(${index})">
+                    <span>${escapeHTML(option)}</span>
+                </label>`;
+        });
+
+        div.innerHTML = html;
+        box.appendChild(div);
+    });
+
+    restoreAnswers();
+    updateProgress();
+}
+
+// ==========================================
+// ЗАХИСТ ТЕКСТУ
+// ==========================================
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+// ==========================================
+// ОТРИМАННЯ ВІДПОВІДЕЙ
+// ==========================================
+
+function getAnswer(index) {
+
+    const q = questions[index];
+
+    if (q.type === "multi") {
+
+        return Array.from(
+            document.querySelectorAll(`input[name="q${index}"]:checked`)
+        ).map(el => Number(el.value));
+    }
+
+    const selected = document.querySelector(
+        `input[name="q${index}"]:checked`
+    );
+
+    return selected ? Number(selected.value) : null;
+}
+
+// ==========================================
+// ЗБЕРЕЖЕННЯ ВІДПОВІДІ
+// ==========================================
+
+function saveAnswer(index) {
+
+    answers[index] = getAnswer(index);
+
+    saveLocal();
+    updateProgress();
+}
+
+function restoreAnswers() {
+
+    questions.forEach((q, index) => {
+
+        if (!(index in answers)) return;
+
+        const answer = answers[index];
+
+        if (q.type === "multi" && Array.isArray(answer)) {
+
+            answer.forEach(value => {
+
+                const el = document.querySelector(
+                    `input[name="q${index}"][value="${value}"]`
+                );
+
+                if (el) el.checked = true;
+            });
+
+        } else if (answer !== null && answer !== undefined) {
+
+            const el = document.querySelector(
+                `input[name="q${index}"][value="${answer}"]`
+            );
+
+            if (el) el.checked = true;
+        }
+    });
+}
+
+// ==========================================
+// ПРОГРЕС
+// ==========================================
+
+function isAnswered(index) {
+
+    const a = answers[index];
+
+    if (a === undefined || a === null) return false;
+
+    if (questions[index].type === "multi") {
+        return Array.isArray(a) && a.length > 0;
+    }
+
+    return true;
+}
+
+function updateProgress() {
+
+    const count = questions.filter(
+        (q, i) => isAnswered(i)
+    ).length;
+
+    document.getElementById("progressText").textContent =
+        `Опрацьовано ${count} із ${TOTAL} запитань`;
+
+    document.getElementById("progressBar").style.width =
+        (count / TOTAL * 100) + "%";
+}
+
+// ==========================================
+// ЛОКАЛЬНЕ ЗБЕРЕЖЕННЯ
+// ==========================================
+
+function saveLocal() {
+
+    const data = {
+        student,
+        answers,
+        attemptId,
+        finished
+    };
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function loadLocal() {
+
+    try {
+
+        const raw = localStorage.getItem(STORAGE_KEY);
+
+        if (!raw) return null;
+
+        return JSON.parse(raw);
+
+    } catch (e) {
+
+        return null;
+    }
+}
+
+// ==========================================
+// ПОЧАТОК ТЕСТУ
+// ==========================================
+
+function startTest() {
+
+    const surname = document.getElementById("surname").value.trim();
+    const firstname = document.getElementById("firstname").value.trim();
+    const className = document.getElementById("studentClass").value;
+
+    if (!surname || !firstname || !className) {
+        alert("Заповніть усі поля!");
+        return;
+    }
+
+    const saved = loadLocal();
+
+    if (saved && saved.finished) {
+
+        document.getElementById("newAttemptBtn").classList.remove("hidden");
+
+        alert("Попередню спробу вже завершено. Для нового проходження натисніть «Почати нову спробу».");
+        return;
+    }
+
+    if (saved && saved.attemptId) {
+
+        student = saved.student;
+        answers = saved.answers || {};
+        attemptId = saved.attemptId;
+        finished = false;
+
+    } else {
+
+        student = {
+            surname,
+            firstname,
+            className
+        };
+
+        answers = {};
+        attemptId = createAttemptId();
+        finished = false;
+
+        saveLocal();
+    }
+
+    document.getElementById("surname").value = student.surname;
+    document.getElementById("firstname").value = student.firstname;
+    document.getElementById("studentClass").value = student.className;
+
+    document.getElementById("registration").classList.add("hidden");
+    document.getElementById("testSection").classList.remove("hidden");
+
+    renderQuestions();
+}
+
+// ==========================================
+// НОВА СПРОБА
+// ==========================================
+
+function newAttempt() {
+
+    if (!confirm("Почати нову спробу? Попередні відповіді буде замінено.")) {
+        return;
+    }
+
+    localStorage.removeItem(STORAGE_KEY);
+
+    answers = {};
+    attemptId = createAttemptId();
+    finished = false;
+
+    student = {
+        surname: document.getElementById("surname").value.trim(),
+        firstname: document.getElementById("firstname").value.trim(),
+        className: document.getElementById("studentClass").value
+    };
+
+    saveLocal();
+
+    document.getElementById("newAttemptBtn").classList.add("hidden");
+    document.getElementById("registration").classList.add("hidden");
+    document.getElementById("testSection").classList.remove("hidden");
+
+    renderQuestions();
+}
+
+function createAttemptId() {
+
+    return "LIN-" + Date.now() + "-" +
+        Math.random().toString(36).substring(2, 8);
+}
+
+// ==========================================
+// ПІДРАХУНОК БАЛІВ
+// ==========================================
+
+function calculateScore() {
+
+    let score = 0;
+
+    questions.forEach((q, index) => {
+
+        const a = answers[index];
+
+        if (a === undefined || a === null) return;
+
+        if (q.type === "single" || q.type === "output") {
+
+            if (a === q.correct) {
+                score += q.points;
+            }
+        }
+
+        if (q.type === "multi") {
+
+            const correct = q.correct;
+            const selected = Array.isArray(a) ? a : [];
+
+            let right = 0;
+            let wrong = 0;
+
+            selected.forEach(value => {
+
+                if (correct.includes(value)) {
+                    right++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            // Часткове нарахування:
+            // правильні позначення додають частину бала;
+            // неправильні позначення зменшують результат.
+            const result = Math.max(
+                0,
+                (right - wrong) / correct.length
+            );
+
+            score += q.points * result;
+        }
+    });
+
+    // Максимальна оцінка — 12 балів.
+    return Math.min(
+        MAX_POINTS,
+        Math.round(score * 100) / 100
+    );
+}
+
+// ==========================================
+// НАДСИЛАННЯ РЕЗУЛЬТАТУ В GOOGLE SHEETS
+// ==========================================
+
+function sendStatus(status, score = "") {
+
+    const data = {
+
+        surname: student.surname,
+        firstName: student.firstname,
+        studentClass: student.className,
+
+        exercise: "Підсумковий тест — Лінійні алгоритми та розгалуження",
+
+        completed: questions.filter(
+            (q, i) => isAnswered(i)
+        ).length,
+
+        total: TOTAL,
+
+        points: score,
+        maxPoints: MAX_POINTS,
+
+        score: score,
+        maxScore: MAX_POINTS,
+
+        duration: "",
+        attemptId: attemptId,
+        status: status,
+
+        answers: answers
+    };
+
+    const body = new URLSearchParams();
+    body.append("data", JSON.stringify(data));
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: body
+    }).catch(error => {
+        console.log("Помилка надсилання результату:", error);
+    });
+}
+
+// ==========================================
+// ЗАВЕРШЕННЯ ТЕСТУ
+// ==========================================
+
+function finishTest() {
+
+    if (finished) return;
+
+    const unanswered = questions.filter(
+        (q, i) => !isAnswered(i)
+    ).length;
+
+    if (unanswered > 0) {
+
+        if (!confirm(
+            `Ви не відповіли на ${unanswered} запитань. Завершити тест?`
+        )) {
+            return;
+        }
+    }
+
+    if (!confirm("Ви впевнені, що хочете завершити тест?")) {
+        return;
+    }
+
+    const score = calculateScore();
+
+    finished = true;
+
+    saveLocal();
+
+    // Оцінка передається вчителю, але не показується учню.
+    sendStatus("Завершено", score);
+
+    document.getElementById("testSection").classList.add("hidden");
+    document.getElementById("resultSection").classList.remove("hidden");
+
+    document.getElementById("registration").classList.add("hidden");
+}
+
+// ==========================================
+// ПЕРЕВІРКА ЗБЕРЕЖЕНОЇ СПРОБИ
+// ==========================================
+
+window.addEventListener("load", function() {
+
+    const saved = loadLocal();
+
+    if (!saved) return;
+
+    if (saved.finished) {
+
+        document.getElementById("surname").value =
+            saved.student?.surname || "";
+
+        document.getElementById("firstname").value =
+            saved.student?.firstname || "";
+
+        document.getElementById("studentClass").value =
+            saved.student?.className || "";
+
+        document.getElementById("newAttemptBtn").classList.remove("hidden");
+
+        return;
+    }
+
+    if (saved.student && saved.attemptId) {
+
+        document.getElementById("surname").value =
+            saved.student.surname || "";
+
+        document.getElementById("firstname").value =
+            saved.student.firstname || "";
+
+        document.getElementById("studentClass").value =
+            saved.student.className || "";
+    }
+});
+
+</script>
+
+</body>
+</html>
