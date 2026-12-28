@@ -1,1 +1,1523 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Підсумковий тест — Інформація та лінійні алгоритми</title>
 
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #071426;
+    color: #eaf2ff;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #70c5ff;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #b7c9df;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #10243d;
+    border: 1px solid #294663;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #80caff;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    margin: 12px 0 6px;
+    color: #dceaff;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #42617f;
+    background: #071a30;
+    color: white;
+    font-size: 16px;
+}
+
+button {
+    border: 0;
+    border-radius: 9px;
+    padding: 13px 22px;
+    background: #1685d4;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover { background: #249cef; }
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.secondary { background: #405a75; }
+.secondary:hover { background: #526f8d; }
+
+.hidden { display: none !important; }
+
+.progress-box {
+    background: #071a30;
+    border-radius: 20px;
+    height: 12px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #25a5ee;
+    transition: width 0.3s;
+}
+
+.progress-text {
+    color: #b9d8f2;
+    font-size: 14px;
+}
+
+.question {
+    background: #132c49;
+    border: 1px solid #345575;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+}
+
+.question h3 {
+    margin-top: 0;
+    color: #8ed1ff;
+    font-size: 17px;
+}
+
+.question p { line-height: 1.5; }
+
+.question-type {
+    display: inline-block;
+    color: #9fc8e8;
+    font-size: 13px;
+    margin-bottom: 8px;
+    padding: 5px 9px;
+    background: #0b2038;
+    border-radius: 6px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin: 7px 0;
+    background: #0b2038;
+    border: 1px solid #294663;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    color: #eaf2ff;
+    user-select: none;
+}
+
+.option:hover {
+    background: #173957;
+    border-color: #4c91c2;
+}
+
+.option input {
+    width: 19px;
+    height: 19px;
+    min-width: 19px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    accent-color: #29a9f2;
+    flex-shrink: 0;
+}
+
+.option span {
+    display: block;
+    flex: 1;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.option:has(input:checked) {
+    background: #16466b;
+    border-color: #35adf5;
+    box-shadow: 0 0 0 1px #35adf5;
+}
+
+.option:has(input:checked) span { color: #ffffff; }
+
+.option:has(input:focus-visible) {
+    outline: 2px solid #80caff;
+    outline-offset: 2px;
+}
+
+pre {
+    background: #061321;
+    color: #b9edc5;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.notice {
+    padding: 15px;
+    background: #183b54;
+    border-left: 4px solid #32a9ed;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.success {
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.success h2 { color: #78e0a2; }
+
+.footer {
+    text-align: center;
+    color: #8fa9c4;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+@media(max-width: 650px) {
+    body { padding: 10px; }
+    .card { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Підсумковий тест</h1>
+    <div class="subtitle">
+        Тема: Інформація, кодування інформації та лінійні алгоритми
+    </div>
+
+    <section class="card" id="registration">
+
+        <h2>Дані учня</h2>
+
+        <label for="surname">Прізвище</label>
+        <input id="surname" type="text" placeholder="Введіть прізвище">
+
+        <label for="firstname">Ім’я</label>
+        <input id="firstname" type="text" placeholder="Введіть ім’я">
+
+        <label for="studentClass">Клас</label>
+        <select id="studentClass">
+            <option value="">Оберіть клас</option>
+            <option>9-Б</option>
+            <option>10-У</option>
+            <option>10-К</option>
+            <option>10-А/П</option>
+            <option>10-П/П</option>
+            <option>10-Т/П</option>
+            <option>11-А</option>
+            <option>11-І</option>
+            <option>11-К</option>
+            <option>11-У</option>
+            <option>11-П</option>
+            <option>11-М</option>
+            <option>11-Х</option>
+            <option>11-Т</option>
+            <option>10-Технології</option>
+        </select>
+
+        <div class="notice" style="margin-top:20px">
+            Тест містить 48 запитань.
+            Максимальна оцінка — 12 балів.
+            За кожне запитання можна отримати до 0,25 бала.
+
+            <p><b>Увага!</b> У деяких запитаннях правильних відповідей декілька.
+            Уважно читайте умову та позначайте всі правильні варіанти.</p>
+
+            <p>Після завершення тесту відповіді буде передано вчителю.</p>
+        </div>
+
+        <button onclick="startTest()">Розпочати тест</button>
+
+        <button class="secondary hidden" id="newAttemptBtn"
+                onclick="newAttempt()">Почати нову спробу</button>
+    </section>
+
+    <section class="card hidden" id="testSection">
+
+        <h2>Виконання тесту</h2>
+
+        <div class="progress-text" id="progressText">
+            Опрацьовано 0 із 48 запитань
+        </div>
+
+        <div class="progress-box">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <div id="questions"></div>
+
+        <button onclick="finishTest()" id="finishBtn">
+            Завершити тест
+        </button>
+    </section>
+
+    <section class="card hidden success" id="resultSection">
+        <h2>Тест завершено!</h2>
+        <p>Ваші відповіді збережено.</p>
+        <p>Результати передано вчителю.</p>
+        <p>Дякуємо за виконання роботи!</p>
+        <a href="https://sergiyko1984.github.io/interactives/"
+           style="color:#80caff">Повернутися на головну сторінку</a>
+    </section>
+
+    <div class="footer">
+        Інтерактивні матеріали · Інформатика
+    </div>
+
+</div>
+
+<script>
+
+// ==========================================
+// НАЛАШТУВАННЯ
+// ==========================================
+
+const SCRIPT_URL =
+"https://script.google.com/macros/s/AKfycbyND1Q5GS-iqYPZerl4ax7t9qtNqciBQ6gA8_ttui7zpvy3eW3pvUV5RgseHhtDksnO2A/exec";
+
+const STORAGE_KEY = "pidsumokInfoLinear_v1";
+
+const TOTAL = 48;
+const MAX_POINTS = 12;
+
+let student = {};
+let answers = {};
+let attemptId = "";
+let finished = false;
+
+// ==========================================
+// ЗАПИТАННЯ
+// ==========================================
+
+// single — одна правильна відповідь
+// multi — декілька правильних відповідей
+// output — завдання на визначення результату виконання коду
+// Кожне запитання оцінюється максимум у 0,25 бала.
+
+const questions = [
+
+/* ==========================================
+   БЛОК 1. ІНФОРМАЦІЯ ТА ІНФОРМАЦІЙНІ ПРОЦЕСИ
+   ========================================== */
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Оберіть усі твердження, які правильно характеризують інформацію.",
+    options: [
+        "Інформація може бути подана в різних формах",
+        "Інформація завжди має лише текстову форму",
+        "Інформація може передаватися між людьми та пристроями",
+        "Однакові повідомлення завжди мають однакову цінність для всіх",
+        "Інформація може використовуватися для прийняття рішень"
+    ],
+    correct: [0, 2, 4]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Учень отримав повідомлення: «Температура повітря становить 18 °C». Яка характеристика інформації найбільше залежить від того, чи відповідає це повідомлення реальній температурі?",
+    options: [
+        "Повнота",
+        "Достовірність",
+        "Зрозумілість",
+        "Актуальність"
+    ],
+    correct: 1
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які з наведених ситуацій є прикладами отримання інформації?",
+    options: [
+        "Людина читає прогноз погоди",
+        "Комп'ютер записує файл на диск",
+        "Учень слухає пояснення вчителя",
+        "Датчик вимірює температуру",
+        "Принтер друкує документ"
+    ],
+    correct: [0, 2, 3]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Який інформаційний процес відбувається, коли учень надсилає файл однокласнику через електронну пошту?",
+    options: [
+        "Зберігання",
+        "Опрацювання",
+        "Передавання",
+        "Видалення"
+    ],
+    correct: 2
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Оберіть усі приклади опрацювання інформації.",
+    options: [
+        "Обчислення середнього бала учня",
+        "Сортування списку прізвищ",
+        "Збереження фотографії на флешнакопичувачі",
+        "Порівняння двох значень температури",
+        "Передавання повідомлення мережею"
+    ],
+    correct: [0, 1, 3]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "У базі даних зберігаються відомості про учнів. Після зміни адреси учня відповідний запис оновили. Який процес виконали?",
+    options: [
+        "Передавання інформації",
+        "Опрацювання та оновлення інформації",
+        "Кодування звуку",
+        "Відтворення інформації"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яка властивість інформації означає, що її достатньо для прийняття правильного рішення?",
+    options: [
+        "Повнота",
+        "Суб'єктивність",
+        "Форматування",
+        "Стиснення"
+    ],
+    correct: 0
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які з наведених прикладів демонструють зберігання інформації?",
+    options: [
+        "Запис тексту на SSD",
+        "Запам'ятовування номера телефону",
+        "Надсилання листа електронною поштою",
+        "Збереження фотографії в хмарному сховищі",
+        "Обчислення суми двох чисел"
+    ],
+    correct: [0, 1, 3]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Повідомлення про розклад уроків було правильним минулого тижня, але сьогодні розклад змінили. Якої властивості інформації йому тепер бракує?",
+    options: [
+        "Зрозумілості",
+        "Актуальності",
+        "Об'єктивності",
+        "Повноти"
+    ],
+    correct: 1
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які пристрої можуть бути джерелами інформації для комп'ютерної системи?",
+    options: [
+        "Клавіатура",
+        "Мікрофон",
+        "Сканер",
+        "Монітор",
+        "Вебкамера"
+    ],
+    correct: [0, 1, 2, 4]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яка послідовність найточніше описує типовий процес роботи з інформацією під час підготовки звіту?",
+    options: [
+        "Отримання → опрацювання → зберігання → передавання",
+        "Видалення → передавання → отримання → знищення",
+        "Зберігання → видалення → опрацювання → отримання",
+        "Передавання → видалення → кодування → знищення"
+    ],
+    correct: 0
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які твердження щодо інформаційних процесів правильні?",
+    options: [
+        "Під час передавання інформація може змінювати форму подання",
+        "Зберігання інформації дає змогу використати її пізніше",
+        "Опрацювання інформації завжди означає її видалення",
+        "Одна інформаційна система може виконувати декілька інформаційних процесів",
+        "Передавання інформації можливе лише між людьми"
+    ],
+    correct: [0, 1, 3]
+},
+
+/* ==========================================
+   БЛОК 2. КОДУВАННЯ ІНФОРМАЦІЇ
+   ========================================== */
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Що називають кодуванням інформації?",
+    options: [
+        "Видалення зайвих даних",
+        "Перетворення повідомлення за певними правилами в іншу форму подання",
+        "Збільшення розміру файла",
+        "Переміщення інформації між папками"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Для чого використовують таблиці кодування символів?",
+    options: [
+        "Для встановлення відповідності між символами та їхніми кодами",
+        "Для автоматичного видалення тексту",
+        "Для вимірювання швидкості процесора",
+        "Для створення резервних копій"
+    ],
+    correct: 0
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які об'єкти можна кодувати за допомогою цифрових даних?",
+    options: [
+        "Текст",
+        "Зображення",
+        "Звук",
+        "Відео",
+        "Лише математичні формули"
+    ],
+    correct: [0, 1, 2, 3]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яке призначення кодування кольорів у цифровому зображенні?",
+    options: [
+        "Подання кольорів числовими значеннями",
+        "Збільшення фізичного розміру монітора",
+        "Заміна всіх пікселів символами",
+        "Видалення інформації про яскравість"
+    ],
+    correct: 0
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "У системі RGB колір задається значеннями трьох основних складових. Які це складові?",
+    options: [
+        "Жовтий, чорний, білий",
+        "Червоний, зелений, синій",
+        "Блакитний, пурпурний, жовтий",
+        "Чорний, сірий, білий"
+    ],
+    correct: 1
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які твердження щодо цифрового кодування звуку правильні?",
+    options: [
+        "Звук можна подати послідовністю числових значень",
+        "Під час оцифрування вимірюють значення сигналу через певні проміжки часу",
+        "Цифровий звук не може зберігатися у файлах",
+        "Частота дискретизації впливає на подання звукового сигналу",
+        "Будь-який звук обов'язково кодується лише одним бітом"
+    ],
+    correct: [0, 1, 3]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Що таке піксель у цифровому растровому зображенні?",
+    options: [
+        "Найменший елемент растрового зображення",
+        "Назва графічного редактора",
+        "Одиниця вимірювання швидкості передавання",
+        "Формат текстового документа"
+    ],
+    correct: 0
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яка характеристика зображення визначає кількість пікселів по горизонталі та вертикалі?",
+    options: [
+        "Роздільна здатність",
+        "Частота процесора",
+        "Тривалість відтворення",
+        "Гучність"
+    ],
+    correct: 0
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Оберіть усі правильні твердження про кодування тексту.",
+    options: [
+        "Кожному символу можна поставити у відповідність числовий код",
+        "Для подання тексту комп'ютер використовує двійкові дані",
+        "Один символ за будь-яких умов обов'язково займає рівно 1 байт",
+        "Unicode підтримує кодування символів багатьох мов",
+        "Кодування тексту не пов'язане з поданням символів"
+    ],
+    correct: [0, 1, 3]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яка основна перевага використання єдиного стандарту кодування символів?",
+    options: [
+        "Забезпечення узгодженого подання символів у різних системах",
+        "Автоматичне збільшення швидкості інтернету",
+        "Зменшення кількості всіх файлів",
+        "Повне усунення помилок у програмах"
+    ],
+    correct: 0
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які дії можуть бути частиною перетворення аналогового сигналу на цифровий?",
+    options: [
+        "Дискретизація",
+        "Квантування",
+        "Кодування отриманих значень",
+        "Фізичне друкування сигналу",
+        "Видалення всіх вимірювань"
+    ],
+    correct: [0, 1, 2]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Чому для передавання мультимедійних даних використовують кодування?",
+    options: [
+        "Щоб подати дані у формі, придатній для зберігання та передавання цифровими системами",
+        "Щоб повністю усунути потребу в пам'яті",
+        "Щоб зробити будь-який файл однакового розміру",
+        "Щоб замінити всі дані текстом"
+    ],
+    correct: 0
+},
+
+/* ==========================================
+   БЛОК 3. ДВІЙКОВЕ КОДУВАННЯ
+   ========================================== */
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Скільки різних значень можна подати за допомогою одного біта?",
+    options: [
+        "1",
+        "2",
+        "4",
+        "8"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Скільки різних комбінацій можна утворити за допомогою 4 бітів?",
+    options: [
+        "4",
+        "8",
+        "16",
+        "32"
+    ],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яке десяткове число відповідає двійковому запису 1011?",
+    options: [
+        "9",
+        "10",
+        "11",
+        "13"
+    ],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Який двійковий запис відповідає десятковому числу 13?",
+    options: [
+        "1011",
+        "1101",
+        "1110",
+        "1001"
+    ],
+    correct: 1
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Яке десяткове число закодовано послідовністю 110101₂?",
+    code: "110101₂ = ?₁₀",
+    options: [
+        "45",
+        "51",
+        "53",
+        "55"
+    ],
+    correct: 2
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яке число в десятковій системі відповідає двійковому числу 100000₂?",
+    options: [
+        "16",
+        "24",
+        "32",
+        "64"
+    ],
+    correct: 2
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які з наведених двійкових чисел відповідають непарним десятковим числам?",
+    options: [
+        "1010₂",
+        "1011₂",
+        "1101₂",
+        "1000₂",
+        "1111₂"
+    ],
+    correct: [1, 2, 4]
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Яке десяткове число відповідає двійковому запису 111111₂?",
+    options: [
+        "31",
+        "32",
+        "63",
+        "64"
+    ],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Скільки бітів потрібно для подання 32 різних варіантів?",
+    code: "2 ** n = 32",
+    options: [
+        "4",
+        "5",
+        "6",
+        "8"
+    ],
+    correct: 1
+},
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Скільки байтів містить 64 біти?",
+    options: [
+        "4",
+        "6",
+        "8",
+        "16"
+    ],
+    correct: 2
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Оберіть усі правильні твердження.",
+    options: [
+        "1 байт дорівнює 8 бітам",
+        "2 байти дорівнюють 16 бітам",
+        "1 біт може мати 10 різних значень",
+        "8 бітами можна подати 256 різних комбінацій",
+        "4 біти можуть утворити 32 різні комбінації"
+    ],
+    correct: [0, 1, 3]
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Який результат буде отримано після виконання програми?",
+    code: "x = 0b10110\nprint(x)",
+    options: [
+        "10110",
+        "20",
+        "22",
+        "24"
+    ],
+    correct: 2
+},
+
+/* ==========================================
+   БЛОК 4. ЛІНІЙНІ АЛГОРИТМИ
+   ========================================== */
+
+{
+    type: "single",
+    points: 0.25,
+    text: "Що є основною ознакою лінійного алгоритму?",
+    options: [
+        "Команди виконуються послідовно, одна за одною",
+        "Команди виконуються лише за певної умови",
+        "Команди повторюються до отримання результату",
+        "Команди виконуються у випадковому порядку"
+    ],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено на екран?",
+    code: "a = 7\nb = 4\nc = a * 2 + b\nprint(c)",
+    options: [
+        "18",
+        "22",
+        "15",
+        "28"
+    ],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Визначте результат виконання програми.",
+    code: "a = 7\nb = 3\nc = a + b * 4\nd = c - 6\nprint(d)",
+    options: [
+        "40",
+        "30",
+        "33",
+        "44"
+    ],
+    correct: 2
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Яке значення буде виведено?",
+    code: "a = 7\nb = 14\nc = a + b // 2\nprint(c)",
+    options: [
+        "14",
+        "10.5",
+        "21",
+        "7"
+    ],
+    correct: 0
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які фрагменти коду правильно обчислюють площу прямокутника зі сторонами a і b?",
+    options: [
+        "s = a * b",
+        "s = b * a",
+        "s = a + b",
+        "s = 2 * (a + b)",
+        "s = a ** b"
+    ],
+    correct: [0, 1]
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що виведе програма?",
+    code: "a = 15\nb = 4\nc = a // b\nd = c + b\nprint(d)",
+    options: [
+        "7",
+        "7.75",
+        "8",
+        "19"
+    ],
+    correct: 0
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Оберіть усі правильні твердження щодо коду.",
+    code: "a = 5\nb = 2\nc = a / b",
+    options: [
+        "Змінна a має тип int",
+        "Змінна b має тип int",
+        "Змінна c має тип float",
+        "Змінна c має тип str",
+        "Змінна c дорівнює 2.5"
+    ],
+    correct: [0, 1, 2, 4]
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Яку суму буде виведено після виконання програми?",
+    code: "price = 800\ndiscount = price * 0.15\nresult = price - discount + 40\nprint(result)",
+    options: [
+        "720",
+        "680",
+        "760",
+        "840"
+    ],
+    correct: 0
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Що буде виведено після виконання всіх команд?",
+    code: "a = 17 / 5\nb = 17 // 5\nc = 17 % 5\nprint(a + b + c)",
+    options: [
+        "8.4",
+        "10.4",
+        "9.4",
+        "12.4"
+    ],
+    correct: 0
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Які команди правильно зчитують введене користувачем число як числове значення?",
+    options: [
+        "x = int(input())",
+        "x = float(input())",
+        "x = input()",
+        "x = str(input())",
+        "x = int(float(input()))"
+    ],
+    correct: [0, 1, 4]
+},
+
+{
+    type: "multi",
+    points: 0.25,
+    text: "Оберіть усі правильні твердження щодо виконання цього коду.",
+    code: "a = 10\nb = a\na = 15\nb = b + 2",
+    options: [
+        "Після першого присвоєння b дорівнює 10",
+        "Після третього рядка a дорівнює 15",
+        "Після останнього рядка b дорівнює 17",
+        "Після останнього рядка a дорівнює 12",
+        "Значення a і b після виконання коду однакові"
+    ],
+    correct: [0, 1, 2]
+},
+
+{
+    type: "output",
+    points: 0.25,
+    text: "Визначте результат виконання програми.",
+    code: "x = 2\ny = 5\nx = x + y\ny = x * 2\nx = y - x\nprint(x + y)",
+    options: [
+        "19",
+        "14",
+        "21",
+        "17"
+    ],
+    correct: 2
+}
+
+];
+
+// ==========================================
+// ПЕРЕВІРКА СТРУКТУРИ ТЕСТУ
+// ==========================================
+
+if (questions.length !== TOTAL) {
+    console.error(
+        "Помилка: кількість запитань становить " +
+        questions.length + " замість " + TOTAL
+    );
+}
+
+questions.forEach((q, i) => {
+
+    if (q.type === "multi") {
+        if (!Array.isArray(q.correct) || q.correct.length < 2) {
+            console.error("Перевірте ключі запитання", i + 1);
+        }
+    }
+
+    if (q.type === "single" || q.type === "output") {
+        if (!Number.isInteger(q.correct) ||
+            q.correct < 0 ||
+            q.correct >= q.options.length) {
+            console.error("Некоректний ключ запитання", i + 1);
+        }
+    }
+});
+
+// ==========================================
+// ВІДОБРАЖЕННЯ ЗАПИТАНЬ
+// ==========================================
+
+function renderQuestions() {
+
+    const box = document.getElementById("questions");
+    box.innerHTML = "";
+
+    questions.forEach((q, index) => {
+
+        const div = document.createElement("div");
+        div.className = "question";
+
+        let html = `<h3>Запитання ${index + 1}</h3>`;
+
+        if (q.type === "multi") {
+            html += `<div class="question-type">Оберіть усі правильні відповіді</div>`;
+        } else {
+            html += `<div class="question-type">Оберіть одну правильну відповідь</div>`;
+        }
+
+        html += `<p>${escapeHTML(q.text)}</p>`;
+
+        if (q.code) {
+            html += `<pre>${escapeHTML(q.code)}</pre>`;
+        }
+
+        q.options.forEach((option, i) => {
+
+            const inputType = q.type === "multi" ? "checkbox" : "radio";
+
+            html += `
+                <label class="option">
+                    <input type="${inputType}"
+                        name="q${index}"
+                        value="${i}"
+                        onchange="saveAnswer(${index})">
+                    <span>${escapeHTML(option)}</span>
+                </label>`;
+        });
+
+        div.innerHTML = html;
+        box.appendChild(div);
+    });
+
+    restoreAnswers();
+    updateProgress();
+}
+
+// ==========================================
+// ЗАХИСТ ТЕКСТУ
+// ==========================================
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+// ==========================================
+// ОТРИМАННЯ ВІДПОВІДЕЙ
+// ==========================================
+
+function getAnswer(index) {
+
+    const q = questions[index];
+
+    if (q.type === "multi") {
+
+        return Array.from(
+            document.querySelectorAll(`input[name="q${index}"]:checked`)
+        ).map(el => Number(el.value));
+    }
+
+    const selected = document.querySelector(
+        `input[name="q${index}"]:checked`
+    );
+
+    return selected ? Number(selected.value) : null;
+}
+
+// ==========================================
+// ЗБЕРЕЖЕННЯ ВІДПОВІДІ
+// ==========================================
+
+function saveAnswer(index) {
+
+    answers[index] = getAnswer(index);
+
+    saveLocal();
+    updateProgress();
+}
+
+// ==========================================
+// ВІДНОВЛЕННЯ ВІДПОВІДЕЙ
+// ==========================================
+
+function restoreAnswers() {
+
+    questions.forEach((q, index) => {
+
+        if (!(index in answers)) return;
+
+        const answer = answers[index];
+
+        if (q.type === "multi" && Array.isArray(answer)) {
+
+            answer.forEach(value => {
+
+                const el = document.querySelector(
+                    `input[name="q${index}"][value="${value}"]`
+                );
+
+                if (el) el.checked = true;
+            });
+
+        } else if (answer !== null && answer !== undefined) {
+
+            const el = document.querySelector(
+                `input[name="q${index}"][value="${answer}"]`
+            );
+
+            if (el) el.checked = true;
+        }
+    });
+}
+
+// ==========================================
+// ПРОГРЕС
+// ==========================================
+
+function isAnswered(index) {
+
+    const a = answers[index];
+
+    if (a === undefined || a === null) return false;
+
+    if (questions[index].type === "multi") {
+        return Array.isArray(a) && a.length > 0;
+    }
+
+    return true;
+}
+
+function updateProgress() {
+
+    const count = questions.filter(
+        (q, i) => isAnswered(i)
+    ).length;
+
+    document.getElementById("progressText").textContent =
+        `Опрацьовано ${count} із ${TOTAL} запитань`;
+
+    document.getElementById("progressBar").style.width =
+        (count / TOTAL * 100) + "%";
+}
+
+// ==========================================
+// ЛОКАЛЬНЕ ЗБЕРЕЖЕННЯ
+// ==========================================
+
+function saveLocal() {
+
+    const data = {
+        student,
+        answers,
+        attemptId,
+        finished
+    };
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+function loadLocal() {
+
+    try {
+
+        const raw = localStorage.getItem(STORAGE_KEY);
+
+        if (!raw) return null;
+
+        return JSON.parse(raw);
+
+    } catch (e) {
+
+        return null;
+    }
+}
+
+// ==========================================
+// ПОЧАТОК ТЕСТУ
+// ==========================================
+
+function startTest() {
+
+    const surname = document.getElementById("surname").value.trim();
+    const firstname = document.getElementById("firstname").value.trim();
+    const className = document.getElementById("studentClass").value;
+
+    if (!surname || !firstname || !className) {
+        alert("Заповніть усі поля!");
+        return;
+    }
+
+    const saved = loadLocal();
+
+    if (saved && saved.finished) {
+
+        document.getElementById("newAttemptBtn").classList.remove("hidden");
+
+        alert("Попередню спробу вже завершено. Для нового проходження натисніть «Почати нову спробу».");
+        return;
+    }
+
+    if (saved && saved.attemptId) {
+
+        student = saved.student;
+        answers = saved.answers || {};
+        attemptId = saved.attemptId;
+        finished = false;
+
+    } else {
+
+        student = {
+            surname,
+            firstname,
+            className
+        };
+
+        answers = {};
+        attemptId = createAttemptId();
+        finished = false;
+
+        saveLocal();
+    }
+
+    document.getElementById("surname").value = student.surname;
+    document.getElementById("firstname").value = student.firstname;
+    document.getElementById("studentClass").value = student.className;
+
+    document.getElementById("registration").classList.add("hidden");
+    document.getElementById("testSection").classList.remove("hidden");
+
+    renderQuestions();
+}
+
+// ==========================================
+// НОВА СПРОБА
+// ==========================================
+
+function newAttempt() {
+
+    if (!confirm("Почати нову спробу? Попередні відповіді буде замінено.")) {
+        return;
+    }
+
+    localStorage.removeItem(STORAGE_KEY);
+
+    answers = {};
+    attemptId = createAttemptId();
+    finished = false;
+
+    student = {
+        surname: document.getElementById("surname").value.trim(),
+        firstname: document.getElementById("firstname").value.trim(),
+        className: document.getElementById("studentClass").value
+    };
+
+    if (!student.surname || !student.firstname || !student.className) {
+        alert("Заповніть усі поля!");
+        document.getElementById("registration").classList.remove("hidden");
+        document.getElementById("newAttemptBtn").classList.add("hidden");
+        return;
+    }
+
+    saveLocal();
+
+    document.getElementById("newAttemptBtn").classList.add("hidden");
+    document.getElementById("registration").classList.add("hidden");
+    document.getElementById("testSection").classList.remove("hidden");
+
+    renderQuestions();
+}
+
+function createAttemptId() {
+
+    return "INFO-LIN-" + Date.now() + "-" +
+        Math.random().toString(36).substring(2, 8);
+}
+
+// ==========================================
+// ПІДРАХУНОК БАЛІВ
+// ==========================================
+
+function calculateScore() {
+
+    let score = 0;
+
+    questions.forEach((q, index) => {
+
+        const a = answers[index];
+
+        if (a === undefined || a === null) return;
+
+        if (q.type === "single" || q.type === "output") {
+
+            if (a === q.correct) {
+                score += q.points;
+            }
+        }
+
+        if (q.type === "multi") {
+
+            const correct = q.correct;
+            const selected = Array.isArray(a) ? a : [];
+
+            let right = 0;
+            let wrong = 0;
+
+            selected.forEach(value => {
+
+                if (correct.includes(value)) {
+                    right++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            // Часткове нарахування:
+            // правильні позначення додають частину бала;
+            // неправильні позначення зменшують результат.
+
+            const result = Math.max(
+                0,
+                (right - wrong) / correct.length
+            );
+
+            score += q.points * result;
+        }
+    });
+
+    return Math.min(
+        MAX_POINTS,
+        Math.round(score * 100) / 100
+    );
+}
+
+// ==========================================
+// НАДСИЛАННЯ РЕЗУЛЬТАТУ В GOOGLE SHEETS
+// ==========================================
+
+function sendStatus(status, score = "") {
+
+    const data = {
+
+        surname: student.surname,
+        firstName: student.firstname,
+        studentClass: student.className,
+
+        exercise: "Підсумковий тест — Інформація та лінійні алгоритми",
+
+        completed: questions.filter(
+            (q, i) => isAnswered(i)
+        ).length,
+
+        total: TOTAL,
+
+        points: score,
+        maxPoints: MAX_POINTS,
+
+        score: score,
+        maxScore: MAX_POINTS,
+
+        duration: "",
+        attemptId: attemptId,
+        status: status,
+
+        answers: answers
+    };
+
+    const body = new URLSearchParams();
+    body.append("data", JSON.stringify(data));
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: body
+    }).catch(error => {
+        console.log("Помилка надсилання результату:", error);
+    });
+}
+
+// ==========================================
+// ЗАВЕРШЕННЯ ТЕСТУ
+// ==========================================
+
+function finishTest() {
+
+    if (finished) return;
+
+    const unanswered = questions.filter(
+        (q, i) => !isAnswered(i)
+    ).length;
+
+    if (unanswered > 0) {
+
+        if (!confirm(
+            `Ви не відповіли на ${unanswered} запитань. Завершити тест?`
+        )) {
+            return;
+        }
+    }
+
+    if (!confirm("Ви впевнені, що хочете завершити тест?")) {
+        return;
+    }
+
+    const score = calculateScore();
+
+    finished = true;
+
+    saveLocal();
+
+    // Оцінка передається вчителю, але не показується учню.
+    sendStatus("Завершено", score);
+
+    document.getElementById("testSection").classList.add("hidden");
+    document.getElementById("resultSection").classList.remove("hidden");
+
+    document.getElementById("registration").classList.add("hidden");
+}
+
+// ==========================================
+// ПЕРЕВІРКА ЗБЕРЕЖЕНОЇ СПРОБИ
+// ==========================================
+
+window.addEventListener("load", function() {
+
+    const saved = loadLocal();
+
+    if (!saved) return;
+
+    if (saved.finished) {
+
+        document.getElementById("surname").value =
+            saved.student?.surname || "";
+
+        document.getElementById("firstname").value =
+            saved.student?.firstname || "";
+
+        document.getElementById("studentClass").value =
+            saved.student?.className || "";
+
+        document.getElementById("newAttemptBtn").classList.remove("hidden");
+
+        return;
+    }
+
+    if (saved.student && saved.attemptId) {
+
+        document.getElementById("surname").value =
+            saved.student.surname || "";
+
+        document.getElementById("firstname").value =
+            saved.student.firstname || "";
+
+        document.getElementById("studentClass").value =
+            saved.student.className || "";
+    }
+});
+
+</script>
+
+</body>
+</html>
